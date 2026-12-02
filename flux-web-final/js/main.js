@@ -668,30 +668,35 @@ document.addEventListener('DOMContentLoaded', () => {
       const styles = `
         #flux-cookie-banner {
           position: fixed;
-          left: 24px;
-          bottom: 24px;
-          width: calc(100% - 48px);
-          max-width: 380px;
-          padding: 22px 22px 20px;
-          border-radius: 18px;
-          border: 1px solid transparent;
-          background:
-            linear-gradient(#050507, #050507) padding-box,
-            linear-gradient(135deg, rgba(60,184,235,.9), rgba(171,75,150,.9) 55%, rgba(245,181,210,.9)) border-box;
-          box-shadow: 0 24px 60px rgba(0,0,0,.55);
+          left: 0;
+          right: 0;
+          bottom: 0;
           z-index: 99999;
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-          opacity: 0;
-          transform: translateY(16px);
-          transition: opacity .5s cubic-bezier(.16,1,.3,1), transform .5s cubic-bezier(.16,1,.3,1);
+          display: grid;
+          grid-template-columns: auto minmax(0, 1fr) auto;
+          align-items: center;
+          gap: 28px;
+          padding: 18px max(24px, calc((100vw - 1280px) / 2 + 32px));
+          background: rgba(0, 0, 0, .9);
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+          box-shadow: 0 -20px 50px rgba(0, 0, 0, .45);
           font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
           color: #fff;
           text-align: left;
+          opacity: 0;
+          transform: translateY(100%);
+          transition: opacity .5s cubic-bezier(.16,1,.3,1), transform .5s cubic-bezier(.16,1,.3,1);
+        }
+        #flux-cookie-banner::before {
+          content: "";
+          position: absolute;
+          left: 0; right: 0; top: 0;
+          height: 1px;
+          background: linear-gradient(90deg, rgba(60,184,235,0), rgba(60,184,235,.9) 20%, rgba(171,75,150,.9) 55%, rgba(245,181,210,.9) 80%, rgba(245,181,210,0));
         }
         #flux-cookie-banner.show { opacity: 1; transform: translateY(0); }
-        #flux-cookie-banner.hide { opacity: 0; transform: translateY(16px); pointer-events: none; }
+        #flux-cookie-banner.hide { opacity: 0; transform: translateY(100%); pointer-events: none; }
         .flux-cookie-header { display: flex; align-items: center; }
         .flux-cookie-icon { display: none; }
         .flux-cookie-title {
@@ -701,11 +706,14 @@ document.addEventListener('DOMContentLoaded', () => {
           text-transform: uppercase;
           color: #fff;
           margin: 0;
+          padding-right: 28px;
+          border-right: 1px solid rgba(255,255,255,.18);
+          line-height: 2.2;
         }
         .flux-cookie-text {
           font-size: .9rem;
-          line-height: 1.55;
-          color: rgba(255,255,255,.72);
+          line-height: 1.5;
+          color: rgba(255,255,255,.75);
           font-weight: 300;
         }
         .flux-cookie-text a {
@@ -716,36 +724,27 @@ document.addEventListener('DOMContentLoaded', () => {
           white-space: nowrap;
         }
         .flux-cookie-text a:hover { text-decoration-color: #fff; }
-        .flux-cookie-actions {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 10px;
-          margin-top: 6px;
-        }
+        .flux-cookie-actions { display: flex; gap: 10px; }
         .flux-cookie-btn {
-          padding: 11px 16px;
+          min-width: 128px;
+          padding: 11px 22px;
           font-size: .82rem;
           font-weight: 500;
           border-radius: 999px;
           cursor: pointer;
           font-family: inherit;
-          transition: background .2s ease, color .2s ease, border-color .2s ease;
+          transition: background .2s ease, border-color .2s ease;
         }
-        .flux-cookie-btn-reject {
-          background: transparent;
-          color: #fff;
-          border: 1px solid rgba(255,255,255,.35);
-        }
+        .flux-cookie-btn-reject { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35); }
         .flux-cookie-btn-reject:hover { border-color: #fff; }
-        .flux-cookie-btn-accept {
-          background: #fff;
-          color: #000;
-          border: 1px solid #fff;
-        }
+        .flux-cookie-btn-accept { background: #fff; color: #000; border: 1px solid #fff; }
         .flux-cookie-btn-accept:hover { background: rgba(255,255,255,.86); }
         .flux-cookie-btn:focus-visible { outline: 2px solid #3CB8EB; outline-offset: 2px; }
-        @media (max-width: 500px) {
-          #flux-cookie-banner { left: 12px; right: 12px; bottom: 12px; width: auto; max-width: none; padding: 18px; }
+        @media (max-width: 860px) {
+          #flux-cookie-banner { grid-template-columns: 1fr; gap: 12px; padding: 18px 20px calc(18px + env(safe-area-inset-bottom)); }
+          .flux-cookie-title { border-right: 0; padding-right: 0; line-height: 1.4; }
+          .flux-cookie-actions { display: grid; grid-template-columns: 1fr 1fr; }
+          .flux-cookie-btn { min-width: 0; }
         }
       `;
 
