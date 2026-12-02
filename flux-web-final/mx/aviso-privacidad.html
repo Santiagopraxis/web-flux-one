@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logos/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/images/logos/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/logos/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/logos/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aviso de Privacidad Integral — fluX One México</title>
+  <link rel="stylesheet" href="../css/styles.css?v=ultra_v81">
+  <style>
+    .lg-hero{position:relative;text-align:center;padding:150px 24px 90px;overflow:hidden;background:#000}
+    .lg-hero::before{content:"";position:absolute;left:50%;top:80px;width:min(1500px,170vw);height:760px;transform:translate(-50%,-50%);pointer-events:none;
+      background:
+        radial-gradient(9% 14% at 50% 50%,rgba(255,255,255,.8),rgba(255,255,255,0) 100%),
+        radial-gradient(34% 40% at 50% 50%,rgba(60,184,235,.55),rgba(60,184,235,0) 100%),
+        radial-gradient(50% 58% at 50% 50%,rgba(171,75,150,.45),rgba(171,75,150,0) 100%);
+      filter:blur(34px)}
+    .lg-hero::after{content:"";position:absolute;left:50%;top:80px;width:min(760px,80vw);height:1px;transform:translateX(-50%);
+      background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none}
+    .lg-hero > *{position:relative}
+    .lg-logo-wrap{width:min(980px,88vw);margin:70px auto 0}
+    .lg-logo{width:100%;height:auto;display:block;
+      -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.62) 22%,rgba(0,0,0,.36) 45%,rgba(0,0,0,.16) 68%,rgba(0,0,0,.04) 88%,rgba(0,0,0,0) 100%),linear-gradient(90deg,rgba(0,0,0,.5) 0%,#000 24%,#000 76%,rgba(0,0,0,.5) 100%);-webkit-mask-composite:source-in;
+      mask-image:linear-gradient(180deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.62) 22%,rgba(0,0,0,.36) 45%,rgba(0,0,0,.16) 68%,rgba(0,0,0,.04) 88%,rgba(0,0,0,0) 100%),linear-gradient(90deg,rgba(0,0,0,.5) 0%,#000 24%,#000 76%,rgba(0,0,0,.5) 100%);mask-composite:intersect}
+    .lg-word{margin:6px 0 26px;padding-left:.75em;font-size:clamp(22px,2.6vw,38px);font-weight:200;letter-spacing:.75em;
+      text-transform:uppercase;color:rgba(255,255,255,.92);line-height:1}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .lg-hero p{max-width:640px;margin:0 auto;font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:rgba(255,255,255,.82);font-weight:300}
+    .lg-switch{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:34px;padding:5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+    .lg-switch-pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/2);border-radius:999px;background:#fff;
+      transition:transform .45s cubic-bezier(.65,0,.35,1);z-index:0}
+    .lg-switch.co-on .lg-switch-pill{transform:translateX(0)}
+    .lg-switch.mx-on .lg-switch-pill{transform:translateX(100%)}
+    .lg-switch a{position:relative;z-index:1;display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:8px 22px;border-radius:999px;
+      color:rgba(255,255,255,.72);font-size:.88rem;text-decoration:none;transition:color .35s ease}
+    .lg-switch a img{width:18px;border-radius:2px}
+    .lg-switch a.on{color:#000;font-weight:600}
+    .lg-doc,.lg-nav,.lg-toc{transition:opacity .3s ease}
+    body.lg-leaving .lg-doc,body.lg-leaving .lg-nav,body.lg-leaving .lg-toc{opacity:0}
+    .lg-divider{max-width:1220px;margin:0 auto;border:0;border-top:1px solid rgba(255,255,255,.12)}
+    .lg-wrap{max-width:1280px;margin:0 auto;padding:56px 32px 110px;display:grid;grid-template-columns:300px minmax(0,1fr) 230px;gap:44px;align-items:start;background:#000}
+    .lg-wrap.no-toc{grid-template-columns:300px minmax(0,1fr)}
+    .lg-nav{position:sticky;top:110px;padding:28px 26px;border-radius:16px;border:1px solid rgba(255,255,255,.14);
+      background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));max-height:calc(100vh - 130px);overflow-y:auto}
+    .lg-nav h4{color:#fff;font-size:1rem;font-weight:500;margin:0 0 12px}
+    .lg-nav h4:not(:first-child){margin-top:26px}
+    .lg-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+    .lg-nav a{color:rgba(255,255,255,.55);font-size:.9rem;line-height:1.35;text-decoration:none;font-weight:300}
+    .lg-nav a:hover{color:#fff}
+    .lg-nav a.on{color:#3CB8EB;font-weight:600}
+    .lg-doc{min-width:0;color:rgba(255,255,255,.78)}
+    .lg-doc .lg-title{font-size:clamp(30px,3.6vw,48px);font-weight:500;color:#fff;letter-spacing:-.025em;line-height:1.1;margin:0 0 18px}
+    .lg-doc .lg-meta{font-size:1rem;color:rgba(255,255,255,.75);margin:0 0 34px}
+    .lg-doc h2{font-size:1.35rem;color:#fff;font-weight:600;letter-spacing:-.01em;margin:46px 0 14px;scroll-margin-top:110px}
+    .lg-doc h3{font-size:1.06rem;color:#fff;font-weight:600;margin:28px 0 10px}
+    .lg-doc h4{font-size:.98rem;color:#fff;font-weight:600;margin:22px 0 8px}
+    .lg-doc p,.lg-doc li{font-size:1rem;line-height:1.75;font-weight:300}
+    .lg-doc p{margin:0 0 16px}
+    .lg-doc strong{color:#fff;font-weight:600}
+    .lg-doc a{color:#3CB8EB}
+    .lg-doc ul,.lg-doc ol{padding-left:22px;margin:0 0 18px;display:flex;flex-direction:column;gap:8px}
+    .lg-doc table{width:100%;border-collapse:collapse;margin:8px 0 24px;font-size:.9rem;display:block;overflow-x:auto}
+    .lg-doc th,.lg-doc td{border:1px solid rgba(255,255,255,.14);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.55}
+    .lg-doc th{color:#fff;background:rgba(255,255,255,.05);font-weight:600}
+    .lg-doc blockquote{margin:0 0 16px;padding-left:16px;border-left:2px solid rgba(60,184,235,.6)}
+    .lg-doc h2:not(.lg-title),.lg-doc h3,.lg-doc h4,.lg-toc a,.lg-nav a,.lg-card b{text-transform:none}
+    .lg-nav h4{font-size:.78rem;letter-spacing:.12em;color:rgba(255,255,255,.9)}
+    mark.legal-pending{background:none;color:inherit;padding:0;font-weight:inherit}
+    .lg-toc{position:sticky;top:110px;max-height:calc(100vh - 130px);overflow-y:auto}
+    .lg-toc h5{color:#fff;font-size:1.05rem;font-weight:600;margin:0 0 14px}
+    .lg-toc a{display:block;color:rgba(255,255,255,.85);font-size:.86rem;line-height:1.4;padding:5px 0;text-decoration:none;font-weight:400}
+    .lg-toc a:hover,.lg-toc a.on{color:#3CB8EB}
+    .lg-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:6px 0 34px}
+    .lg-card{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:16px;border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));text-decoration:none;transition:transform .2s,border-color .2s}
+    .lg-card:hover{transform:translateY(-3px);border-color:rgba(60,184,235,.55)}
+    .lg-card b{color:#fff;font-size:1.05rem;font-weight:600}
+    .lg-card span{color:rgba(255,255,255,.62);font-size:.9rem;line-height:1.5;font-weight:300}
+    .lg-card i{font-style:normal;color:#3CB8EB;font-size:.85rem;margin-top:auto}
+    .lg-help{margin-top:10px;padding:26px;border-radius:16px;background:rgba(60,184,235,.07);border:1px solid rgba(60,184,235,.25)}
+    .lg-help b{color:#fff}
+    @media (max-width:1180px){.lg-wrap{grid-template-columns:260px minmax(0,1fr)}.lg-toc{display:none}}
+    @media (max-width:820px){
+      .lg-hero{padding:120px 16px 56px}
+      .lg-hero::before{width:150vw;height:340px;top:70px;filter:blur(22px);
+        background:
+          radial-gradient(7% 12% at 50% 50%,rgba(255,255,255,.7),rgba(255,255,255,0) 100%),
+          radial-gradient(22% 30% at 50% 50%,rgba(60,184,235,.45),rgba(60,184,235,0) 100%),
+          radial-gradient(36% 46% at 50% 50%,rgba(171,75,150,.35),rgba(171,75,150,0) 100%)}
+      .lg-hero::after{top:70px;width:60vw}
+      .lg-word{letter-spacing:.55em;padding-left:.55em}
+      .lg-logo-wrap{margin-top:36px}
+      .lg-wrap,.lg-wrap.no-toc{grid-template-columns:1fr;padding:32px 20px 80px !important;gap:28px;box-sizing:border-box;width:100%}
+      .lg-nav{box-sizing:border-box;width:100%}
+      .lg-nav{position:static;max-height:none}
+    }
+</style>
+  <script>
+    if (sessionStorage.getItem('flux_preloader_loaded')) {
+      document.documentElement.classList.add('preloader-skip');
+    }
+  </script>
+</head>
+<body class="preloader-active">
+  <!-- fluX Preloader -->
+  <div id="flux-preloader">
+    <div class="preloader-content">
+      <img src="../assets/images/logos/xo%20banco.svg" alt="fluX" class="preloader-logo" decoding="async">
+      <div class="preloader-rings">
+        <div class="preloader-ring"></div>
+        <div class="preloader-ring"></div>
+        <div class="preloader-ring"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="./" class="logo nav-logo">
+        <img src="../assets/images/logos/flux%20one%20en%20blanco_1.svg" alt="fluX One" class="logo-blanco" decoding="async">
+        <img src="../assets/images/logos/flux%20one%20en%20negro_1.svg" alt="fluX One" class="logo-negro" decoding="async">
+      </a>
+      
+      <ul class="nav-menu">
+        <li class="dropdown mega-dropdown">
+          <a href="#">Productos <span>▾</span></a>
+          <div class="dropdown-menu mega-menu-panel">
+            <div class="mega-menu-content">
+              <div class="mega-menu-phrase">
+                <h3>INFRAESTRUCTURA DE NUEVA GENERACIÓN</h3>
+              </div>
+              <div class="mega-menu-divider"></div>
+              <div class="mega-menu-list-container">
+                <span class="mega-menu-subtitle">PRODUCTOS</span>
+                <ul class="mega-menu-links vertical-links">
+                  <li><a href="cobranza">Cobranza</a></li>
+                  <li><a href="dispersion">Dispersión</a></li>
+                  <li><a href="conciliacion">Conciliación</a></li>
+                  <li><a href="bi">Capacidades BI</a></li>
+                  <li><a href="#" style="pointer-events: none; opacity: 0.5;">Nexa (Pronto)</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li><a href="nosotros">Nosotros</a></li>
+        <li><a href="../developers">Desarrolladores</a></li>
+        <li class="dropdown mega-dropdown">
+          <a href="#">Recursos <span>▾</span></a>
+          <div class="dropdown-menu mega-menu-panel">
+            <div class="mega-menu-content">
+              <div class="mega-menu-phrase">
+                <h3>CONOCIMIENTO Y SOPORTE</h3>
+              </div>
+              <div class="mega-menu-divider"></div>
+              <div class="mega-menu-list-container">
+                <span class="mega-menu-subtitle">RECURSOS</span>
+                <ul class="mega-menu-links vertical-links">
+                  <li><a href="blog">Blog</a></li>
+                  <li><a href="faq">Preguntas Frecuentes</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
+        
+        <!-- COUNTRY SELECTOR -->
+        <li class="country-selector dropdown">
+          <a href="#" id="current-country">
+            <img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/mx.svg" width="18" height="13" style="border-radius:2px;vertical-align:middle;display:inline-block;" alt="MX" id="current-flag-img" loading="lazy" decoding="async"> <span id="current-country-text">Méx</span> <span>▾</span>
+          </a>
+          <ul class="dropdown-menu" style="background: #000000; border: 1px solid rgba(255,255,255,0.08);">
+            <li><a href="../co/faq"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/co.svg" width="18" height="13" style="border-radius:2px;vertical-align:middle;display:inline-block;" alt="CO" loading="lazy" decoding="async"> Colombia</a></li>
+            <li><a href="faq"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/mx.svg" width="18" height="13" style="border-radius:2px;vertical-align:middle;display:inline-block;" alt="MX" loading="lazy" decoding="async"> México</a></li>
+          </ul>
+        </li>
+        
+        <!-- LANGUAGE SELECTOR -->
+        <li class="language-selector dropdown" style="margin-left: 8px;">
+          <a href="#" id="current-lang">
+            <span style="font-size: 0.875rem; font-weight: 500; color: var(--flux-gray-300); vertical-align: middle;">ES</span> <span>▾</span>
+          </a>
+          <ul class="dropdown-menu" style="background: #000000; min-width: 100px; border: 1px solid rgba(255,255,255,0.08);">
+            <li><a href="faq"><span style="font-size: 0.85rem;">Español</span></a></li>
+            <li><a href="../en/faq"><span style="font-size: 0.85rem;">English</span></a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-text hide-mobile" onclick="window.location.href='login'">Iniciar sesión</button>
+        <button class="btn-primary hide-mobile" onclick="openModal()">Comienza hoy</button>
+        
+        <!-- Hamburger Menu — 3 lines for proper X animation -->
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE OVERLAY MENU -->
+  <div class="mobile-menu-overlay" id="mobile-menu" role="dialog" aria-modal="true">
+    <div class="mobile-menu-drawer">
+      <div class="mobile-menu-header">
+        <a href="./" style="display: flex; align-items: center;"><img src="../assets/images/logos/xo%20banco.svg" alt="fluX One" class="mobile-drawer-logo" decoding="async"></a>
+        <button class="mobile-menu-close" onclick="toggleMenu()" aria-label="Cerrar menú">✕</button>
+      </div>
+      
+      <div class="menu-content" style="padding: 0; flex: 1; display: flex;">
+        <div class="menu-panels-container">
+          
+          <!-- PANEL 1: MAIN MENU -->
+          <div class="menu-panel panel-main" id="panel-main" style="padding: 32px;">
+            <nav class="mobile-nav">
+              <a href="./" class="mobile-link" onclick="toggleMenu()">Inicio</a>
+              <button class="drilldown-btn" onclick="openPanel('panel-productos')">
+                Productos <span class="drilldown-arrow">›</span>
+              </button>
+              <a href="nosotros.html" class="mobile-link" onclick="toggleMenu()">Nosotros</a>
+              <button class="drilldown-btn" onclick="openPanel('panel-recursos')">
+                Recursos <span class="drilldown-arrow">›</span>
+              </button>
+              <a href="../developers" class="mobile-link" onclick="toggleMenu()">Desarrolladores</a>
+              <a href="#contacto" class="mobile-link" onclick="toggleMenu()">Hablemos</a>
+            </nav>
+            
+            <div class="mobile-cta-group">
+              <a href="login" class="btn-text mobile-login-btn" style="text-decoration:none;" onclick="toggleMenu()">Iniciar sesión</a>
+              <a href="#" class="btn-primary mobile-signup-btn" style="text-decoration:none;" onclick="toggleMenu(); openModal();">Comienza hoy</a>
+            </div>
+            
+            <div class="menu-footer">
+                            <div class="menu-country">
+                <a href="../co/"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/co.svg" width="16" height="11" style="border-radius:1px;vertical-align:middle;margin-right:4px;" alt="CO"> CO</a>
+                <span class="divider">|</span>
+                <a href="./" class="active"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/mx.svg" width="16" height="11" style="border-radius:1px;vertical-align:middle;margin-right:4px;" alt="MX"> MX</a>
+              </div>
+              <div class="menu-lang">
+                <a href="faq" class="active">ES</a>
+                <span class="divider">|</span>
+                <a href="../en/faq">EN</a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- PANEL 2: PRODUCTOS -->
+          <div class="menu-panel panel-sub" id="panel-productos" style="padding: 32px;">
+            <div class="panel-header">
+              <button class="back-btn" onclick="closePanel('panel-productos')">‹ Volver</button>
+              <div class="panel-title">Productos</div>
+            </div>
+            <nav class="mobile-nav">
+              <a href="cobranza" class="mobile-link" onclick="toggleMenu()">Cobranza Inteligente</a>
+              <a href="dispersion" class="mobile-link" onclick="toggleMenu()">Dispersión Automática</a>
+              <a href="conciliacion" class="mobile-link" onclick="toggleMenu()">Conciliación en tiempo real</a>
+              <a href="bi" class="mobile-link" onclick="toggleMenu()">Capacidades BI</a>
+              <a href="#" class="mobile-link" style="pointer-events: none; opacity: 0.5;" onclick="toggleMenu()">Nexa (Pronto)</a>
+            </nav>
+          </div>
+
+          <!-- PANEL 3: RECURSOS -->
+          <div class="menu-panel panel-sub" id="panel-recursos" style="padding: 32px;">
+            <div class="panel-header">
+              <button class="back-btn" onclick="closePanel('panel-recursos')">‹ Volver</button>
+              <div class="panel-title">Recursos</div>
+            </div>
+            <nav class="mobile-nav">
+              <a href="blog" class="mobile-link" onclick="toggleMenu()">Blog</a>
+              <a href="faq" class="mobile-link" onclick="toggleMenu()">Preguntas Frecuentes</a>
+            </nav>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="lg-hero">
+    <div class="lg-logo-wrap" aria-hidden="true"><img class="lg-logo" src="../assets/images/logos/flux%20one%20en%20blanco_1.svg" alt=""></div>
+    <h1 class="lg-word"><span class="sr-only">fluX One </span>Legal</h1>
+    <p>Aquí encuentras los términos y avisos que aplican al sitio, la plataforma y los servicios de fluX One en México.</p>
+    <nav class="lg-switch mx-on" aria-label="País"><span class="lg-switch-pill" aria-hidden="true"></span><a class="" href="../co/legal"><img src="https://flagcdn.com/w40/co.png" alt="">Colombia</a><a class="on" href="../mx/legal"><img src="https://flagcdn.com/w40/mx.png" alt="">México</a></nav>
+  </header>
+  <hr class="lg-divider">
+  <section class="lg-wrap">
+    <aside class="lg-nav"><h4>Términos</h4><ul><li><a href="terminos">Términos y Condiciones</a></li></ul><h4>Privacidad y datos</h4><ul><li><a class="on" href="aviso-privacidad">Aviso de Privacidad Integral</a></li></ul><h4>Sobre nosotros</h4><ul><li><a href="aviso-legal">Aviso legal e identidad del operador</a></li></ul></aside>
+    <article class="lg-doc">
+      <h2 class="lg-title" style="margin-top:0">Aviso de Privacidad Integral</h2>
+      <p class="lg-meta">Trueque Digital, S.A. de C.V. · Última actualización: 5 de octubre de 2026</p>
+<h2 id="1-quién-trata-sus-datos-y-cómo-contactarnos">1. Quién trata sus datos y cómo contactarnos</h2>
+<p><strong>Trueque Digital, S.A. de C.V.</strong> con domicilio en
+Avenida Insurgentes Sur 64, Torre B, Oficina 501, Colonia Juárez,
+Alcaldía Cuauhtémoc, Ciudad de México, C.P. 06600, México es responsable
+de los usos de datos que decide para su propia actividad, descritos en
+este aviso. Cuando decimos Trueque o nosotros, nos referimos a esta
+sociedad. fluX One es nuestra marca y plataforma tecnológica, no una
+empresa distinta.</p>
+<p>Para consultas o solicitudes sobre sus datos, puede escribir a
+<strong><mark class="legal-pending">[correo de privacidad]</mark></strong> o presentar un escrito dirigido
+a <strong>Atención de Datos Personales de Trueque</strong> en el
+domicilio anterior. La persona designada para esta función atenderá su
+solicitud. No necesita tener un contrato con nosotros para ejercer sus
+derechos.</p>
+<h2 id="2-a-quién-se-dirige-este-aviso">2. A quién se dirige este aviso</h2>
+<p>Este aviso se dirige a quienes visitan www.fluxone.com.mx, solicitan
+información o una demostración, contratan servicios de Trueque,
+representan a una empresa usuaria, utilizan un acceso a la plataforma o
+nos contactan. También explica nuestra intervención respecto de los
+datos de quienes pagan o reciben pagos a través de fluX One. En este
+aviso llamamos Clientes a las empresas o personas que contratan nuestros
+servicios.</p>
+<p><strong>Cuando usamos datos para nuestra relación con usted</strong>,
+Trueque actúa como responsable. Es el caso de atender una consulta
+comercial, administrar nuestra contratación y facturación, gestionar
+accesos, atender soporte o proteger nuestros sistemas. En estos casos,
+atendemos directamente sus solicitudes de privacidad.</p>
+<p><strong>Cuando tratamos datos por instrucciones de un
+Cliente</strong>, actuamos como encargado. El Cliente decide los fines
+de su cobranza, sus facturas, su cartera y las comunicaciones de su
+negocio. Nosotros proporcionamos el servicio tecnológico conforme a sus
+instrucciones. El Cliente debe identificar su responsabilidad, comunicar
+su propio aviso y contar con los permisos o la base legal que
+corresponda. Este aviso no sustituye el suyo.</p>
+<p>La función de cada participante depende de lo que haga con los datos,
+no sólo del nombre de su contrato ni de quién los haya cargado. Los
+bancos y adquirentes conservan la responsabilidad por sus propios
+tratamientos. Trueque transmite información e instrucciones, pero no
+recibe ni custodia el dinero de las operaciones. Este aviso corresponde
+a México y no sustituye los de otras entidades o países.</p>
+<h2 id="3-qué-datos-utilizamos-y-de-dónde-provienen">3. Qué datos utilizamos y de dónde provienen</h2>
+<p>Tratamos únicamente los datos necesarios para su solicitud o el
+servicio utilizado. No pedimos toda esta información a todas las
+personas. Los datos de una empresa quedan comprendidos en este aviso
+cuando identifican o permiten identificar a una persona física.</p>
+<p><strong>Contacto y contratación.</strong> Nombre, correo electrónico,
+teléfono, empresa, cargo o función, servicio de interés y requerimientos
+que nos comunique. Para formalizar la contratación o acreditar
+representación, también domicilio, RFC, firma y datos de identificación
+y facultades contenidos en los documentos que se proporcionen para ese
+fin.</p>
+<p><strong>Accesos y uso de la plataforma.</strong> Identificadores de
+usuario, permisos, evidencias de autenticación, dirección IP, navegador,
+dispositivo, fechas de acceso, identificadores de solicitudes y
+registros de actividad o errores. Las tecnologías de navegación se
+explican en el apartado 8.</p>
+<p><strong>Facturación y pagos de nuestros servicios.</strong> Datos
+fiscales, facturas, importes, referencias y comprobantes; cuando lo
+requiera el pago o una devolución, banco, cuenta, CLABE y nombre del
+titular. Si se utiliza una integración con tarjeta, también los
+identificadores tokenizados, datos enmascarados y estados que devuelva
+el proveedor. Esta información puede ser financiera o patrimonial.</p>
+<p><strong>Atención y soporte.</strong> Datos de contacto, contenido de
+sus solicitudes y mensajes, archivos que aporte e información técnica
+para localizar y atender la incidencia. Evite enviar información ajena a
+su consulta, contraseñas bancarias o datos completos de tarjetas por
+estos canales.</p>
+<p><strong>Información que tratamos por cuenta de un Cliente.</strong>
+Según el módulo contratado, nombres y contactos de pagadores y
+beneficiarios; cuentas y CLABE; tokens y datos enmascarados de tarjetas;
+facturas, adeudos, importes, fechas, referencias, instrucciones,
+estados, autorizaciones y comprobantes. También los mensajes e
+indicadores generados para la cobranza y analítica descritas en el
+apartado 5. Estos datos, incluidos los financieros o patrimoniales, no
+se incorporan por ese solo hecho a nuestras bases de publicidad.</p>
+<p>La información proviene de usted, de personas autorizadas por el
+Cliente, de sus archivos e integraciones y de las respuestas de los
+proveedores participantes. También se generan registros al utilizar la
+tecnología. Si recibimos datos de otra fuente para un uso propio, le
+daremos a conocer este aviso al primer contacto o antes de utilizarlos
+cuando no haya contacto, conforme a las reglas aplicables.</p>
+<p><strong>Datos sensibles y tarjetas.</strong> No solicitamos datos
+sensibles ni identificación biométrica para los fines propios de este
+aviso. No forman parte de la recopilación ordinaria del servicio. Un
+tratamiento adicional de esa naturaleza necesita información previa
+específica y, cuando la ley lo exija, consentimiento expreso y por
+escrito. Los datos financieros no se consideran sensibles sólo por ser
+financieros, pero tienen requisitos de consentimiento propios.</p>
+<p>En la integración contratada, los datos completos de tarjeta se
+capturan en el componente seguro del proveedor correspondiente. Trueque
+recibe tokens, datos enmascarados y estados, sin almacenar el número
+completo ni conservar el código de seguridad después de autorizar el
+pago. Un token sustituye el número de tarjeta, pero puede seguir siendo
+un dato personal si permite relacionar la operación con usted.</p>
+<h2 id="4-para-qué-utilizamos-los-datos-propios">4. Para qué utilizamos los datos propios</h2>
+<p><strong>Fines necesarios.</strong> Usamos sus datos de contacto y
+requerimientos para responder su solicitud, preparar una propuesta y
+organizar la demostración solicitada. Si se registra en la lista de
+interés de Nexa, utilizamos esos datos para avisarle sobre su
+disponibilidad o coordinar la demostración que solicite. Los datos de
+identificación, representación, facturación y pago permiten formalizar y
+administrar la contratación, cobrar nuestros servicios y resolver
+aclaraciones sobre esos cargos.</p>
+<p>Los datos de acceso y actividad permiten administrar usuarios,
+verificar accesos, conservar evidencia de instrucciones y aceptaciones,
+detectar usos no autorizados y atender incidentes. Los mensajes y datos
+técnicos de soporte se usan para diagnosticar fallas, dar seguimiento y
+prestar la atención contratada. Cuando una de estas tareas se realice
+únicamente por instrucciones del Cliente, se sujetará al apartado 5.</p>
+<p>También utilizamos la información necesaria para atender derechos de
+privacidad, conservar evidencia del aviso y de los consentimientos,
+cumplir obligaciones fiscales y mercantiles, responder requerimientos
+válidos y ejercer nuestra defensa en procedimientos relacionados con los
+servicios o el tratamiento de datos. Esto no supone asumir la afiliación
+financiera ni los controles regulatorios de pagos que corresponden a
+otras entidades.</p>
+<p><strong>Fines opcionales.</strong> Sólo con su autorización
+utilizaremos sus datos de contacto y servicios de interés para enviar
+novedades, invitaciones y comunicaciones comerciales de fluX One. La
+medición de visitas y uso del sitio que no sea necesaria para su
+funcionamiento o seguridad también será opcional, conforme al apartado
+8. No utilizaremos para estas finalidades los adeudos, la cartera ni los
+datos de pagadores o beneficiarios recibidos por cuenta de un
+Cliente.</p>
+<p>Puede rechazar estos usos desde ahora o retirar su autorización por
+el mecanismo de baja de la comunicación o escribiendo a <strong><mark class="legal-pending">[correo
+de privacidad]</mark></strong>. Basta indicar el correo o teléfono que desea
+excluir y el uso que rechaza. No necesita explicar un motivo ni enviar
+identificación oficial para darse de baja desde el mismo medio de
+contacto, salvo una verificación proporcional si existe una duda de
+identidad.</p>
+<p>Aplicaremos la baja sin demora y confirmaremos su atención dentro de
+cinco días hábiles. Registraremos el dato de contacto en nuestra
+<strong>Lista de exclusión de comunicaciones comerciales</strong>
+únicamente para respetar su decisión y acreditar que la atendimos.
+Rechazar publicidad o analítica opcional no afecta su consulta ni los
+servicios independientes de esos usos.</p>
+<p>Si no recibió este aviso de forma directa o personal, cuenta con
+cinco días hábiles desde que se puso a su disposición para manifestar su
+negativa a los fines opcionales. También puede hacerlo después. Ese
+plazo no nos autoriza a iniciar publicidad o analítica opcional sin la
+autorización previa que aquí le solicitamos.</p>
+<h2 id="5-qué-hacemos-por-cuenta-de-nuestros-clientes">5. Qué hacemos por cuenta de nuestros Clientes</h2>
+<p>En los módulos contratados recibimos y organizamos datos,
+transmitimos instrucciones, consultamos respuestas y cruzamos
+información para conciliar y generar reportes. Las instrucciones del
+Cliente y su aviso delimitan los datos y los fines de ese servicio.
+Recibir un archivo de pagos no nos autoriza a usar su contenido para
+fines propios.</p>
+<p><strong>Analítica, inteligencia artificial y Nexa.</strong> Cuando se
+contraten y habiliten, estos módulos utilizan facturas, historial y
+estados de pago para generar indicadores, estimaciones de mora,
+prioridades de seguimiento y propuestas de comunicación. Los agentes
+conversacionales también pueden utilizar los mensajes intercambiados
+para presentar información y facilitar un flujo de pago autorizado. Sus
+resultados apoyan la gestión del Cliente; por sí solos no conceden
+crédito, modifican una deuda ni autorizan disponer de recursos.</p>
+<p>No vendemos los datos recibidos por cuenta de un Cliente ni los
+usamos para publicidad propia, perfiles para terceros o entrenamiento
+general de inteligencia artificial. Si una evaluación automatizada sin
+intervención humana produce efectos jurídicos no deseados o afecta
+significativamente sus intereses, derechos o libertades, podrá ejercer
+oposición en los supuestos legales. El apartado 9 explica cómo hacerlo,
+incluso cuando debamos canalizar la solicitud al Cliente.</p>
+<p><strong>WhatsApp.</strong> Utilizamos este canal cuando usted lo
+elige para contactarnos o cuando el Cliente haya habilitado lícitamente
+las comunicaciones de su servicio. Se tratan el número de contacto, el
+contenido y los estados necesarios para entregar y atender los mensajes.
+El proveedor del canal puede realizar tratamientos propios conforme a su
+aviso; su intervención no elimina las obligaciones que correspondan a
+Trueque. Elegir este canal no autoriza campañas publicitarias ni el
+envío de tarjetas completas.</p>
+<p>Las contrataciones directas de Trueque están dirigidas a personas
+mayores de edad. Si un servicio de un Cliente necesita tratar datos de
+menores, antes deberán definirse su necesidad, información a los
+titulares, representación y medidas de protección aplicables. Este aviso
+no autoriza utilizar esos datos para nuestra publicidad.</p>
+<h2 id="6-cuándo-solicitamos-su-consentimiento">6. Cuándo solicitamos su consentimiento</h2>
+<p>Para datos ordinarios puede aplicarse el consentimiento tácito cuando
+la ley lo permita, después de darle a conocer el aviso y sin oposición
+de su parte. Para datos financieros o patrimoniales solicitamos
+consentimiento expreso, salvo una excepción legal. Los sensibles
+requieren consentimiento expreso y por escrito cuando resulte exigible.
+Los fines opcionales descritos aquí sólo se realizan con la autorización
+previa indicada.</p>
+<p>Registramos el consentimiento expreso mediante una opción separada
+sin seleccionar, firma o manifestación electrónica que permita
+identificar su decisión. Navegar, guardar silencio o aceptar términos
+comerciales no sustituye una autorización expresa exigible.
+<strong>Aceptar el tratamiento de datos tampoco autoriza por sí solo un
+cargo.</strong></p>
+<p>No recabamos consentimiento para los tratamientos amparados en una
+excepción legal, como cumplir una obligación impuesta por ley, atender
+un mandato válido de autoridad o ejercer derechos y cumplir obligaciones
+de nuestra relación jurídica con la propia persona titular. Aun en esos
+casos le informamos del tratamiento. El contrato de una empresa con
+Trueque no sustituye por sí solo los permisos necesarios sobre los datos
+de otras personas. En los encargos, el Cliente debe contar con la base
+legal y nosotros debemos respetar sus instrucciones legítimas.</p>
+<h2 id="7-con-quién-compartimos-información">7. Con quién compartimos información</h2>
+<p>Compartir datos con otra entidad que decide sobre su uso es una
+<strong>transferencia</strong>. Permitir que un proveedor los trate sólo
+por nuestras instrucciones es una <strong>remisión a un
+encargado</strong>. La diferencia depende de la función real del
+destinatario y se mantiene aunque se encuentre fuera de México.</p>
+<h4>Referencia a GETNET con su autorización</h3>
+<p>Si solicita una referencia comercial, pediremos su autorización antes
+de enviar a <strong>GETNET México Servicios de Adquirencia, S.A. de
+C.V.</strong>, en México, su nombre, correo, teléfono, empresa, cargo y
+datos de representación y de la solicitud necesarios para esa gestión.
+GETNET los utilizará para contactarlo, evaluar la afiliación y tramitar
+su contratación directa. La referencia no comprende bases de pagadores
+ni campañas ajenas a la solicitud.</p>
+<p>( ) Acepto que mis datos se transfieran a GETNET para la referencia
+descrita.</p>
+<p>( ) No acepto esa transferencia.</p>
+<p>La decisión se registra al solicitar la referencia. Ninguna opción
+queda seleccionada por defecto y la falta de elección no equivale a
+aceptar. Negarse impide sólo esa gestión. Una referencia a otro
+proveedor requiere informarle antes quién recibirá los datos, cuáles
+serán y para qué los utilizará, y obtener el consentimiento que
+corresponda.</p>
+<h4>Comunicaciones que pueden estar exceptuadas de consentimiento</h3>
+<p><strong>Cobro de nuestros servicios.</strong> Comunicamos a bancos,
+adquirentes y prestadores de pago los datos de identificación,
+facturación, cuenta, importe, referencia y estado necesarios para cobrar
+o devolver nuestras contraprestaciones y atender aclaraciones. Estas
+transferencias se realizan sin consentimiento adicional sólo cuando son
+necesarias para un contrato celebrado o por celebrar entre Trueque y el
+receptor en interés de la persona titular, o para mantener o cumplir su
+relación jurídica con Trueque, conforme al artículo 36, fracciones IV y
+VII, de la ley.</p>
+<p><strong>Obligaciones legales y defensa.</strong> Comunicamos a
+autoridades administrativas, fiscales o judiciales, y a las personas que
+deban intervenir en el procedimiento, los datos exigidos para cumplir
+una ley, atender un requerimiento obligatorio o reconocer, ejercer o
+defender un derecho en un proceso judicial. Se aplican los supuestos del
+artículo 36, fracciones I, V y VI, según corresponda.</p>
+<p><strong>Canales de mensajería elegidos.</strong> Cuando el prestador
+del canal actúe como responsable independiente, comunicamos el número o
+identificador, contenido y estados indispensables para la comunicación
+solicitada. La excepción de consentimiento se limita a lo necesario para
+los contratos o relaciones señalados en las fracciones IV y VII del
+artículo 36. No comprende campañas ni finalidades propias no informadas.
+Si la excepción no aplica, antes solicitaremos el consentimiento
+exigible.</p>
+<p>Estas categorías pueden incluir destinatarios nacionales o
+extranjeros, según el proveedor que intervenga. No constituyen permiso
+para enviar cualquier dato a cualquier tercero. En nuestras
+transferencias comunicamos al receptor el aviso, los fines y sus
+limitaciones; el receptor debe asumir las obligaciones aplicables,
+también cuando esté fuera de México. Las transmisiones por cuenta de un
+Cliente se sujetan, en cambio, a su aviso, instrucciones y base
+legal.</p>
+<h4>Proveedores tecnológicos que actúan por instrucciones</h3>
+<p>Los proveedores de alojamiento, soporte, pasarela, tokenización,
+mensajería y seguridad pueden acceder a datos en México o en el
+extranjero para prestar el componente contratado. Cuando actúan como
+encargados o subencargados, su acceso está sujeto a instrucciones
+documentadas, confidencialidad, seguridad, uso limitado y devolución o
+eliminación. No se les autoriza a utilizar los datos para fines
+propios.</p>
+<p>En las integraciones con PayZen, el acceso de <strong>LYRA COLOMBIA
+S.A.S.</strong> por cuenta de Trueque o del Cliente se limita al encargo
+tecnológico correspondiente. Si un proveedor determina fines propios,
+ese uso necesita su propia clasificación, información y base legal. La
+pertenencia de una empresa al grupo Praxis tampoco autoriza por sí sola
+compartir datos para sus campañas.</p>
+<h2 id="8-cookies-y-otras-tecnologías-del-sitio">8. Cookies y otras tecnologías del sitio</h2>
+<p>Las cookies son archivos que un sitio guarda en su dispositivo. Las
+tecnologías descritas en este apartado se utilizan para sostener
+sesiones y formularios, recordar preferencias que usted selecciona y
+proteger la navegación. Según la herramienta identificada, se obtienen
+identificadores de sesión, dirección IP, navegador y dispositivo, país o
+idioma seleccionados y registros de interacción.</p>
+<p>La analítica no necesaria mide visitas, origen del tráfico y uso de
+las páginas para evaluar el sitio. Es un fin opcional y no utiliza
+adeudos ni datos de pagos para publicidad. La información sólo se
+considera anónima si no permite identificar ni volver a asociar a una
+persona; ocultar su nombre o usar un identificador no basta.</p>
+<p><strong>Tecnologías utilizadas</strong></p>
+<table>
+<thead><tr><th>Tecnología</th><th>Proveedor</th><th>Tipo</th><th>Datos</th><th>Finalidad</th><th>Duración</th></tr></thead>
+<tbody>
+<tr><td>flux_cookie_consent (almacenamiento local)</td><td>Trueque (sitio propio)</td><td>Necesaria</td><td>Su elección: aceptada o rechazada</td><td>Recordar su decisión sobre tecnologías opcionales</td><td>Hasta que la borre del navegador</td></tr>
+<tr><td>flux_preloader_loaded (almacenamiento de sesión)</td><td>Trueque (sitio propio)</td><td>Necesaria</td><td>Indicador técnico, sin datos personales</td><td>No repetir la animación de carga en la misma visita</td><td>Hasta cerrar la pestaña</td></tr>
+<tr><td>flux-theme (almacenamiento local, sólo en el acceso a la plataforma)</td><td>Trueque (sitio propio)</td><td>Preferencia</td><td>Tema claro u oscuro seleccionado</td><td>Recordar la apariencia elegida</td><td>Hasta que la borre del navegador</td></tr>
+<tr><td>Reproductor de video</td><td>Vimeo, Inc. (Estados Unidos)</td><td>Tercero</td><td>Dirección IP, navegador y datos de reproducción que recaba el proveedor</td><td>Mostrar los videos del sitio</td><td>Según la política de Vimeo</td></tr>
+<tr><td>Google Analytics 4</td><td>Google LLC</td><td>Opcional (analítica)</td><td>Identificadores de navegación, IP anonimizada, páginas visitadas</td><td>Medir visitas y uso del sitio</td><td>Inactiva hoy; sólo se cargaría si usted acepta</td></tr>
+</tbody></table>
+<p>No utilizamos píxeles publicitarios ni grabación de sesiones.</p>
+<p><strong>Cómo elegir y retirar su autorización</strong></p>
+<p>La primera vez que visita el sitio aparece un aviso con los botones <strong>Aceptar</strong> y <strong>Rechazar</strong>. Ninguna tecnología opcional se activa antes de que usted elija. Para cambiar su decisión, borre los datos del sitio en su navegador y el aviso aparecerá de nuevo, o escríbanos al correo de privacidad.</p>
+<p>Las tecnologías opcionales que traten datos personales se activarán
+sólo después de su autorización. Puede rechazarlas o retirar esa
+decisión sin impedir una solicitud de contacto. Le mostraremos la
+información de estas tecnologías y sus opciones de forma visible antes
+de recabar los datos. No se autorizan por este aviso píxeles
+publicitarios, grabaciones de sesiones ni otros usos no descritos.</p>
+<p>También puede bloquear o borrar cookies desde los ajustes de
+privacidad de su navegador. Esto puede afectar la función que dependa de
+una cookie técnicamente indispensable y no necesariamente desactiva
+otras tecnologías; para éstas deberá utilizar el control específico
+indicado arriba. Puede pedirnos apoyo en <strong><mark class="legal-pending">[correo de
+privacidad]</mark></strong>.</p>
+<h2 id="9-cómo-ejercer-sus-derechos-arco">9. Cómo ejercer sus derechos ARCO</h2>
+<p>Puede <strong>acceder</strong> a sus datos y conocer cómo los usamos;
+<strong>rectificarlos</strong> si son inexactos, incompletos o
+desactualizados; solicitar su <strong>cancelación</strong> y posterior
+eliminación cuando proceda; u <strong>oponerse</strong> al tratamiento
+por una causa legítima. No necesita ejercer un derecho antes de
+otro.</p>
+<p>La oposición también comprende las evaluaciones automatizadas sin
+intervención humana que produzcan los efectos previstos en el artículo
+26 de la ley. Puede indicar qué evaluación le afecta y qué solicita. No
+procede oposición cuando el tratamiento sea necesario para cumplir una
+obligación legal impuesta al responsable.</p>
+<p><strong>Presentación.</strong> Envíe un escrito libre a
+<strong><mark class="legal-pending">[correo de privacidad]</mark></strong> o preséntelo en el domicilio del
+apartado 1. Indique su nombre, cómo podemos responderle y qué solicita.
+Añada información que permita localizar los datos. Salvo en una
+solicitud de acceso, describa los datos sobre los que desea ejercer el
+derecho. Para rectificarlos, señale el cambio y acompañe los documentos
+que lo sustenten.</p>
+<p><strong>Identidad.</strong> Acredite su identidad con identificación
+oficial o un mecanismo electrónico admitido que permita verificarla. Si
+alguien actúa por usted, deberá acreditar ambas identidades y la
+representación mediante instrumento público, carta poder ante dos
+testigos o declaración del titular en comparecencia personal, según
+corresponda. Limitaremos la verificación a lo necesario y le indicaremos
+un medio seguro para completarla. No es obligatorio contratar abogado,
+citar artículos ni usar un formato exclusivo.</p>
+<p><strong>Respuesta.</strong> Acusaremos recibo con la fecha de
+recepción y responderemos dentro de <strong>veinte días
+hábiles</strong>. Si la solicitud procede, la haremos efectiva dentro de
+los <strong>quince días hábiles siguientes</strong> a la comunicación de
+la respuesta. Cada plazo puede ampliarse una sola vez por un periodo
+igual, explicando el motivo antes de que venza el plazo original.</p>
+<p>Si falta información necesaria o es incorrecta, podremos pedir una
+aclaración una sola vez dentro de los primeros cinco días hábiles. Usted
+tendrá diez días hábiles desde el día siguiente a recibir el
+requerimiento para atenderlo. Al completarlo, el plazo de respuesta
+empezará de nuevo al día siguiente. Sin respuesta dentro de ese plazo,
+la solicitud se tendrá por no presentada, pero podrá presentar otra.</p>
+<p>Le responderemos por el medio de su solicitud o el que acuerde con
+nosotros. El acceso se facilitará mediante documentos electrónicos
+enviados de forma segura o consulta y copias en nuestro domicilio. El
+trámite es gratuito. Sólo pueden recuperarse costos de reproducción,
+copias o envío permitidos por ley e informados previamente; mantendremos
+una vía electrónica gratuita. Si algo no procede, explicaremos la causa
+legal y atenderemos la parte que sí corresponda.</p>
+<p>Si los datos fueron comunicados a otros responsables y siguen siendo
+tratados por ellos, les informaremos de la rectificación o cancelación
+que corresponda para que también la atiendan. Igualmente trasladaremos
+las instrucciones necesarias a los encargados que deban aplicarlas.</p>
+<p><strong>Datos de un Cliente.</strong> Si sólo tratamos sus datos por
+cuenta de un Cliente, le indicaremos esa situación y, cuando tengamos la
+información, quién es el responsable y cómo contactarlo. Le haremos
+llegar lo necesario para atender su solicitud y colaboraremos dentro del
+encargo. No decidiremos por él sobre sus registros. Si su solicitud
+también comprende usos propios de Trueque, atenderemos esa parte
+directamente. Una deuda o un límite de responsabilidad del contrato no
+reduce sus derechos sobre los datos.</p>
+<h2 id="10-cómo-retirar-el-consentimiento-o-limitar-otros-usos">10. Cómo retirar el consentimiento o limitar otros usos</h2>
+<p>Puede retirar total o parcialmente su consentimiento en cualquier
+momento, sin efectos retroactivos. Escriba a <strong><mark class="legal-pending">[correo de
+privacidad]</mark></strong>, presente un escrito en nuestro domicilio o utilice
+el mismo medio en que lo otorgó, salvo impedimento legal. Indique el uso
+que desea detener y su alcance. Aplicaremos una verificación de
+identidad proporcional.</p>
+<p>Atenderemos gratuitamente la solicitud conforme al procedimiento del
+apartado 9, sin exceder veinte días hábiles para responder y quince días
+hábiles para ejecutar la decisión procedente, con las reglas de
+aclaración y ampliación allí indicadas. Si sólo desea dejar de recibir
+publicidad, utilice la baja sencilla del apartado 4; para las
+tecnologías opcionales, el control del apartado 8.</p>
+<p>Cuando una ley obligue a conservar o tratar cierta información, le
+explicaremos la razón y limitaremos el uso a esa obligación. Si retirar
+el consentimiento impide una función que necesita esos datos, le
+informaremos del efecto concreto sin afectar servicios independientes.
+Comunicaremos la decisión a los encargados correspondientes y
+confirmaremos el cese si usted lo solicita.</p>
+<p>Por los mismos canales puede pedir que limitemos determinados usos o
+divulgaciones. Retirar un consentimiento de privacidad es distinto de
+cancelar un servicio, revocar una autorización de cobro o solicitar un
+reembolso. Esta distinción no limita los mecanismos ni derechos que
+tenga para realizar esos actos.</p>
+<h2 id="11-cuánto-tiempo-conservamos-los-datos-y-cómo-los-protegemos">11. Cuánto tiempo conservamos los datos y cómo los protegemos</h2>
+<p>Conservamos los datos mientras sean necesarios para el fin informado
+y por los plazos que exijan las obligaciones legales aplicables. Cuando
+dejen de ser necesarios, procederá su bloqueo, si corresponde, y su
+eliminación al concluir el plazo de conservación. El bloqueo significa
+que ya no se utilizan de manera ordinaria y se conservan únicamente para
+atender las responsabilidades previstas en la ley. Los datos relativos a
+incumplimientos contractuales se eliminarán una vez transcurridos
+<strong>setenta y dos meses desde el incumplimiento</strong>, conforme
+al artículo 10 de la ley; este plazo no es una regla general de
+conservación de todos los datos.</p>
+<p>Los datos tratados por cuenta de un Cliente se conservarán,
+devolverán o eliminarán conforme a sus instrucciones documentadas, el
+servicio contratado y la ley. La rotación de respaldos no autoriza
+conservarlos indefinidamente. Si se restaura una copia, deberán
+aplicarse las eliminaciones pendientes. La información que deba
+conservarse legalmente o para una defensa identificada tendrá acceso
+restringido y no se destinará a publicidad ni a nuevos fines.</p>
+<p>Aplicamos medidas administrativas, técnicas y físicas conforme al
+riesgo y a los datos tratados, así como deberes de confidencialidad. Si
+una vulneración afecta significativamente sus derechos patrimoniales o
+morales respecto de datos bajo nuestra responsabilidad, se la
+informaremos de forma inmediata en los términos legales. La comunicación
+indicará qué ocurrió, los datos comprometidos, las medidas adoptadas,
+recomendaciones y un medio de contacto. Cuando actuemos como encargado,
+informaremos al Cliente y colaboraremos sin sustituir las obligaciones
+que correspondan a cada uno.</p>
+<h2 id="12-cambios-al-aviso-y-autoridad-competente">12. Cambios al aviso y autoridad competente</h2>
+<p>Publicaremos la versión completa y su fecha de actualización en el
+apartado <strong>Aviso de Privacidad</strong> de www.fluxone.com.mx.
+También puede pedir una copia por nuestros canales de privacidad. Si
+cambia el responsable, incorporamos finalidades o transferencias que
+requieran consentimiento, o se recaban nuevos datos que lo hagan
+necesario, pondremos a su disposición el nuevo aviso antes del
+tratamiento y solicitaremos la autorización correspondiente. Publicar un
+cambio no autoriza usos retroactivos ni sustituye un consentimiento
+exigible.</p>
+<p>Si considera que no hemos atendido debidamente sus derechos, puede
+acudir a la <strong>Secretaría Anticorrupción y Buen Gobierno</strong>,
+autoridad competente para la protección de datos en posesión de
+particulares, por sus medios oficiales. Este aviso no limita sus
+derechos ni las facultades de la autoridad.</p>
+
+
+    </article>
+    <aside class="lg-toc"><h5>Contenido</h5><a href="#1-quién-trata-sus-datos-y-cómo-contactarnos">1. Quién trata sus datos y cómo contactarnos</a><a href="#2-a-quién-se-dirige-este-aviso">2. A quién se dirige este aviso</a><a href="#3-qué-datos-utilizamos-y-de-dónde-provienen">3. Qué datos utilizamos y de dónde provienen</a><a href="#4-para-qué-utilizamos-los-datos-propios">4. Para qué utilizamos los datos propios</a><a href="#5-qué-hacemos-por-cuenta-de-nuestros-clientes">5. Qué hacemos por cuenta de nuestros Clientes</a><a href="#6-cuándo-solicitamos-su-consentimiento">6. Cuándo solicitamos su consentimiento</a><a href="#7-con-quién-compartimos-información">7. Con quién compartimos información</a><a href="#8-cookies-y-otras-tecnologías-del-sitio">8. Cookies y otras tecnologías del sitio</a><a href="#9-cómo-ejercer-sus-derechos-arco">9. Cómo ejercer sus derechos ARCO</a><a href="#10-cómo-retirar-el-consentimiento-o-limitar-otros-usos">10. Cómo retirar el consentimiento o limitar otros usos</a><a href="#11-cuánto-tiempo-conservamos-los-datos-y-cómo-los-protegemos">11. Cuánto tiempo conservamos los datos y cómo los protegemos</a><a href="#12-cambios-al-aviso-y-autoridad-competente">12. Cambios al aviso y autoridad competente</a></aside>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top-row">
+      <div class="footer-liftoff-col">
+        <h3>Fluye a tu manera</h3>
+      </div>
+      <div class="footer-links-cols">
+        <div class="footer-col">
+          <h4>Productos</h4>
+          <ul>
+            <li><a href="cobranza">Cobranza</a></li>
+            <li><a href="dispersion">Dispersión</a></li>
+            <li><a href="conciliacion">Conciliación</a></li>
+            <li><a href="bi">Capacidades BI</a></li>
+            <li><a href="#" style="pointer-events: none; opacity: 0.5;">Nexa (Pronto)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Desarrolladores</h4>
+          <ul>
+            <li><a href="../developers">API Reference</a></li>
+            <li><a href="#" class="disabled-link">Guías de Integración</a></li>
+            <li><a href="#" class="disabled-link">Status</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+      <div class="footer-bottom-row">
+      <div class="footer-bottom-left" style="display: flex; align-items: center; gap: 24px;">
+        <img src="../assets/images/logos/flux%20one%20en%20blanco_1.svg" alt="fluX One" class="footer-logo-main no-invert" style="height: 36px; width: auto;" decoding="async">
+        <span style="color: rgba(255,255,255,0.2);">|</span>
+        <a href="https://www.praxisglobe.com/" target="_blank" rel="noopener noreferrer"><img src="../assets/images/logos/PRAXIS%20COLOR.svg" alt="Praxis" class="footer-logo-small no-invert" style="filter: brightness(0) invert(1);" decoding="async"></a>
+      </div>
+      <div class="footer-legal-links">
+        <a href="terminos">Términos y condiciones</a>
+        <a href="aviso-privacidad">Aviso de Privacidad</a>
+        <a href="../politica-cookies">Política de Cookies</a>
+      </div>
+      <div class="footer-bottom-right">
+        <div class="footer-certs">
+          <img src="../assets/images/logos/pci-dss-blanco.svg" alt="PCI DSS" decoding="async">
+          <img src="../assets/images/logos/iso-27001-blanco.svg" alt="ISO 27001" decoding="async">
+        </div>
+      </div>
+    </div>
+      <div class="mx-legal-footer">
+        <p class="mx-legal-main"><strong>Aviso legal e identidad del operador:</strong> fluX One es una plataforma tecnológica operada en México por <strong>Trueque Digital, S.A. de C.V.</strong> Integra sistemas, transmite instrucciones y facilita la conciliación y el análisis de información. No recibe ni custodia los recursos de las operaciones. Los servicios financieros corresponden a los proveedores contratados para cada caso. Trueque responde por los servicios tecnológicos a su cargo.</p>
+        <p class="mx-legal-sub">Trueque Digital, S.A. de C.V. · RFC TDI2103181T1 · Av. Insurgentes Sur 64, Torre B, Oficina 501, Colonia Juárez, Alcaldía Cuauhtémoc, Ciudad de México, C.P. 06600.</p>
+      </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="demo-modal" class="modal">
+    <div class="modal-overlay" onclick="closeModal()"></div>
+    <div class="modal-container">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-header">
+        <h2>Agenda tu demo de fluX</h2>
+        <p>Te contactamos en menos de 24 horas hábiles</p>
+      </div>
+      <form id="modal-demo-form" class="demo-form" onsubmit="submitDemoForm(event)">
+        <div class="form-row">
+          <input type="text" name="nombre" placeholder="Nombre completo" required>
+          <input type="email" name="email" placeholder="Email corporativo" required>
+        </div>
+                <div class="form-row" style="grid-template-columns: 1fr;">
+          <input type="tel" name="telefono" placeholder="Teléfono" required>
+        </div>
+<button type="submit" class="btn-primary" style="margin-top: 24px;">Enviar solicitud →</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/main.js?v=63"></script>
+  <script src="../js/modal.js?v=2"></script>
+  <script>
+    function toggleFaq(element) {
+      element.classList.toggle('active');
+    }
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('menu-toggle');
+      if (menu) {
+        menu.classList.toggle('active');
+        if (btn) btn.classList.toggle('active');
+        document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+      }
+    }
+    function openPanel(panelId) {
+      document.getElementById('panel-main').classList.add('slide-out');
+      document.getElementById(panelId).classList.add('active');
+    }
+    function closePanel(panelId) {
+      document.getElementById(panelId).classList.remove('active');
+      document.getElementById('panel-main').classList.remove('slide-out');
+    }
+  </script>
+
+  <script>
+    (function(){
+      var sw=document.querySelector('.lg-switch');
+      if(sw){sw.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){
+        if(a.classList.contains('on'))return; e.preventDefault();
+        var to=a.getAttribute('href').indexOf('/mx/')>-1?'mx':'co';
+        sw.classList.remove('mx-on','co-on'); sw.classList.add(to+'-on');
+        sw.querySelectorAll('a').forEach(function(x){x.classList.toggle('on',x===a);});
+        document.body.classList.add('lg-leaving');
+        setTimeout(function(){window.location.href=a.href;},430);
+      });});}
+      window.addEventListener('pageshow',function(){document.body.classList.remove('lg-leaving');});
+    })();
+    (function(){
+      var links=[].slice.call(document.querySelectorAll('.lg-toc a'));
+      if(!links.length||!('IntersectionObserver' in window))return;
+      var byId={};links.forEach(function(l){byId[l.getAttribute('href').slice(1)]=l;});
+      var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+        links.forEach(function(l){l.classList.remove('on');});var l=byId[e.target.id];if(l)l.classList.add('on');}});},
+        {rootMargin:'-15% 0px -75% 0px'});
+      document.querySelectorAll('.lg-doc h2[id]').forEach(function(h){obs.observe(h);});
+    })();
+  </script>
+</body>
+</html>

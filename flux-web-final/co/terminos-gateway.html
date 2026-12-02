@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logos/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/images/logos/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/logos/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/logos/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelo Gateway — fluX One Colombia</title>
+  <link rel="stylesheet" href="../css/styles.css?v=ultra_v81">
+  <style>
+    .lg-hero{position:relative;text-align:center;padding:150px 24px 90px;overflow:hidden;background:#000}
+    .lg-hero::before{content:"";position:absolute;left:50%;top:80px;width:min(1500px,170vw);height:760px;transform:translate(-50%,-50%);pointer-events:none;
+      background:
+        radial-gradient(9% 14% at 50% 50%,rgba(255,255,255,.8),rgba(255,255,255,0) 100%),
+        radial-gradient(34% 40% at 50% 50%,rgba(60,184,235,.55),rgba(60,184,235,0) 100%),
+        radial-gradient(50% 58% at 50% 50%,rgba(171,75,150,.45),rgba(171,75,150,0) 100%);
+      filter:blur(34px)}
+    .lg-hero::after{content:"";position:absolute;left:50%;top:80px;width:min(760px,80vw);height:1px;transform:translateX(-50%);
+      background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none}
+    .lg-hero > *{position:relative}
+    .lg-logo-wrap{width:min(980px,88vw);margin:70px auto 0}
+    .lg-logo{width:100%;height:auto;display:block;
+      -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.62) 22%,rgba(0,0,0,.36) 45%,rgba(0,0,0,.16) 68%,rgba(0,0,0,.04) 88%,rgba(0,0,0,0) 100%),linear-gradient(90deg,rgba(0,0,0,.5) 0%,#000 24%,#000 76%,rgba(0,0,0,.5) 100%);-webkit-mask-composite:source-in;
+      mask-image:linear-gradient(180deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.62) 22%,rgba(0,0,0,.36) 45%,rgba(0,0,0,.16) 68%,rgba(0,0,0,.04) 88%,rgba(0,0,0,0) 100%),linear-gradient(90deg,rgba(0,0,0,.5) 0%,#000 24%,#000 76%,rgba(0,0,0,.5) 100%);mask-composite:intersect}
+    .lg-word{margin:6px 0 26px;padding-left:.75em;font-size:clamp(22px,2.6vw,38px);font-weight:200;letter-spacing:.75em;
+      text-transform:uppercase;color:rgba(255,255,255,.92);line-height:1}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .lg-hero p{max-width:640px;margin:0 auto;font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:rgba(255,255,255,.82);font-weight:300}
+    .lg-switch{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:34px;padding:5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+    .lg-switch-pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/2);border-radius:999px;background:#fff;
+      transition:transform .45s cubic-bezier(.65,0,.35,1);z-index:0}
+    .lg-switch.co-on .lg-switch-pill{transform:translateX(0)}
+    .lg-switch.mx-on .lg-switch-pill{transform:translateX(100%)}
+    .lg-switch a{position:relative;z-index:1;display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:8px 22px;border-radius:999px;
+      color:rgba(255,255,255,.72);font-size:.88rem;text-decoration:none;transition:color .35s ease}
+    .lg-switch a img{width:18px;border-radius:2px}
+    .lg-switch a.on{color:#000;font-weight:600}
+    .lg-doc,.lg-nav,.lg-toc{transition:opacity .3s ease}
+    body.lg-leaving .lg-doc,body.lg-leaving .lg-nav,body.lg-leaving .lg-toc{opacity:0}
+    .lg-divider{max-width:1220px;margin:0 auto;border:0;border-top:1px solid rgba(255,255,255,.12)}
+    .lg-wrap{max-width:1280px;margin:0 auto;padding:56px 32px 110px;display:grid;grid-template-columns:300px minmax(0,1fr) 230px;gap:44px;align-items:start;background:#000}
+    .lg-wrap.no-toc{grid-template-columns:300px minmax(0,1fr)}
+    .lg-nav{position:sticky;top:110px;padding:28px 26px;border-radius:16px;border:1px solid rgba(255,255,255,.14);
+      background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));max-height:calc(100vh - 130px);overflow-y:auto}
+    .lg-nav h4{color:#fff;font-size:1rem;font-weight:500;margin:0 0 12px}
+    .lg-nav h4:not(:first-child){margin-top:26px}
+    .lg-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+    .lg-nav a{color:rgba(255,255,255,.55);font-size:.9rem;line-height:1.35;text-decoration:none;font-weight:300}
+    .lg-nav a:hover{color:#fff}
+    .lg-nav a.on{color:#3CB8EB;font-weight:600}
+    .lg-doc{min-width:0;color:rgba(255,255,255,.78)}
+    .lg-doc .lg-title{font-size:clamp(30px,3.6vw,48px);font-weight:500;color:#fff;letter-spacing:-.025em;line-height:1.1;margin:0 0 18px}
+    .lg-doc .lg-meta{font-size:1rem;color:rgba(255,255,255,.75);margin:0 0 34px}
+    .lg-doc h2{font-size:1.35rem;color:#fff;font-weight:600;letter-spacing:-.01em;margin:46px 0 14px;scroll-margin-top:110px}
+    .lg-doc h3{font-size:1.06rem;color:#fff;font-weight:600;margin:28px 0 10px}
+    .lg-doc h4{font-size:.98rem;color:#fff;font-weight:600;margin:22px 0 8px}
+    .lg-doc p,.lg-doc li{font-size:1rem;line-height:1.75;font-weight:300}
+    .lg-doc p{margin:0 0 16px}
+    .lg-doc strong{color:#fff;font-weight:600}
+    .lg-doc a{color:#3CB8EB}
+    .lg-doc ul,.lg-doc ol{padding-left:22px;margin:0 0 18px;display:flex;flex-direction:column;gap:8px}
+    .lg-doc table{width:100%;border-collapse:collapse;margin:8px 0 24px;font-size:.9rem;display:block;overflow-x:auto}
+    .lg-doc th,.lg-doc td{border:1px solid rgba(255,255,255,.14);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.55}
+    .lg-doc th{color:#fff;background:rgba(255,255,255,.05);font-weight:600}
+    .lg-doc blockquote{margin:0 0 16px;padding-left:16px;border-left:2px solid rgba(60,184,235,.6)}
+    .lg-doc h2:not(.lg-title),.lg-doc h3,.lg-doc h4,.lg-toc a,.lg-nav a,.lg-card b{text-transform:none}
+    .lg-nav h4{font-size:.78rem;letter-spacing:.12em;color:rgba(255,255,255,.9)}
+    mark.legal-pending{background:none;color:inherit;padding:0;font-weight:inherit}
+    .lg-toc{position:sticky;top:110px;max-height:calc(100vh - 130px);overflow-y:auto}
+    .lg-toc h5{color:#fff;font-size:1.05rem;font-weight:600;margin:0 0 14px}
+    .lg-toc a{display:block;color:rgba(255,255,255,.85);font-size:.86rem;line-height:1.4;padding:5px 0;text-decoration:none;font-weight:400}
+    .lg-toc a:hover,.lg-toc a.on{color:#3CB8EB}
+    .lg-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:6px 0 34px}
+    .lg-card{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:16px;border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));text-decoration:none;transition:transform .2s,border-color .2s}
+    .lg-card:hover{transform:translateY(-3px);border-color:rgba(60,184,235,.55)}
+    .lg-card b{color:#fff;font-size:1.05rem;font-weight:600}
+    .lg-card span{color:rgba(255,255,255,.62);font-size:.9rem;line-height:1.5;font-weight:300}
+    .lg-card i{font-style:normal;color:#3CB8EB;font-size:.85rem;margin-top:auto}
+    .lg-help{margin-top:10px;padding:26px;border-radius:16px;background:rgba(60,184,235,.07);border:1px solid rgba(60,184,235,.25)}
+    .lg-help b{color:#fff}
+    @media (max-width:1180px){.lg-wrap{grid-template-columns:260px minmax(0,1fr)}.lg-toc{display:none}}
+    @media (max-width:820px){
+      .lg-hero{padding:120px 16px 56px}
+      .lg-hero::before{width:150vw;height:340px;top:70px;filter:blur(22px);
+        background:
+          radial-gradient(7% 12% at 50% 50%,rgba(255,255,255,.7),rgba(255,255,255,0) 100%),
+          radial-gradient(22% 30% at 50% 50%,rgba(60,184,235,.45),rgba(60,184,235,0) 100%),
+          radial-gradient(36% 46% at 50% 50%,rgba(171,75,150,.35),rgba(171,75,150,0) 100%)}
+      .lg-hero::after{top:70px;width:60vw}
+      .lg-word{letter-spacing:.55em;padding-left:.55em}
+      .lg-logo-wrap{margin-top:36px}
+      .lg-wrap,.lg-wrap.no-toc{grid-template-columns:1fr;padding:32px 20px 80px !important;gap:28px;box-sizing:border-box;width:100%}
+      .lg-nav{box-sizing:border-box;width:100%}
+      .lg-nav{position:static;max-height:none}
+    }
+</style>
+  <script>
+    if (sessionStorage.getItem('flux_preloader_loaded')) {
+      document.documentElement.classList.add('preloader-skip');
+    }
+  </script>
+</head>
+<body class="preloader-active">
+  <!-- fluX Preloader -->
+  <div id="flux-preloader">
+    <div class="preloader-content">
+      <img src="../assets/images/logos/xo%20banco.svg" alt="fluX" class="preloader-logo" decoding="async">
+      <div class="preloader-rings">
+        <div class="preloader-ring"></div>
+        <div class="preloader-ring"></div>
+        <div class="preloader-ring"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="./" class="logo nav-logo">
+        <img src="../assets/images/logos/flux%20one%20en%20blanco_1.svg" alt="fluX One" class="logo-blanco" decoding="async">
+        <img src="../assets/images/logos/flux%20one%20en%20negro_1.svg" alt="fluX One" class="logo-negro" decoding="async">
+      </a>
+      
+      <ul class="nav-menu">
+        <li class="dropdown mega-dropdown">
+          <a href="#">Productos <span>▾</span></a>
+          <div class="dropdown-menu mega-menu-panel">
+            <div class="mega-menu-content">
+              <div class="mega-menu-phrase">
+                <h3>INFRAESTRUCTURA DE NUEVA GENERACIÓN</h3>
+              </div>
+              <div class="mega-menu-divider"></div>
+              <div class="mega-menu-list-container">
+                <span class="mega-menu-subtitle">PRODUCTOS</span>
+                <ul class="mega-menu-links vertical-links">
+                  <li><a href="recaudo">Recaudo</a></li>
+                  <li><a href="dispersion">Dispersión</a></li>
+                  <li><a href="conciliacion">Conciliación</a></li>
+                  <li><a href="bi">Capacidades BI</a></li>
+                  <li><a href="#" style="pointer-events: none; opacity: 0.5;">Nexa (Pronto)</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li><a href="nosotros">Nosotros</a></li>
+        <li><a href="../developers">Desarrolladores</a></li>
+        <li class="dropdown mega-dropdown">
+          <a href="#">Recursos <span>▾</span></a>
+          <div class="dropdown-menu mega-menu-panel">
+            <div class="mega-menu-content">
+              <div class="mega-menu-phrase">
+                <h3>CONOCIMIENTO Y SOPORTE</h3>
+              </div>
+              <div class="mega-menu-divider"></div>
+              <div class="mega-menu-list-container">
+                <span class="mega-menu-subtitle">RECURSOS</span>
+                <ul class="mega-menu-links vertical-links">
+                  <li><a href="blog">Blog</a></li>
+                  <li><a href="faq">Preguntas Frecuentes</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
+        
+        <!-- COUNTRY SELECTOR -->
+        <li class="country-selector dropdown">
+          <a href="#" id="current-country">
+            <img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/co.svg" width="18" height="13" style="border-radius:2px;vertical-align:middle;display:inline-block;" alt="CO" id="current-flag-img" loading="lazy" decoding="async"> <span id="current-country-text">Col</span> <span>▾</span>
+          </a>
+          <ul class="dropdown-menu" style="background: #000000; border: 1px solid rgba(255,255,255,0.08);">
+            <li><a href="faq"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/co.svg" width="18" height="13" style="border-radius:2px;vertical-align:middle;display:inline-block;" alt="CO" loading="lazy" decoding="async"> Colombia</a></li>
+            <li><a href="../mx/faq"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/mx.svg" width="18" height="13" style="border-radius:2px;vertical-align:middle;display:inline-block;" alt="MX" loading="lazy" decoding="async"> México</a></li>
+          </ul>
+        </li>
+        
+        <!-- LANGUAGE SELECTOR -->
+        <li class="language-selector dropdown" style="margin-left: 8px;">
+          <a href="#" id="current-lang">
+            <span style="font-size: 0.875rem; font-weight: 500; color: var(--flux-gray-300); vertical-align: middle;">ES</span> <span>▾</span>
+          </a>
+          <ul class="dropdown-menu" style="background: #000000; min-width: 100px; border: 1px solid rgba(255,255,255,0.08);">
+            <li><a href="faq"><span style="font-size: 0.85rem;">Español</span></a></li>
+            <li><a href="../en/faq"><span style="font-size: 0.85rem;">English</span></a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-text hide-mobile" onclick="window.location.href='login'">Iniciar sesión</button>
+        <button class="btn-primary hide-mobile" onclick="openModal()">Comienza hoy</button>
+        
+        <!-- Hamburger Menu — 3 lines for proper X animation -->
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE OVERLAY MENU -->
+  <div class="mobile-menu-overlay" id="mobile-menu" role="dialog" aria-modal="true">
+    <div class="mobile-menu-drawer">
+      <div class="mobile-menu-header">
+        <a href="./" style="display: flex; align-items: center;"><img src="../assets/images/logos/xo%20banco.svg" alt="fluX One" class="mobile-drawer-logo" decoding="async"></a>
+        <button class="mobile-menu-close" onclick="toggleMenu()" aria-label="Cerrar menú">✕</button>
+      </div>
+      
+      <div class="menu-content" style="padding: 0; flex: 1; display: flex;">
+        <div class="menu-panels-container">
+          
+          <!-- PANEL 1: MAIN MENU -->
+          <div class="menu-panel panel-main" id="panel-main" style="padding: 32px;">
+            <nav class="mobile-nav">
+              <a href="./" class="mobile-link" onclick="toggleMenu()">Inicio</a>
+              <button class="drilldown-btn" onclick="openPanel('panel-productos')">
+                Productos <span class="drilldown-arrow">›</span>
+              </button>
+              <a href="nosotros.html" class="mobile-link" onclick="toggleMenu()">Nosotros</a>
+              <button class="drilldown-btn" onclick="openPanel('panel-recursos')">
+                Recursos <span class="drilldown-arrow">›</span>
+              </button>
+              <a href="../developers" class="mobile-link" onclick="toggleMenu()">Desarrolladores</a>
+              <a href="#contacto" class="mobile-link" onclick="toggleMenu()">Hablemos</a>
+            </nav>
+            
+            <div class="mobile-cta-group">
+              <a href="login" class="btn-text mobile-login-btn" style="text-decoration:none;" onclick="toggleMenu()">Iniciar sesión</a>
+              <a href="#" class="btn-primary mobile-signup-btn" style="text-decoration:none;" onclick="toggleMenu(); openModal();">Comienza hoy</a>
+            </div>
+            
+            <div class="menu-footer">
+                            <div class="menu-country">
+                <a href="./" class="active"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/co.svg" width="16" height="11" style="border-radius:1px;vertical-align:middle;margin-right:4px;" alt="CO"> CO</a>
+                <span class="divider">|</span>
+                <a href="../mx/"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/mx.svg" width="16" height="11" style="border-radius:1px;vertical-align:middle;margin-right:4px;" alt="MX"> MX</a>
+              </div>
+              <div class="menu-lang">
+                <a href="faq" class="active">ES</a>
+                <span class="divider">|</span>
+                <a href="../en/faq">EN</a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- PANEL 2: PRODUCTOS -->
+          <div class="menu-panel panel-sub" id="panel-productos" style="padding: 32px;">
+            <div class="panel-header">
+              <button class="back-btn" onclick="closePanel('panel-productos')">‹ Volver</button>
+              <div class="panel-title">Productos</div>
+            </div>
+            <nav class="mobile-nav">
+              <a href="recaudo" class="mobile-link" onclick="toggleMenu()">Recaudo Inteligente</a>
+              <a href="dispersion" class="mobile-link" onclick="toggleMenu()">Dispersión Automática</a>
+              <a href="conciliacion" class="mobile-link" onclick="toggleMenu()">Conciliación en tiempo real</a>
+              <a href="bi" class="mobile-link" onclick="toggleMenu()">Capacidades BI</a>
+              <a href="#" class="mobile-link" style="pointer-events: none; opacity: 0.5;" onclick="toggleMenu()">Nexa (Pronto)</a>
+            </nav>
+          </div>
+
+          <!-- PANEL 3: RECURSOS -->
+          <div class="menu-panel panel-sub" id="panel-recursos" style="padding: 32px;">
+            <div class="panel-header">
+              <button class="back-btn" onclick="closePanel('panel-recursos')">‹ Volver</button>
+              <div class="panel-title">Recursos</div>
+            </div>
+            <nav class="mobile-nav">
+              <a href="blog" class="mobile-link" onclick="toggleMenu()">Blog</a>
+              <a href="faq" class="mobile-link" onclick="toggleMenu()">Preguntas Frecuentes</a>
+            </nav>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="lg-hero">
+    <div class="lg-logo-wrap" aria-hidden="true"><img class="lg-logo" src="../assets/images/logos/flux%20one%20en%20blanco_1.svg" alt=""></div>
+    <h1 class="lg-word"><span class="sr-only">fluX One </span>Legal</h1>
+    <p>Aquí encuentras los términos y políticas que aplican al sitio, la plataforma y los servicios de fluX One en Colombia.</p>
+    <nav class="lg-switch co-on" aria-label="País"><span class="lg-switch-pill" aria-hidden="true"></span><a class="on" href="../co/legal"><img src="https://flagcdn.com/w40/co.png" alt="">Colombia</a><a class="" href="../mx/legal"><img src="https://flagcdn.com/w40/mx.png" alt="">México</a></nav>
+  </header>
+  <hr class="lg-divider">
+  <section class="lg-wrap">
+    <aside class="lg-nav"><h4>Términos</h4><ul><li><a href="../terminos">Términos y Condiciones del sitio</a></li><li><a class="on" href="terminos-gateway">Modelo Gateway</a></li><li><a href="terminos-agregador">Modelo Agregador</a></li></ul><h4>Atención y pagos</h4><ul><li><a href="pqrs">Política de PQRS</a></li><li><a href="contracargos">Contracargos y disputas</a></li></ul><h4>Privacidad y datos</h4><ul><li><a href="tratamiento-datos">Tratamiento de Datos Personales</a></li><li><a href="../politica-cookies">Política de Cookies</a></li><li><a href="../eliminacion-datos">Eliminación de datos</a></li></ul></aside>
+    <article class="lg-doc">
+      <h2 class="lg-title" style="margin-top:0">Términos y Condiciones · Modelo Gateway</h2>
+      <p class="lg-meta">FLUXONE COLOMBIA S.A.S. · NIT 901.253.464-8</p>
+<h2 id="1-identificación-de-las-partes-ámbito-y-documentos-integrant">1. Identificación de las partes, ámbito y documentos integrantes</h2>
+<p>Los presentes Términos y Condiciones del Servicio Gateway de Pagos
+(en adelante, los «Términos») son expedidos por FLUXONE COLOMBIA S.A.S.,
+sociedad comercial identificada con NIT 901.253.464-8 (en adelante,
+«FLUXONE»), y regulan de manera exclusiva la relación entre FLUXONE y la
+persona natural o jurídica que solicita, acepta o utiliza el servicio de
+pasarela de pagos de FLUXONE bajo el modelo Gateway (en adelante, «EL
+COMERCIO»). FLUXONE y EL COMERCIO se denominan conjuntamente «las
+Partes».</p>
+<h4>1.1. Consideraciones</h3>
+<blockquote>
+<p>1. FLUXONE es una sociedad dedicada al desarrollo de tecnología, al
+procesamiento y a la orquestación de pagos digitales, y es titular de la
+plataforma tecnológica mediante la cual presta los servicios descritos
+en estos Términos (en adelante, la «Plataforma»).</p>
+<p>2. En el modelo Gateway, FLUXONE actúa como intermediario tecnológico
+entre EL COMERCIO y FLUXONE: no recibe, no administra ni dispersa los
+recursos del recaudo, que se abonan directamente en la cuenta de EL
+COMERCIO en su Entidad Financiera recaudadora.</p>
+<p>3. EL COMERCIO ofrece bienes o servicios a través de internet, cuenta
+con su propia cuenta de recaudo y requiere integrarse a FLUXONE mediante
+una pasarela certificada.</p>
+<p>4. La relación entre las Partes es de naturaleza mercantil y busca la
+prestación de un servicio tecnológico a cambio de una contraprestación
+económica.</p>
+</blockquote>
+<h4>1.2. Ficha del documento</h3>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 67%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Concepto</strong></th>
+<th><strong>Detalle</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Emisor</td>
+<td>FLUXONE COLOMBIA S.A.S. (NIT 901.253.464-8)</td>
+</tr>
+<tr class="even">
+<td>Servicio</td>
+<td>Pasarela de pagos modelo Gateway</td>
+</tr>
+<tr class="odd">
+<td>Destinatario</td>
+<td>Persona natural o jurídica con cuenta de recaudo propia, vinculada
+como Comercio Gateway</td>
+</tr>
+<tr class="even">
+<td>Versión</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+<h4>1.3. Documentos integrantes y prelación</h3>
+<p>Forman parte integral de estos Términos y son de obligatorio
+cumplimiento:</p>
+<blockquote>
+<p>1. El formulario de vinculación y la Propuesta Económica aceptada por
+EL COMERCIO.</p>
+<p>2. Anexo 1: Tarifas, planes transaccionales y costos.</p>
+<p>3. Anexo 2: Integración técnica, certificación y niveles de
+servicio.</p>
+<p>4. Anexo 3: Actividades con requisitos adicionales.</p>
+<p>6. Anexo 4: Política de tratamiento de datos</p>
+<p>7. Anexo 5: Autorización de tratamiento de datos personales.</p>
+<p>8. Anexo 6. Política de contracargos</p>
+<p>9. Anexo 7. Política de PQRS</p>
+</blockquote>
+<p>En caso de contradicción, prevalecerán, en su orden: (i) la ley
+colombiana; (ii) las reglas de FLUXONE, de ACH COLOMBIA y de las
+Entidades Financieras en lo relativo a la operación del servicio
+FLUXONE; (iii) los Anexos; (iv) estos Términos; y (v) la Propuesta
+Económica, salvo en lo que se refiera a tarifas, donde prevalecerá esta
+última.</p>
+<h4>1.4. Canales oficiales</h3>
+<p>La información transaccional, los avisos sobre cambios en el servicio
+y la versión vigente de estos Términos se publican en el sitio web
+oficial de FLUXONE y en el módulo administrativo de la Plataforma. Las
+solicitudes, reclamos y notificaciones se tramitan por los canales de
+atención que FLUXONE publique en dichos medios.</p>
+<h2 id="2-definiciones">2. Definiciones</h2>
+<p>Para todos los efectos de estos Términos, los siguientes términos
+tendrán el significado que se indica, ya sea en singular o en
+plural:</p>
+<ul>
+<li><p><strong>API:</strong> interfaz de programación de aplicaciones
+mediante la cual la Plataforma y EL COMERCIO se comunican con
+FLUXONE.</p></li>
+<li><p><strong>Cuenta de Recaudo:</strong> cuenta de ahorros o corriente
+de la cual EL COMERCIO es titular en una Entidad Financiera Recaudadora
+y a la cual se abona los fondos de sus ventas. No se admiten cuentas a
+nombre de terceros, NIT asociados, patrimonios autónomos o fiducias,
+salvo lo previsto en Anexo 3.</p></li>
+<li><p><strong>Certificación:</strong> proceso mediante el cual FLUXONE
+y EL COMERCIO prueban el cumplimiento del check list técnico para
+operar, incluida la presentación como desarrollo propio.</p></li>
+<li><p><strong>Código de Servicio:</strong> identificador creado en
+FLUXONE para cada empresa, asociado a una cuenta de recaudo y a sus
+reglas de negocio.</p></li>
+<li><p><strong>EL COMERCIO:</strong> persona natural o jurídica que se
+vincula a través de la pasarela de FLUXONE y recibe los recursos de sus
+ventas directamente en su Cuenta de Recaudo.</p></li>
+<li><p><strong>Conciliación:</strong> proceso de verificación de la
+información procesada para identificar diferencias o
+inconsistencias.</p></li>
+<li><p><strong>Credenciales:</strong> usuarios, contraseñas, Client ID,
+Client Secret, API Key, tokens, certificados digitales y demás
+mecanismos de autenticación asignados a EL COMERCIO o a
+FLUXONE.</p></li>
+<li><p><strong>CUS (Código Único de Seguimiento):</strong> número que
+FLUXONE asigna a cada transacción y que permite su
+trazabilidad.</p></li>
+<li><p><strong>Datos Personales:</strong> cualquier información
+vinculada o que pueda asociarse a una persona natural determinada o
+determinable.</p></li>
+<li><p><strong>Día Hábil:</strong> día que no sea sábado, domingo ni
+festivo en la República de Colombia.</p></li>
+<li><p><strong>Entidad Financiera Autorizadora:</strong> entidad donde
+el Usuario Pagador tiene su cuenta, que autentica al usuario y aprueba o
+niega el pago.</p></li>
+<li><p><strong>Entidad Financiera Recaudadora:</strong> entidad donde EL
+COMERCIO tiene su Cuenta de Recaudo y que define las condiciones de
+recaudo y sus tarifas.</p></li>
+<li><p><strong>Gateway:</strong> empresa que presta servicios a otras
+empresas que no cuentan con la infraestructura tecnológica para acceder
+a servicios de pago, y que ofrece desarrollo o intermediación
+tecnológica de conexión a medios de pago, sin recaudar a nombre de
+terceros. En estos Términos, FLUXONE.</p></li>
+<li><p><strong>Incidente de Seguridad:</strong> evento que compromete o
+puede comprometer la confidencialidad, integridad o disponibilidad de la
+información, las Credenciales o la Plataforma.</p></li>
+<li><p><strong>Intermediación Tecnológica:</strong> servicio de conexión
+de EL COMERCIO al botón de pagos FLUXONE mediante la
+Plataforma.</p></li>
+<li><p><strong>LA/FT/FPADM:</strong> lavado de activos, financiación del
+terrorismo y financiación de la proliferación de armas de destrucción
+masiva.</p></li>
+<li><p><strong>Módulo Administrativo FLUXONE:</strong> herramienta de
+ACH COLOMBIA en la que usuarios autorizados de EL COMERCIO consultan
+transacciones y descargan reportes para su conciliación.</p></li>
+<li><p><strong>Plan Transaccional:</strong> bolsa prepagada de
+transacciones con vigencia definida, según el Anexo 1.</p></li>
+<li><p><strong>Propuesta Económica:</strong> documento aceptado por EL
+COMERCIO que fija las tarifas y condiciones económicas
+particulares.</p></li>
+<li><p><strong>Reversión:</strong> devolución del valor de una
+transacción al Usuario Pagador, por solicitud de EL COMERCIO, por
+reclamación del pagador, por orden de una Entidad Financiera o por
+aplicación del artículo 51 de la Ley 1480 de 2011 y el Decreto 587 de
+2016.</p></li>
+<li><p><strong>SAGRILAFT:</strong> sistema de autocontrol y gestión del
+riesgo integral de LA/FT/FPADM adoptado por FLUXONE.</p></li>
+<li><p><strong>Sonda:</strong> proceso mediante el cual consultan el
+estado de una transacción cuando se pierde la comunicación antes de la
+confirmación final.</p></li>
+<li><p><strong>Tasa de Aprobación:</strong> relación mensual entre
+transacciones aprobadas y transacciones iniciadas, calculada conforme al
+numeral 6.3.</p></li>
+<li><p><strong>Tratamiento, Responsable y Encargado:</strong> los
+definidos en la Ley 1581 de 2012 y el Decreto 1074 de 2015.</p></li>
+<li><p><strong>Transacción:</strong> conjunto de datos organizados e
+indivisibles entre actores del sistema, que puede ser financiera o de
+información.</p></li>
+<li><p><strong>Usuario Pagador:</strong> persona natural o jurídica que
+paga a EL COMERCIO mediante FLUXONE.</p></li>
+</ul>
+<h2 id="3-objeto-alcance-naturaleza-del-servicio-y-aceptación">3. Objeto, alcance, naturaleza del servicio y aceptación</h2>
+<h4>3.1. Objeto</h3>
+<p>FLUXONE prestará a EL COMERCIO, de forma no exclusiva, el servicio de
+pasarela de pagos modelo Gateway, que comprende: (i) el desarrollo y la
+integración tecnológica de EL COMERCIO mediante la conexión API de
+FLUXONE; (ii) el acompañamiento en la certificación técnica ante ACH
+COLOMBIA; (iii) la transmisión de las solicitudes de pago, la consulta
+de estados y la ejecución de la sonda; y (iv) el soporte técnico de la
+integración, todo conforme a estos Términos.</p>
+<p><strong>3.2. Naturaleza del servicio</strong></p>
+<blockquote>
+<p>1. El servicio es exclusivamente de intermediación tecnológica.
+FLUXONE no recibe, no custodia, no administra, no concentra ni dispersa
+los recursos de las ventas de EL COMERCIO, que FLUXONE abona
+directamente en la Cuenta de Recaudo de EL COMERCIO. FLUXONE no es una
+entidad bancaria ni presta servicios bancarios.</p>
+<p>2. EL COMERCIO es el principal responsable frente a sus Usuarios
+Pagadores por las ventas realizadas, por la liquidación del valor a
+pagar y por la entrega y calidad de los bienes o servicios.</p>
+<p>3. La autenticación del Usuario Pagador y la autorización del pago
+son responsabilidad de la Entidad Financiera Autorizadora. FLUXONE no es
+parte de la relación comercial entre EL COMERCIO y sus Usuarios
+Pagadores.</p>
+<p>4. La relación contractual de recaudo, sus condiciones y sus tarifas
+se celebran entre EL COMERCIO y su Entidad Financiera Recaudadora.
+FLUXONE no interviene en ellas.</p>
+<p>5. EL COMERCIO utilizará el servicio exclusivamente para recaudos
+propios. No podrá recaudar en nombre de terceros ni actuar como
+agregador, subagregador, puente o facilitador, salvo autorización previa
+de ACH COLOMBIA y certificación como agregador. El incumplimiento puede
+dar lugar a la desconexión inmediata del servicio.</p>
+</blockquote>
+<h4>3.3. Alcance</h3>
+<p>El servicio comprende únicamente las funcionalidades y los medios de
+pago habilitados por FLUXONE en la Plataforma. FLUXONE podrá modificar
+funcionalidades por razones técnicas, regulatorias, de riesgo o de
+exigencia de terceros, informando a EL COMERCIO con la antelación
+razonable que cada caso permita.</p>
+<h4>3.4. Aceptación y perfeccionamiento</h3>
+<blockquote>
+<p>1. EL COMERCIO acepta estos Términos al firmarlos física o
+digitalmente, al diligenciar el formulario de vinculación marcando la
+casilla de aceptación, o al utilizar el servicio. La aceptación por
+medios electrónicos tiene plena validez conforme a la Ley 527 de 1999 y
+el Decreto 2364 de 2012.</p>
+<p>2. El perfeccionamiento no obliga a FLUXONE a activar el servicio
+mientras EL COMERCIO no complete y supere el proceso de vinculación del
+numeral 4.</p>
+<p>3. Quien acepta en nombre de una persona jurídica declara tener
+facultades suficientes para obligarla.</p>
+</blockquote>
+<h4>3.5. Vigencia y renovación</h3>
+<p>Los Términos tienen vigencia de doce (12) meses contados desde la
+entrega del ambiente de producción y se renovarán automáticamente por
+periodos iguales cuando EL COMERCIO adquiera un nuevo Plan Transaccional
+o renueve el existente, salvo aviso escrito de cualquiera de las Partes
+con treinta (30) días calendario de antelación al vencimiento. La
+terminación y suspensión se rigen por el numeral 12.</p>
+<h4>3.6. Modificaciones</h3>
+<blockquote>
+<p>1. FLUXONE podrá modificar estos Términos por cambios legales,
+regulatorios, tecnológicos, operativos o comerciales, y por cambios en
+FLUXONE o en las reglas de ACH COLOMBIA.</p>
+<p>2. Las modificaciones se notificarán por correo electrónico, por el
+Portal o por el sitio web oficial con quince (15) días calendario de
+antelación. Los cambios impuestos por ley, por autoridad o por FLUXONE
+con plazo inferior podrán aplicarse desde la fecha en que sean
+exigibles.</p>
+<p>3. Si EL COMERCIO no acepta una modificación material, podrá terminar
+el servicio sin penalidad dentro del plazo de preaviso, sujeto al pago
+de lo ya causado. La continuidad en el uso del servicio implica
+aceptación.</p>
+</blockquote>
+<h4>3.7. No exclusividad e independencia</h3>
+<p>El servicio no es exclusivo. FLUXONE puede prestarlo a otros
+comercios y EL COMERCIO puede contratar servicios similares con
+terceros, sin perjuicio de lo previsto sobre actividades prohibidas.
+Entre las Partes no existe sociedad, cuentas en participación, agencia
+comercial, mandato, representación, relación laboral ni franquicia.</p>
+<h2 id="4-vinculación-del-comercio-gateway-certificación-y-debida-di">4. Vinculación del comercio gateway, certificación y debida diligencia</h2>
+<h4>4.1. Etapas y plazos estimados</h3>
+<p>Los plazos son estimados, se cuentan en Días Hábiles desde que EL
+COMERCIO entregue la información completa y no constituyen compromiso de
+resultado, pues dependen de terceros (ACH COLOMBIA y Entidades
+Financieras).</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 33%" />
+<col style="width: 49%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Etapa</strong></th>
+<th><strong>Qué ocurre</strong></th>
+<th><strong>Plazo estimado</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Solicitud y recepción de documentos</td>
+<td>EL COMERCIO diligencia el formulario, acepta estos Términos y
+adjunta los documentos del numeral 4.2</td>
+<td>Según EL COMERCIO</td>
+</tr>
+<tr class="even">
+<td>Verificación documental y debida diligencia</td>
+<td>FLUXONE valida documentos, consultas listas restrictivas y evalúa el
+perfil de riesgo</td>
+<td>3 días</td>
+</tr>
+<tr class="odd">
+<td>Registro en FLUXONE</td>
+<td>FLUXONE registra la empresa, asignan certificador y crean la regla
+de negocio</td>
+<td>1 a 3 días</td>
+</tr>
+<tr class="even">
+<td>Credenciales API y desarrollo</td>
+<td>Entrega de credenciales de pruebas y acompañamiento en la
+integración</td>
+<td>2 días, más el tiempo de desarrollo de EL COMERCIO</td>
+</tr>
+<tr class="odd">
+<td>Pruebas y Certificación</td>
+<td>Pruebas de conectividad y cumplimiento del Check List de
+Certificación</td>
+<td>3 días</td>
+</tr>
+<tr class="even">
+<td>Producción</td>
+<td>Creación de la cuenta recaudadora y del Código de Servicio,
+aprobación de la Entidad Financiera, credenciales productivas y primera
+transacción</td>
+<td>5 días, más el tiempo de la Entidad Financiera</td>
+</tr>
+</tbody>
+</table>
+<h4>4.2. Documentos y datos requeridos</h3>
+<p>EL COMERCIO entregará, según su naturaleza, los siguientes
+documentos, en original digital, vigentes y legibles:</p>
+<blockquote>
+<p>1. Persona jurídica: certificado de existencia y representación legal
+con expedición no superior a noventa (90) días; RUT actualizado; copia
+del documento de identidad del representante legal; composición
+accionaria y beneficiarios finales con participación igual o superior al
+cinco por ciento (5%).</p>
+<p>2. Persona natural: cédula de ciudadanía, RUT y, si no cuenta con
+certificado de matrícula mercantil, una declaración de las razones por
+las que no lo tiene.</p>
+<p>3. Carta de presentación de su Entidad Financiera Recaudadora (cuando
+FLUXONE o la entidad la exijan) y certificación bancaria que indique
+titular, NIT o documento, número y tipo de cuenta.</p>
+<p>4. Formato de usuarios autorizados para el Módulo Administrativo
+FLUXONE, firmado por el representante legal y tramitado a través de su
+Entidad Financiera.</p>
+<p>5. Descripción de la actividad económica y código CIIU, dirección del
+sitio web o aplicación, políticas de devolución, garantías y términos y
+condiciones de venta a sus clientes.</p>
+<p>6. Licencias, permisos y certificaciones que su actividad exija
+(Anexo 3).</p>
+<p>7. Cualquier información adicional que FLUXONE, ACH COLOMBIA o la
+Entidad Financiera consideren necesaria para la debida diligencia.</p>
+</blockquote>
+<h4>4.3. Debida diligencia y conocimiento del cliente</h3>
+<blockquote>
+<p>1. FLUXONE verificará la información del comercio, de sus
+representantes y de sus socios o accionistas con participación igual o
+superior al cinco por ciento (5%) en fuentes públicas y privadas,
+incluidas listas restrictivas y de sanciones nacionales e
+internacionales.</p>
+<p>2. FLUXONE podrá realizar visitas, solicitar evidencia de la
+actividad comercial (inventario, facturación, ubicación) y monitorear a
+los comercios de reciente vinculación para detectar comercios fachada o
+suplantaciones.</p>
+<p>3. EL COMERCIO actualizará su información al menos una vez al año y
+cada vez que se modifique, y autoriza las consultas y verificaciones
+anteriores.</p>
+<p>4. FLUXONE podrá negar la vinculación con decisión motivada, sin que
+ello genere indemnización alguna.</p>
+</blockquote>
+<h4>4.4. Certificación como desarrollo propio</h3>
+<blockquote>
+<p>1. Para el modelo Gateway, la integración se certifica presentando a
+EL COMERCIO como desarrollo propio, y EL COMERCIO deberá cumplir el
+Check List de Certificación en su totalidad.</p>
+<p>2. Si EL COMERCIO no cumple el Check List en producción, se podrá
+exigir recertificación y acordar un plazo para cumplirlo; vencido el
+plazo, podrá suspender el servicio. FLUXONE trasladará a EL COMERCIO ese
+plazo y la suspensión.</p>
+<p>3. FLUXONE podrá retirar la pasarela de un comercio que no complete
+la certificación en el plazo de dos (2) meses contados desde la
+aprobación de su solicitud, y exigir un nuevo trámite de
+vinculación.</p>
+</blockquote>
+<h4>4.5. Información del comercio reportada a FLUXONE</h3>
+<p>EL COMERCIO autoriza a FLUXONE a enviar sus datos reales: tipo y
+número de documento, razón social y código CIIU. EL COMERCIO garantiza
+que esa información es veraz y responde por cualquier inexactitud. El
+incumplimiento de este deber infringe los lineamientos de seguridad,
+fraude y SAGRILAFT y puede dar lugar a la desconexión del servicio.</p>
+<h4>4.6. Actividades prohibidas y actividades con requisitos adicionales</h3>
+<blockquote>
+<p>1. EL COMERCIO no podrá usar el servicio para las actividades
+prohibidas del Anexo 3, entre ellas: vínculos con actividades ilícitas,
+captación de recursos de terceros sin vigilancia del ente regulador, y
+empresas no constituidas legalmente.</p>
+<p>2. Las actividades listadas en el Anexo 3 como sujetas a requisitos
+adicionales solo se vinculan previa entrega de las certificaciones allí
+indicadas.</p>
+<p>3. FLUXONE podrá negarse a vincular o desvincular actividades que
+excedan el nivel de riesgo aceptado por FLUXONE, por ACH COLOMBIA o por
+las Entidades Financieras.</p>
+</blockquote>
+<h4>4.7. Límites transaccionales</h3>
+<p>El Código de Servicio de EL COMERCIO quedará sujeto a los límites por
+transacción y acumulados que FLUXONE defina según el perfil de riesgo.
+Las transacciones que excedan el límite serán rechazadas.</p>
+<h4>4.8. Cambios que exigen recertificación</h3>
+<p>EL COMERCIO informará a FLUXONE, con treinta (30) días calendario de
+antelación cuando sea posible, cualquier cambio de NIT, razón social,
+actividad económica, cuenta de recaudo, política de firewall, esquema de
+comunicación, página web o desarrollos propios que afecten la conexión
+con la Plataforma.</p>
+<h2 id="5-integración-técnica-y-operación-del-servicio-gateway">5. Integración técnica y operación del servicio gateway</h2>
+<h4>5.1. Flujo de pago en línea</h3>
+<blockquote>
+<p>1. El Usuario Pagador selecciona en el sitio de EL COMERCIO el
+producto o servicio y la opción de pago por FLUXONE. La liquidación y el
+valor para pagar son responsabilidad de EL COMERCIO, y no se puede
+cambiar el monto dentro del proceso de pago.</p>
+<p>2. La Plataforma consulta la lista de Entidades Financieras
+disponibles, que se actualiza como mínimo una vez al día.</p>
+<p>3. El Usuario elige su Entidad Financiera y la Plataforma envía los
+datos de la transacción y los datos de registro del pagador.</p>
+<p>4. Se registra la transacción, la inicia con la Entidad Financiera y
+redirige al Usuario a su sitio seguro, donde la entidad lo autentica y
+autoriza o niega el pago.</p>
+<p>5. La Entidad Financiera informa a FLUXONE el resultado, FLUXONE lo
+comunica a la Plataforma y el Usuario retorna al sitio de EL COMERCIO,
+que le confirma el resultado.</p>
+<p>6. La Plataforma consulta el resultado en la API de FLUXONE y lo
+expone a EL COMERCIO. La información que circula se registra en las
+bases de datos de FLUXONE con fines de trazabilidad.</p>
+</blockquote>
+<p>FLUXONE no solicita claves bancarias al Usuario ni almacena
+información financiera de este.</p>
+<h4>5.2. Datos que EL COMERCIO debe enviar en cada transacción</h3>
+<blockquote>
+<p>1. Del Usuario Pagador: tipo y número de documento, nombre completo,
+correo electrónico, número de teléfono y dirección, mediante el método
+de creación de transacción.</p>
+<p>2. De la operación: valor, referencia, descripción y las tres
+referencias definidas de Integración, con información coherente, real y
+confiable.</p>
+</blockquote>
+<p>EL COMERCIO garantiza que cuenta con la autorización de los titulares
+para entregar estos datos a FLUXONE, y a las Entidades Financieras.
+Enviar datos falsos, genéricos o incompletos puede dar lugar al rechazo
+de las transacciones, a la suspensión y a la desconexión.</p>
+<h4>5.3. Estados de la transacción y sonda</h3>
+<blockquote>
+<p>1. Los estados definitivos son aprobada, rechazada y fallida.
+Mientras la transacción esté pendiente, EL COMERCIO no entregará el bien
+o servicio ni dará por pagada la obligación.</p>
+<p>2. Si se pierde la comunicación antes de la confirmación del banco,
+la Plataforma consulta periódicamente la API hasta obtener un estado
+definitivo. Si no obtiene estado definitivo tras tres (3) intentos en
+veintiun (21) minutos, la transacción pasa a rechazada.</p>
+<p>3. Una transacción aprobada puede cambiar a rechazada por aplicación
+del estatuto de protección al consumidor, operado por la Entidad
+Financiera.</p>
+</blockquote>
+<h4>5.4. Recaudo directo en la Cuenta de Recaudo</h3>
+<blockquote>
+<p>1. FLUXONE abona el producto de las transacciones aprobadas
+directamente en la Cuenta de Recaudo de EL COMERCIO, en los ciclos de
+compensación de ACH COLOMBIA. FLUXONE no interviene en el abono, no
+retiene ni descuenta valores de esos recursos.</p>
+<p>2. Las condiciones de recaudo, las tarifas de FLUXONE y el cobro de
+las transacciones aprobadas se definen entre EL COMERCIO y su Entidad
+Financiera Recaudadora, que puede facturar directamente a EL COMERCIO.
+FLUXONE no es responsable de dichos cobros ni de reclamaciones sobre
+abonos.</p>
+<p>3. Cualquier reclamación sobre el abono de recursos se tramita ante
+la Entidad Financiera Recaudadora y ACH COLOMBIA.</p>
+</blockquote>
+<h4>5.5. Módulo Administrativo FLUXONE, usuarios y conciliación</h3>
+<blockquote>
+<p>1. EL COMERCIO recibirá usuarios para ingresar al Módulo
+Administrativo FLUXONE, otorgados exclusivamente a las personas
+relacionadas en el formato de usuarios, con los perfiles de
+Administrador de Cuentas, Administrador de Usuarios y Operadores.</p>
+<p>2. EL COMERCIO descargará del Módulo los reportes de transacciones
+para realizar su propia conciliación. Adicionalmente, FLUXONE pone a su
+disposición en el Portal el estado y el histórico de sus
+transacciones.</p>
+<p>3. El Administrador de Usuarios de EL COMERCIO responde por la
+creación, modificación y baja de los operadores, y por la generación y
+custodia de las Credenciales API, a las que FLUXONE y ACH COLOMBIA no
+tienen acceso.</p>
+<p>4. EL COMERCIO podrá objetar diferencias dentro de los quince (15)
+días calendario siguientes a la disponibilidad de los reportes de
+FLUXONE; vencido el plazo, se entenderán aceptados, sin perjuicio de
+errores aritméticos.</p>
+</blockquote>
+<h4>5.6. Integración API y credenciales</h3>
+<blockquote>
+<p>1. La comunicación con FLUXONE se realiza por HTTPS con TLS 1.2 o
+superior, mensajería JSON con cifrado JWE y algoritmo simétrico AES,
+autorización OAuth 2.0 (Client ID y Client Secret) y API Key. El token
+de acceso tiene vigencia de una (1) hora y puede revocarse ante un
+compromiso de seguridad. El Mutual TLS es opcional y, si EL COMERCIO lo
+adopta, se rige por los certificados descritos en el Anexo 2.</p>
+<p>2. EL COMERCIO es el único custodio de sus Credenciales. Toda
+operación realizada con ellas se presume autorizada por EL COMERCIO. Si
+sospecha de un compromiso, lo reportará de inmediato a FLUXONE y
+solicitará la revocación.</p>
+<p>3. EL COMERCIO no compartirá sus Credenciales con terceros no
+autorizados ni las incluirá en código expuesto públicamente.</p>
+</blockquote>
+<h4>5.7. Migración desde FLUXONE 1.0</h3>
+<p>Si EL COMERCIO proviene de una integración anterior por VPN, solo
+podrá mantener ambas integraciones simultáneamente durante dos (2) meses
+contados desde la salida a producción con la API, conforme a las reglas
+de ACH COLOMBIA.</p>
+<h2 id="6-obligaciones-de-las-partes-y-niveles-de-servicio">6. Obligaciones de las partes y niveles de servicio</h2>
+<h4>6.1. Obligaciones de FLUXONE</h3>
+<blockquote>
+<p>1. Prestar el servicio conforme a estos Términos, y la ley, con la
+diligencia de un profesional del sector de pagos.</p>
+<p>2. Mantener vigente su vinculación y certificación como pasarela
+Gateway, y cumplir de manera permanente los requisitos de seguridad</p>
+<p>3. Acompañar a EL COMERCIO en el desarrollo, las pruebas y la
+Certificación de la integración, y entregar la documentación
+técnica.</p>
+<p>4. Garantizar que la Plataforma consulte y exponga la lista de
+Entidades Financieras al menos una vez al día, ejecute el flujo de pago
+y consulte el estado de las transacciones pendientes hasta obtener un
+estado definitivo.</p>
+<p>5. Poner a disposición de EL COMERCIO, en el Portal, el histórico y
+el estado de las transacciones procesadas por la Plataforma.</p>
+<p>6. Prestar soporte y avisar con antelación razonable los
+mantenimientos programados y los cambios que afecten la operación de EL
+COMERCIO.</p>
+<p>7. Implementar y mantener un sistema de prevención de LA/FT/FPADM y
+políticas anticorrupción y antisoborno.</p>
+<p>8. Proteger los datos personales y la información confidencial
+conforme a los numerales 9, 11 y 13.</p>
+<p>9. Informar a EL COMERCIO sobre los incidentes de seguridad que lo
+afecten y sobre las acciones correctivas adoptadas.</p>
+<p>10. Utilizar software legal y debidamente licenciado.</p>
+</blockquote>
+<h4>6.2. Obligaciones de EL COMERCIO</h3>
+<blockquote>
+<p>1. Suministrar información veraz, completa y actualizada, y entregar
+los documentos requeridos dentro de los plazos que FLUXONE indique.</p>
+<p>2. Mantener su Cuenta de Recaudo activa a su nombre, tramitar su
+vinculación a FLUXONE ante su Entidad Financiera.</p>
+<p>3. Pagar las tarifas, planes transaccionales e impuestos.</p>
+<p>4. Ejecutar las pruebas de integración y de certificación, antes de
+iniciar la operación y después de toda modificación que altere lo ya
+certificado.</p>
+<p>5. Cumplir los Términos, las políticas y recomendaciones de FLUXONE,
+y de las Entidades Financieras, y sus actualizaciones.</p>
+<p>6. Responder por la liquidación del valor de la transacción y por
+mantener actualizados su sitio web, su catálogo de productos, sus
+precios y sus procesos de venta. El monto no puede alterarse dentro del
+proceso de pago.</p>
+<p>7. Ser el único responsable frente a los Usuarios Pagadores por la
+calidad, cantidad, idoneidad, entrega, garantías, publicidad y demás
+obligaciones del estatuto del consumidor, y atender directamente sus
+reclamaciones.</p>
+<p>8. Tener las licencias, permisos y autorizaciones que exija su
+actividad, y cumplir las normas tributarias, cambiarias, aduaneras y de
+protección al consumidor.</p>
+<p>9. Mostrar en su sitio web de forma visible el precio total, las
+condiciones de la compra, las políticas de devolución y retracto y los
+datos de contacto.</p>
+<p>10. No usar el servicio para actividades prohibidas, para recaudar en
+nombre de terceros ni para fraccionar transacciones con el fin de evadir
+límites o controles.</p>
+<p>11. Implementar controles de seguridad y ciberseguridad en su sitio
+web y atender las buenas prácticas.</p>
+<p>12. Advertir a sus clientes la necesidad de cumplir normas mínimas de
+seguridad en el uso de FLUXONE y colaborar en las medidas de prevención
+y control de fraude.</p>
+<p>13. Atender los requerimientos de información dentro de los plazos
+fijados.</p>
+<p>14. Reportar a FLUXONE cualquier Incidente de Seguridad dentro de las
+veinticuatro (24) horas siguientes a su conocimiento.</p>
+<p>15. Mantener actualizados su domicilio, correo electrónico, teléfonos
+y datos bancarios. La falta de actualización exonera a FLUXONE por no
+recibir notificaciones.</p>
+<p>16. No ceder ni transferir el servicio ni las Credenciales, y no
+permitir que terceros no autorizados usen la Plataforma.</p>
+<p>17. Abstenerse de realizar ingeniería inversa, copiar, alterar o
+intentar vulnerar la Plataforma, y de imponerle una carga
+desproporcionada.</p>
+<p>18. No referirse a FLUXONE ni a FLUXONE en medios de comunicación con
+fines comerciales sin autorización previa, ni usar las marcas de FLUXONE
+fuera de las reglas de uso.</p>
+</blockquote>
+<h4>6.3. Tasa de Aprobación y comportamiento transaccional</h3>
+<blockquote>
+<p>1. EL COMERCIO mantendrá una Tasa de Aprobación mensual superior al
+noventa por ciento (90%), , y controles perimetrales que detecten
+ataques y comportamientos anómalos y bloqueen tráfico desconocido.</p>
+<p>2. Para efectos del cálculo, FLUXONE excluirá los rechazos
+atribuibles exclusivamente a la Entidad Financiera, a FLUXONE o a
+decisiones del Usuario Pagador (fondos insuficientes, abandono, tiempo
+de espera o banco fuera de línea), salvo que su volumen sea anómalo y
+evidencie ataques o pruebas masivas.</p>
+<p>3. Cuando la Tasa de Aprobación sea inferior al umbral, FLUXONE
+avisará a EL COMERCIO, quien presentará un plan de corrección dentro de
+cinco (5) Días Hábiles. Si la situación persiste o ACH COLOMBIA ordena
+la inhabilitación del código de servicio, FLUXONE podrá suspenderlo.</p>
+<p>4. A los comercios con menos de un mes de operación se les concede un
+periodo de gracia de un mes calendario para estabilizar su tasa.</p>
+</blockquote>
+<h4>6.4. Niveles de servicio</h3>
+<blockquote>
+<p>1. FLUXONE hará esfuerzos razonables para que la Plataforma esté
+disponible el 99,5% del tiempo mensual, medido sobre sus propios
+componentes. No se computan las indisponibilidades de FLUXONE, de ACH
+COLOMBIA, de las Entidades Financieras, de proveedores de internet o de
+telecomunicaciones, los mantenimientos programados avisados con al menos
+tres (3) Días Hábiles de antelación, los eventos de fuerza mayor ni las
+caídas causadas por EL COMERCIO.</p>
+<p>2. Las obligaciones de FLUXONE son de medios y no de resultado.</p>
+<p>3. FLUXONE no garantiza la disponibilidad de redes, bancos,
+procesadores ni proveedores externos.</p>
+</blockquote>
+<h4>6.5. Soporte y atención de incidentes</h3>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 24%" />
+<col style="width: 26%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Severidad</strong></th>
+<th><strong>Descripción</strong></th>
+<th><strong>Primera respuesta</strong></th>
+<th><strong>Objetivo de solución</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Crítica</td>
+<td>Plataforma o conexión a FLUXONE indisponible para todas las
+transacciones</td>
+<td>1 hora</td>
+<td>4 horas</td>
+</tr>
+<tr class="even">
+<td>Alta</td>
+<td>Falla parcial o degradación importante del servicio</td>
+<td>4 horas</td>
+<td>1 día hábil</td>
+</tr>
+<tr class="odd">
+<td>Media</td>
+<td>Funcionalidad afectada con alternativa disponible</td>
+<td>1 día hábil</td>
+<td>3 días hábiles</td>
+</tr>
+<tr class="even">
+<td>Baja</td>
+<td>Consultas, reportes y mejoras</td>
+<td>2 días hábiles</td>
+<td>5 días hábiles</td>
+</tr>
+</tbody>
+</table>
+<p>Las severidades crítica y alta se atienden las 24 horas, todos los
+días, sujeto a la respuesta oportuna de FLUXONE y de las Entidades
+Financieras. Las demás se atienden en horario hábil. Los tiempos son
+objetivos de gestión y se suspenden mientras FLUXONE espere información
+de EL COMERCIO o de terceros.</p>
+<h2 id="7-tarifas-planes-transaccionales-facturación-e-impuestos">7. Tarifas, planes transaccionales, facturación e impuestos</h2>
+<h4>7.1. Contraprestación</h3>
+<p>EL COMERCIO pagará a FLUXONE los valores del Anexo 1 y de la
+Propuesta Económica, que pueden incluir: (i) un valor de inscripción e
+integración por una sola vez; (ii) un Plan Transaccional anual prepagado
+o una tarifa por transacción; (iii) costos de certificación,
+recertificación y desarrollos adicionales; y (iv) costos por
+interconexión de medios o redes no habilitados previamente. FLUXONE no
+cobra ni descuenta comisiones sobre los recursos de EL COMERCIO, porque
+no los recibe.</p>
+<h4>7.2. Tarifas de FLUXONE y de la Entidad Financiera</h3>
+<p>Las tarifas de recaudo de FLUXONE y de la Entidad Financiera
+Recaudadora son independientes de las de FLUXONE, se definen entre EL
+COMERCIO y su entidad y se facturan directamente por esta. EL COMERCIO
+las asume en su totalidad. Si ACH COLOMBIA o la entidad trasladan a
+FLUXONE un cobro por el uso del servicio de EL COMERCIO, FLUXONE podrá
+facturarlo.</p>
+<h4>7.3. Plan Transaccional</h3>
+<blockquote>
+<p>1. El Plan Transaccional es una bolsa prepagada de transacciones con
+vigencia de un (1) año. El plazo y el descuento de transacciones se
+cuentan desde el correo de entrega del ambiente de producción.</p>
+<p>2. EL COMERCIO podrá distribuir sus transacciones libremente durante
+la vigencia. La Plataforma avisará cuando el saldo o el plazo estén
+próximos a agotarse.</p>
+<p>3. El servicio se suspenderá si se consume la bolsa o vence la
+vigencia sin que EL COMERCIO adquiera un nuevo plan o renueve el
+existente. Las transacciones no consumidas no se reembolsan ni se
+acumulan.</p>
+<p>4. Si transcurridos tres (3) meses de agotado o vencido el plan no se
+compra uno nuevo, el servicio se inactivará; para reactivarlo EL
+COMERCIO adquirirá un nuevo plan a las tarifas vigentes y pagará el
+costo de reactivación y validación.</p>
+<p>5. Cuando se acuerde cobro por transacción en lugar de plan, FLUXONE
+facturará por periodos vencidos.</p>
+</blockquote>
+<h4>7.4. Facturación y pago</h3>
+<blockquote>
+<p>1. FLUXONE emitirá factura electrónica de venta, que EL COMERCIO
+recibirá en su correo registrado y podrá consultar en el Portal. EL
+COMERCIO la pagará dentro de los cinco (5) Días Hábiles siguientes a su
+recibo, mediante transferencia a las cuentas que FLUXONE indique.</p>
+<p>2. Los valores no incluyen IVA ni otros impuestos, que se cobrarán
+adicionalmente conforme a la ley. Cada Parte asume los impuestos que le
+correspondan.</p>
+<p>3. EL COMERCIO podrá objetar la factura dentro de los cinco (5) Días
+Hábiles siguientes a su recibo; vencido el plazo, se entenderá aceptada.
+La objeción no suspende el pago de lo no discutido.</p>
+<p>4. En caso de mora, FLUXONE cobrará intereses a la tasa máxima legal
+permitida, y podrá suspender el servicio conforme al numeral 12 hasta el
+pago total.</p>
+</blockquote>
+<h4>7.5. Ajuste de tarifas</h3>
+<blockquote>
+<p>1. Las tarifas se ajustarán cada doce (12) meses, en la fecha de
+aniversario.</p>
+<p>2. FLUXONE podrá ajustar las tarifas antes de ese plazo cuando: (i)
+ACH COLOMBIA, una Entidad Financiera, un proveedor o la ley modifiquen
+los costos o tarifas del servicio, caso en el cual se informará con la
+misma antelación que se haya concedido a FLUXONE (para las tarifas de
+FLUXONE, treinta (30) días calendario); (ii) cambien las normas
+fiscales; o (iii) se modifique de forma material el perfil de riesgo o
+el volumen de EL COMERCIO.</p>
+<p>3. EL COMERCIO podrá terminar el servicio sin penalidad si no acepta
+el ajuste, dentro de los treinta (30) días calendario siguientes al
+aviso. Los ajustes no se aplican a la parte ya pagada de un Plan
+Transaccional vigente, salvo por tributos.</p>
+</blockquote>
+<h2 id="8-reversiones-devoluciones-fraude-y-reclamaciones">8. Reversiones, devoluciones, fraude y reclamaciones</h2>
+<h4>8.1. Papel de FLUXONE</h3>
+<p>Como FLUXONE no recibe ni administra los recursos del recaudo, las
+reversiones, devoluciones y reintegros se ejecutan entre EL COMERCIO, el
+Usuario Pagador y las Entidades Financieras, sin que FLUXONE asuma
+obligación de pago, de reembolso ni de garantía. FLUXONE suministra la
+información transaccional y técnica que le corresponda.</p>
+<p>Toda reclamación mantendrá los lineamientos de la política de
+Contracargos.</p>
+<p><strong>8.2. Reversión del pago por el estatuto del
+consumidor</strong></p>
+<blockquote>
+<p>1. Conforme al artículo 51 de la Ley 1480 de 2011 y el Decreto 587 de
+2016, los consumidores pueden solicitar la reversión del pago de compras
+electrónicas en los casos de fraude, operación no solicitada, no
+recepción del producto, producto que no corresponde a lo solicitado o
+producto defectuoso, dentro de los plazos legales.</p>
+<p>2. Cuando una Entidad Financiera ordene o ejecute una reversión,
+FLUXONE cambia el estado de la transacción de aprobada a rechazada y la
+entidad opera el cambio en el Módulo Administrativo FLUXONE. EL COMERCIO
+acepta los débitos que la Entidad Financiera Recaudadora aplique a su
+Cuenta de Recaudo y los asume en su totalidad.</p>
+<p>3. EL COMERCIO sincronizará su sistema de ventas con los cambios de
+estado que informe la Plataforma y reconocerá que un pedido entregado
+puede revertirse posteriormente.</p>
+</blockquote>
+<h4>8.3. Devoluciones y derecho de retracto</h3>
+<p>EL COMERCIO es el responsable de atender el derecho de retracto, las
+devoluciones y las garantías de sus ventas, y de gestionar con su
+Entidad Financiera los mecanismos de devolución de dinero que esta
+disponga. FLUXONE no participa en ellas.</p>
+<p><strong>8.4. Reclamaciones de Usuarios Pagadores</strong></p>
+<p>EL COMERCIO atenderá directamente las reclamaciones de sus clientes
+sobre calidad, cantidad, garantías, entrega, publicidad y demás. FLUXONE
+remitirá a EL COMERCIO las que reciba. EL COMERCIO mantendrá indemne a
+FLUXONE por reclamaciones, sanciones y costos de defensa (incluidos
+honorarios de abogados) que surjan de su operación y los pagará dentro
+de los cinco (5) Días Hábiles siguientes al requerimiento, con el
+soporte del pago.</p>
+<h4>8.5 Transacciones pendientes, duplicadas o atípicas</h3>
+<p>FLUXONE podrá detener la creación de nuevas transacciones y conservar
+la evidencia de las que estén pendientes, duplicadas o sean atípicas,
+mientras se aclara su estado con FLUXONE y la Entidad Financiera.</p>
+<h2 id="9-seguridad-de-la-información-continuidad-y-gestión-de-incid">9. Seguridad de la información, continuidad y gestión de incidentes</h2>
+<h4>9.1. Programa de seguridad de FLUXONE</h3>
+<p>FLUXONE mantiene un programa de seguridad de la información alineado
+con los requisitos que ACH COLOMBIA exige a los proveedores de
+tecnología y con estándares como ISO 27001 y PCI DSS, que comprende,
+entre otros: análisis y tratamiento de riesgos, política de seguridad
+aprobada, organización y roles, seguridad del personal con acuerdos de
+confidencialidad y sensibilización anual, seguridad física y ambiental,
+segregación de funciones, ambientes separados de desarrollo, pruebas y
+producción, control de acceso, cifrado de la información sensible,
+gestión de incidentes, plan de continuidad y pruebas periódicas de
+vulnerabilidad al menos una vez al año.</p>
+<h4>9.2. Seguridad en la comunicación</h3>
+<blockquote>
+<p>1. La comunicación entre la Plataforma, EL COMERCIO, FLUXONE y las
+Entidades Financieras se realiza por canales cifrados (HTTPS con TLS 1.2
+o superior, y TLS 1.3 cuando la contraparte lo soporte), con
+autenticación por OAuth 2.0 y API Key, y cifrado de mensajería cuando
+FLUXONE lo exija.</p>
+<p>2. FLUXONE no solicita, no almacena ni procesa claves ni credenciales
+bancarias de los Usuarios Pagadores. La autenticación del usuario ocurre
+en el sitio de la Entidad Financiera.</p>
+<p>3. FLUXONE registra el usuario, la fecha, la hora, la dirección IP y
+las acciones realizadas, y por cada transacción el identificador, la
+fecha, la hora, la IP de origen y el resultado, con relojes
+sincronizados, conforme a su política de retención.</p>
+</blockquote>
+<h4>9.3. Controles a cargo de EL COMERCIO</h3>
+<blockquote>
+<p>1. Mantener controles perimetrales de seguridad y ciberseguridad en
+su sitio web o aplicación que protejan el flujo transaccional, detecten
+ataques y comportamientos anómalos, bloqueen tráfico desconocido y
+eviten el inicio de transacciones fraudulentas.</p>
+<p>2. Implementar mecanismos anti bots, límites de velocidad por usuario
+y dispositivo, y validación de datos del pagador.</p>
+<p>3. Mantener actualizados sus sistemas, aplicar parches de seguridad y
+proteger sus Credenciales mediante gestión segura de secretos.</p>
+<p>4. No almacenar datos sensibles de autenticación bancaria y limitar
+el acceso a la información de pagadores a personal autorizado.</p>
+<p>5. Permitir que FLUXONE o un tercero designado realice pruebas o
+análisis de vulnerabilidades sobre la integración, previo aviso.</p>
+</blockquote>
+<h4>9.4. Credenciales y accesos</h3>
+<p>Las Credenciales son personales, intransferibles y confidenciales. EL
+COMERCIO responde por los perfiles que cree y por el uso de sus
+Credenciales; toda operación realizada con ellas se presume autorizada.
+FLUXONE no será responsable de accesos no autorizados derivados de la
+pérdida, robo, divulgación o negligencia de EL COMERCIO. FLUXONE podrá
+revocar o rotar Credenciales ante cualquier sospecha de compromiso.</p>
+<h4>9.5. Gestión de incidentes</h3>
+<blockquote>
+<p>1. EL COMERCIO reportará a FLUXONE todo Incidente de Seguridad dentro
+de las veinticuatro (24) horas siguientes a su conocimiento, con la
+información disponible.</p>
+<p>2. FLUXONE notificará a EL COMERCIO los incidentes que lo afecten tan
+pronto como sea razonablemente posible y, en todo caso, dentro de las
+setenta y dos (72) horas siguientes a su confirmación, con las acciones
+de contención y corrección adoptadas, y atenderá sus obligaciones de
+reporte ante las autoridades, incluida la Superintendencia de Industria
+y Comercio cuando se trate de datos personales.</p>
+<p>3. Las Partes cooperarán en la investigación, conservarán la
+evidencia y no harán comunicados públicos sobre el incidente sin
+coordinación previa, salvo obligación legal.</p>
+</blockquote>
+<h4>9.6. Continuidad del servicio</h3>
+<p>FLUXONE mantiene un plan de continuidad del negocio y de recuperación
+ante desastres, que prueba y documenta periódicamente, y respaldos de la
+información protegidos de accesos no autorizados. La continuidad de la
+conexión a FLUXONE depende también de la infraestructura de ACH
+COLOMBIA, sobre la que FLUXONE no tiene control.</p>
+<h2 id="10-prevención-de-la-ft-fpadm-sagrilaft-y-anticorrupción">10. Prevención de la/ft/fpadm, sagrilaft y anticorrupción</h2>
+<h4>10.1. Compromiso de FLUXONE</h3>
+<p>FLUXONE cumple las normas sobre prevención y control del LA/FT/FPADM
+aplicables a su actividad y mantiene un SAGRILAFT con políticas,
+procedimientos, matriz de riesgo, oficial de cumplimiento, capacitación,
+conocimiento de las contrapartes y monitoreo transaccional. FLUXONE
+también cumple las normas de prevención del soborno y de la corrupción,
+nacionales e internacionales, incluida la Ley 1778 de 2016.</p>
+<h4>10.2. Declaraciones de EL COMERCIO</h3>
+<p>EL COMERCIO, por sí y en nombre de sus accionistas, socios,
+representantes legales y directivos, declara que:</p>
+<blockquote>
+<p>1. Cumple las normas sobre prevención y control del LA/FT/FPADM y del
+soborno, y mantiene medidas y procedimientos adecuados a su
+actividad.</p>
+<p>2. Su patrimonio, los bienes y los recursos con los que ejecuta su
+actividad no provienen de actividades ilícitas ni se destinan a
+ellas.</p>
+<p>3. Ni él ni sus accionistas con participación igual o superior al
+cinco por ciento (5%), representantes legales, directivos o empleados
+figuran en listas restrictivas, de sanciones o vinculantes (por ejemplo,
+ONU, OFAC u otras de naturaleza similar), ni han sido condenados por
+delitos de LA/FT, corrupción u otros delitos relacionados.</p>
+<p>4. No usará el servicio para facilitar, ocultar, manejar, invertir o
+aprovechar dineros o bienes de origen ilícito, ni para dar apariencia de
+legalidad a actividades ilícitas.</p>
+<p>5. Mantiene soportes documentales de sus políticas, manuales y
+procedimientos de prevención, que entregará a FLUXONE cuando lo
+solicite.</p>
+<p>6. Su información sobre actividad económica, origen de fondos y
+beneficiarios finales es veraz, completa y verificable.</p>
+</blockquote>
+<h4>10.3. Conocimiento, actualización y monitoreo</h3>
+<blockquote>
+<p>1. EL COMERCIO autoriza a FLUXONE a consultar, verificar y
+reconsultar su información y la de sus representantes y socios en
+listas, bases de datos públicas y privadas y fuentes de información, en
+la vinculación y de forma periódica, al menos una vez al año.</p>
+<p>2. FLUXONE realizará monitoreo transaccional y podrá solicitar
+documentos, facturas, contratos, evidencia de la actividad y
+explicaciones sobre operaciones específicas, que EL COMERCIO entregará
+dentro del plazo indicado.</p>
+<p>3. La negativa a suministrar la información requerida o su entrega
+incompleta o inexacta faculta a FLUXONE para suspender o terminar el
+servicio.</p>
+</blockquote>
+<h4>10.4. Operaciones inusuales, sospechosas y reportes</h3>
+<p>FLUXONE podrá reportar a la Unidad de Información y Análisis
+Financiero (UIAF) y a las autoridades competentes las operaciones
+inusuales o sospechosas, sin necesidad de informar a EL COMERCIO. EL
+COMERCIO reconoce que, conforme a la ley, tales reportes son reservados
+y que FLUXONE no incurre en responsabilidad por efectuarlos de buena
+fe.</p>
+<h4>10.5. Medidas preventivas</h3>
+<p>Cuando existan indicios razonables de LA/FT/FPADM, de fraude, un
+requerimiento de autoridad o una alerta de ACH COLOMBIA o de una Entidad
+Financiera, FLUXONE podrá suspender el servicio, bloquear la creación o
+el procesamiento de transacciones, deshabilitar Credenciales y terminar
+el servicio, sin responsabilidad para FLUXONE.</p>
+<h4>10.6. Anticorrupción y antisoborno</h3>
+<p>Las Partes se abstendrán de ofrecer, prometer, dar o autorizar,
+directa o indirectamente, dinero o cualquier cosa de valor a servidores
+públicos, nacionales o extranjeros, o a particulares, para obtener una
+ventaja indebida. EL COMERCIO cumplirá las normas aplicables sobre
+soborno y corrupción y las políticas que FLUXONE le comunique. El
+incumplimiento es causal de terminación inmediata, sin
+indemnización.</p>
+<h4>10.7. Consecuencias</h3>
+<p>Si EL COMERCIO, sus socios, accionistas, representantes o directivos
+resultan incluidos en listas restrictivas, vinculados a investigaciones
+o condenados por delitos relacionados con LA/FT/FPADM o corrupción, o si
+incumple este numeral, FLUXONE podrá terminar el servicio de inmediato,
+por causal objetiva, y EL COMERCIO responderá por los daños y perjuicios
+que cause a FLUXONE, sin perjuicio de la cláusula penal del numeral
+14.</p>
+<h2 id="11-suspensión-terminación-y-exclusión-del-servicio">11. Suspensión, terminación y exclusión del servicio</h2>
+<p><strong>11.1. Suspensión preventiva</strong></p>
+<blockquote>
+<p>1. FLUXONE podrá suspender total o parcialmente el servicio, la
+integración o las Credenciales, por el tiempo razonablemente necesario,
+cuando exista razón fundada para considerar que: (i) hay un incidente de
+fraude o una vulneración de seguridad; (ii) se detectan transacciones
+inusuales o sospechosas; (iii) existe un requerimiento de una autoridad,
+de ACH COLOMBIA o de una Entidad Financiera; (iv) EL COMERCIO incumple
+obligaciones de pago, información, seguridad o cumplimiento; (v) la Tasa
+de Aprobación o el índice de reversiones superan los umbrales; (vi) EL
+COMERCIO no cumple el Check List de Certificación en producción dentro
+del plazo acordado; (vii) se compromete la estabilidad o integridad de
+la Plataforma; o (viii) lo exigen las reglas de FLUXONE.</p>
+<p>2. La suspensión será proporcional al riesgo. FLUXONE avisará a EL
+COMERCIO por correo o por el Portal, salvo que la ley o una autoridad lo
+impidan o el aviso comprometa la investigación, e informará las acciones
+requeridas para levantarla. La suspensión no constituye incumplimiento
+de FLUXONE.</p>
+</blockquote>
+<h4>11.2. Terminación por vencimiento, mutuo acuerdo o aviso</h3>
+<p>El servicio termina: (i) por vencimiento del plazo sin renovación; o
+(ii) por mutuo acuerdo</p>
+<h4>11.3. Terminación inmediata por FLUXONE</h3>
+<p>FLUXONE podrá terminar el servicio de inmediato y sin indemnización,
+mediante comunicación escrita, cuando: (i) la información de EL COMERCIO
+sea falsa, incompleta o inexacta; (ii) EL COMERCIO realice o esté
+vinculado a actividades prohibidas o ilícitas, o incumpla el numeral 10;
+(iii) EL COMERCIO actúe como agregador o recaude para terceros sin
+autorización; (iv) se configure una causal de exclusión de FLUXONE, como
+inclusión en listas, condena penal relevante de sus representantes o
+socios, riesgo de liquidez, liquidación o toma de posesión; (v) EL
+COMERCIO incumpla de forma grave los requisitos de seguridad, de control
+de fraude o de integración; (vi) la mora en el pago supere treinta (30)
+días; (vii) EL COMERCIO ceda el servicio o permita su uso por terceros
+sin autorización; (viii) FLUXONE considere que existen riesgos legales,
+reputacionales, regulatorios o financieros que impidan continuar; (ix)
+ACH COLOMBIA o una Entidad Financiera ordenen la desconexión o dejen de
+prestar el servicio; o (x) EL COMERCIO sea sometido a proceso concursal
+o de liquidación.</p>
+<h4>11.4. Terminación anticipada</h3>
+<p>Cualquiera de las Partes podrá dar por terminado el presente Contrato
+de manera anticipada e intempestiva, previo aviso por escrito dirigido a
+la otra Parte con un plazo mínimo de treinta (30) días de anticipación.
+En dicho evento, si la terminación es promovida por EL COMERCIO, este se
+obligará a pagar a título de compensación/liquidación el valor total
+equivalente a lo correspondientes a los meses restantes para la
+finalización del contrato , sumas que deberán ser canceladas dentro de
+los diez (10) días hábiles siguientes a la entrega de la notificación
+escrita.</p>
+<h4>11.5. Procedimiento de exclusión</h3>
+<p>Cuando la terminación obedezca a una causal que admita defensa,
+FLUXONE comunicará los hechos y EL COMERCIO tendrá diez (10) Días
+Hábiles para controvertirlos y aportar pruebas. Este procedimiento no
+aplica a los casos de urgencia, riesgo de LA/FT/FPADM, orden de
+autoridad o decisión de ACH COLOMBIA, en los cuales FLUXONE podrá actuar
+de inmediato, ni limita las facultades de FLUXONE para suspender de
+forma preventiva.</p>
+<p><strong>11.6. Efectos de la terminación</strong></p>
+<blockquote>
+<p>1. Las transacciones iniciadas antes de la terminación se procesarán
+hasta su estado definitivo.</p>
+<p>2. EL COMERCIO dejará de usar la Plataforma y las Credenciales, que
+FLUXONE desactivará; pagará las sumas causadas y mantendrá las
+obligaciones de confidencialidad, indemnidad y protección de datos.</p>
+<p>3. Si el servicio termina por causa no imputable a EL COMERCIO antes
+del vencimiento de su Plan Transaccional, FLUXONE le reconocerá el valor
+proporcional de las transacciones no consumidas. Si la terminación es
+por causa imputable a EL COMERCIO, el plan no se reembolsa.</p>
+<p>4. FLUXONE podrá desactivar la integración en FLUXONE y comunicarlo a
+ACH COLOMBIA y a las Entidades Financieras.</p>
+<p>5. EL COMERCIO es el único responsable de la gestión posterior de sus
+transacciones y de las reversiones que ocurran después de la
+terminación.</p>
+</blockquote>
+<h4>12.7. Cesión</h3>
+<p>EL COMERCIO no podrá ceder el servicio ni estos Términos sin
+autorización escrita de FLUXONE. FLUXONE podrá cederlos a sociedades
+vinculadas o a sucesores en el negocio, con aviso a EL COMERCIO.</p>
+<h2 id="12-responsabilidad-indemnidad-propiedad-intelectual-y-confid">12. Responsabilidad, indemnidad, propiedad intelectual y confidencialidad</h2>
+<h4>12.1. Naturaleza de las obligaciones</h3>
+<p>Las obligaciones de FLUXONE son de medios y no de resultado. FLUXONE
+actúa como intermediario tecnológico y solo responde por el
+funcionamiento de su Plataforma, no por los bienes o servicios que EL
+COMERCIO venda ni por el abono, la custodia o la disponibilidad de los
+recursos, que no recibe.</p>
+<h4>12.2. Exclusiones de responsabilidad</h3>
+<p>FLUXONE no responde por: (i) retrasos o fallas de FLUXONE, de ACH
+COLOMBIA, de las Entidades Financieras, de redes de pago o de
+proveedores de internet o telecomunicaciones; (ii) la autenticación del
+Usuario o la decisión de autorizar o rechazar un pago; (iii) el abono,
+las demoras o las reversiones de los recursos en la Cuenta de Recaudo;
+(iv) interceptación o uso de datos por terceros no autorizados, cuando
+FLUXONE haya cumplido sus deberes de seguridad; (v) accesos con
+Credenciales de EL COMERCIO; (vi) caso fortuito o fuerza mayor; (vii)
+interrupciones transitorias o mantenimientos programados; (viii)
+decisiones de suspensión, exclusión o desconexión de ACH COLOMBIA o de
+las Entidades Financieras; (ix) las reclamaciones sobre garantías,
+cantidades, calidad y entrega de los bienes o servicios de EL COMERCIO;
+(x) fallas en el desarrollo propio, la integración o los sistemas de EL
+COMERCIO; ni (xi) por el uso del servicio contrario a estos
+Términos.</p>
+<h4>12.3. Limitación de responsabilidad</h3>
+<blockquote>
+<p>1. La responsabilidad total de FLUXONE frente a EL COMERCIO por
+cualquier reclamación relacionada con el servicio, sea contractual o
+extracontractual, no excederá el valor de las tarifas efectivamente
+pagadas por EL COMERCIO a FLUXONE en los seis (6) meses anteriores al
+hecho que dio origen a la reclamación.</p>
+<p>2. FLUXONE no responde por daños indirectos, lucro cesante, pérdida
+de oportunidades, de clientes o de información derivada del mal uso del
+servicio, en la medida permitida por la ley.</p>
+<p>3. Esta limitación no aplica a los casos de dolo o culpa grave de
+FLUXONE ni a lo que la ley no permita limitar.</p>
+</blockquote>
+<h4>12.4. Indemnidad</h3>
+<p>EL COMERCIO mantendrá indemne a FLUXONE, a sus accionistas,
+administradores y empleados, frente a todas las reclamaciones, multas,
+sanciones, pérdidas, costos y gastos (incluidos honorarios razonables de
+abogados) que se originen en: (i) el incumplimiento de estos Términos o
+de la ley por EL COMERCIO; (ii) sus relaciones con los Usuarios
+Pagadores y consumidores; (iii) el uso indebido o fraudulento del
+servicio por EL COMERCIO o sus dependientes; (iv) actividades ilícitas o
+prohibidas; (v) datos personales entregados sin autorización; (vi) el
+ejercicio de actividades de agregador sin autorización; y (vii)
+reclamaciones laborales o de seguridad social de su personal o
+subcontratistas. FLUXONE notificará oportunamente la reclamación y EL
+COMERCIO podrá asumir la defensa en acuerdo con FLUXONE.</p>
+<h4>12.5. Propiedad intelectual</h3>
+<blockquote>
+<p>1. La Plataforma, el software, las API, la documentación, las marcas,
+el diseño y demás derechos de propiedad intelectual son de FLUXONE o de
+sus licenciantes. FLUXONE concede a EL COMERCIO una licencia de uso
+limitada, no exclusiva, no transferible, revocable y por la vigencia del
+servicio, solo para utilizarlo conforme a estos Términos.</p>
+<p>2. Salvo pacto escrito en contrario, los desarrollos a la medida
+realizados por FLUXONE para la integración de EL COMERCIO son de
+FLUXONE, quien concede a EL COMERCIO una licencia de uso por la vigencia
+del servicio.</p>
+<p>3. EL COMERCIO no podrá copiar, modificar, descompilar, hacer
+ingeniería inversa, sublicenciar ni distribuir el software o las API. El
+incumplimiento permite suspender o terminar el servicio y reclamar los
+perjuicios.</p>
+<p>4. Las marcas y logos de FLUXONE y de ACH COLOMBIA solo pueden usarse
+conforme a las reglas de ACH COLOMBIA. EL COMERCIO autoriza a FLUXONE a
+mencionarlo como cliente, salvo oposición escrita.</p>
+</blockquote>
+<h4>12.6. Confidencialidad</h3>
+<blockquote>
+<p>1. Cada Parte mantendrá en reserva la información confidencial de la
+otra a la que acceda, incluida la técnica, financiera, comercial,
+operativa, de clientes, de seguridad y las tarifas, y la usará solo para
+ejecutar estos Términos.</p>
+<p>2. La obligación dura mientras exista el servicio y cinco (5) años
+después de su terminación, y no aplica a la información pública,
+conocida previamente, obtenida lícitamente de terceros o desarrollada
+independientemente.</p>
+<p>3. Se permite la revelación por orden de autoridad competente, a ACH
+COLOMBIA, a las Entidades Financieras y a asesores sujetos a
+confidencialidad, en la medida necesaria, informando a la otra Parte
+cuando sea legalmente posible.</p>
+<p>4. La infracción es causal de terminación y da lugar a indemnizar los
+perjuicios.</p>
+</blockquote>
+<h4>12.7. Fuerza mayor o caso fortuito</h3>
+<p>Ninguna Parte responde por el incumplimiento causado por fuerza mayor
+o caso fortuito, como desastres naturales, actos de autoridad,
+conflictos laborales, fallas masivas de telecomunicaciones o energía,
+ataques cibernéticos de gran escala, pandemias o fallas de la
+infraestructura de ACH COLOMBIA o del sistema bancario. La Parte
+afectada lo notificará dentro de los cinco (5) Días Hábiles siguientes y
+hará esfuerzos razonables para reanudar sus obligaciones.</p>
+<h2 id="13-ley-aplicable-solución-de-controversias-y-disposiciones-g">13. Ley aplicable, solución de controversias y disposiciones generales</h2>
+<p><strong>13.1 Ley aplicable.</strong> Estos Términos y Condiciones, y
+las relaciones que de ellos se derivan, se rigen por las leyes de la
+República de Colombia.</p>
+<p><strong>13.2 Solución de controversias.</strong> Las diferencias que
+surjan entre las Partes se buscarán resolver, en primer lugar, mediante
+arreglo directo dentro de los treinta (30) días calendario siguientes a
+la comunicación escrita que una Parte dirija a la otra describiendo la
+controversia. Si no hubiere acuerdo, las Partes podrán acudir a la
+conciliación ante un centro de conciliación legalmente autorizado y,
+agotada esta etapa, a la jurisdicción ordinaria colombiana, siendo
+competentes los jueces del domicilio principal de FLUXONE COLOMBIA
+S.A.S.</p>
+<p><strong>13.3 Mérito ejecutivo.</strong> Los presentes Términos y
+Condiciones, junto con las liquidaciones, facturas, reportes y
+comunicaciones de cobro emitidas por FLUXONE, prestan mérito ejecutivo
+para exigir las sumas líquidas y exigibles a cargo del Comercio
+(tarifas, Plan Transaccional, costos de certificación, sanciones o
+cobros de FLUXONE trasladados y demás conceptos aquí previstos), en los
+términos de los artículos 422 del Código General del Proceso y 244 del
+Código de Comercio, y con renuncia del Comercio a requerimientos en mora
+en la medida permitida por la ley.</p>
+<p><strong>13.4 Cláusula penal.</strong> El incumplimiento por el
+Comercio de las obligaciones además que cause perjuicio a FLUXONE o a
+terceros dará lugar a una pena equivalente al veinte por ciento (20%)
+del valor de las Transacciones procesadas por el Comercio en los seis
+(6) meses anteriores al incumplimiento, o de la totalidad de las
+procesadas si fueren menos. La pena no excluye el cobro de los
+perjuicios probados en lo que excedan de su valor, ni la facultad de
+FLUXONE de suspender o terminar el servicio. Su pago no extingue la
+obligación principal.</p>
+<p><strong>13.5 Firma y aceptación electrónica.</strong> El Comercio
+acepta que la aceptación electrónica de estos Términos y Condiciones,
+mediante clic, código de verificación, firma electrónica o el uso del
+servicio, constituye manifestación válida de su voluntad y firma
+electrónica conforme a la Ley 527 de 1999 y el Decreto 2364 de 2012, y
+que los registros electrónicos de FLUXONE (logs, sellos de tiempo,
+trazas de aceptación) constituyen prueba de la aceptación.</p>
+<p><strong>13.6 Divisibilidad.</strong> Si alguna estipulación fuere
+declarada nula o inaplicable, las demás conservarán plena validez y la
+afectada se interpretará en el sentido que más se acerque a la finalidad
+perseguida por las Partes.</p>
+<p><strong>13.7 Integralidad y prelación.</strong> Estos Términos y
+Condiciones y sus Anexos constituyen el acuerdo íntegro entre las Partes
+sobre el servicio de Gateway de Pagos y reemplazan cualquier acuerdo
+previo sobre el mismo objeto. En caso de contradicción, prevalecerá el
+siguiente orden: (i) la ley colombiana imperativa y las instrucciones de
+las autoridades; (ii) la reglamentación de FLUXONE y de ACH Colombia
+aplicable a FLUXONE y al Comercio; (iii) el cuerpo de estos Términos y
+Condiciones; (iv) los Anexos; y (v) los documentos técnicos y manuales
+operativos de FLUXONE.</p>
+<p><strong>13.8 Cesión.</strong> El Comercio no podrá ceder total ni
+parcialmente su posición sin autorización previa y escrita de FLUXONE.
+FLUXONE podrá ceder estos Términos y Condiciones a una sociedad
+vinculada o a quien la suceda en el negocio, con aviso al Comercio.</p>
+<p><strong>13.9 Control de versiones.</strong> Cada versión de estos
+Términos y Condiciones indicará su fecha de publicación y vigencia. Las
+versiones anteriores se conservarán a disposición del Comercio para
+efectos probatorios.</p>
+<p><strong>13.10 Independencia.</strong> Nada de lo aquí previsto crea
+sociedad, agencia, mandato ni relación laboral entre las Partes. FLUXONE
+no custodia ni administra los recursos del Comercio en el Modelo
+Gateway.</p>
+<h2 id="anexo-1-tarifas-plan-transaccional-y-canales-de-atención">Anexo 1. Tarifas, plan transaccional y canales de atención</h2>
+<p>Los valores marcados con [●] serán definidos por FLUXONE COLOMBIA
+S.A.S. en la propuesta comercial aceptada por el Comercio, antes de la
+activación del servicio. Todos los valores se expresan en pesos
+colombianos (COP) y no incluyen IVA, GMF ni otros impuestos. En el
+Modelo Gateway los recursos de las transacciones se abonan directamente
+en la cuenta del Comercio; por ello FLUXONE cobra sus tarifas mediante
+factura y no descuenta valores de los recaudos.</p>
+<p><strong>A. Tarifas del servicio</strong></p>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 33%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Concepto</strong></th>
+<th><strong>Base de cálculo</strong></th>
+<th><strong>Valor</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tarifa por transacción FLUXONE aprobada</td>
+<td>Valor fijo por transacción</td>
+<td>$[●]</td>
+</tr>
+<tr class="even">
+<td>Tarifa porcentual por transacción aprobada (si aplica)</td>
+<td>Porcentaje sobre el valor de la transacción</td>
+<td>[●]%</td>
+</tr>
+<tr class="odd">
+<td>Cuota mínima mensual de servicio</td>
+<td>Por mes calendario</td>
+<td>$[●]</td>
+</tr>
+<tr class="even">
+<td>Costo de certificación y puesta en producción</td>
+<td>Única vez</td>
+<td>$[●]</td>
+</tr>
+<tr class="odd">
+<td>Costo de recertificación</td>
+<td>Por evento (numeral 4.8)</td>
+<td>$[●]</td>
+</tr>
+<tr class="even">
+<td>Costo de soporte adicional o desarrollos a medida</td>
+<td>Por hora o por proyecto</td>
+<td>$[●]</td>
+</tr>
+<tr class="odd">
+<td>Costos de FLUXONE, ACH Colombia o entidades financieras
+trasladados</td>
+<td>Según comunicación a FLUXONE (mínimo 30 días de antelación)</td>
+<td>Sin margen, según factura del tercero</td>
+</tr>
+</tbody>
+</table>
+<p><strong>B. Plan Transaccional (numeral 7.3)</strong></p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 24%" />
+<col style="width: 26%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Plan</strong></th>
+<th><strong>Transacciones aprobadas por mes</strong></th>
+<th><strong>Valor mensual</strong></th>
+<th><strong>Tarifa por transacción excedente</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Plan 1</td>
+<td>Hasta [●]</td>
+<td>$[●]</td>
+<td>$[●]</td>
+</tr>
+<tr class="even">
+<td>Plan 2</td>
+<td>[●] a [●]</td>
+<td>$[●]</td>
+<td>$[●]</td>
+</tr>
+<tr class="odd">
+<td>Plan 3</td>
+<td>Más de [●]</td>
+<td>$[●]</td>
+<td>$[●]</td>
+</tr>
+</tbody>
+</table>
+<p>El Plan aplicable se indicará en la propuesta comercial. El Comercio
+paga el valor del Plan aunque no alcance el volumen contratado.</p>
+<p><strong>C. Facturación y pago</strong></p>
+<blockquote>
+<p>1. FLUXONE facturará por mes vencido, con factura electrónica
+conforme a la normativa de la DIAN.</p>
+<p>2. El pago se hará dentro de los [●] días siguientes a la emisión; la
+mora causa el interés moratorio máximo legal permitido.</p>
+<p>3. El impago de dos (2) facturas consecutivas faculta a FLUXONE a
+suspender el servicio conforme al numeral 12.</p>
+</blockquote>
+<p><strong>D. Canales de atención de FLUXONE</strong></p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 67%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Canal</strong></th>
+<th><strong>Dato</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correo de soporte técnico y operativo</td>
+<td>[●]</td>
+</tr>
+<tr class="even">
+<td>Correo de PQRS</td>
+<td>[●]</td>
+</tr>
+<tr class="odd">
+<td>Correo de datos personales</td>
+<td>[●]</td>
+</tr>
+<tr class="even">
+<td>Teléfono o línea de atención</td>
+<td>[●]</td>
+</tr>
+<tr class="odd">
+<td>Horario de atención</td>
+<td>[●]</td>
+</tr>
+<tr class="even">
+<td>Dirección física para notificaciones</td>
+<td>[●]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="anexo-2-integración-técnica-certificación-y-niveles-de-servi">Anexo 2. Integración técnica, certificación y niveles de servicio</h2>
+<p><strong>A. Esquema de integración</strong></p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 67%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Elemento</strong></th>
+<th><strong>Requisito</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tipo de integración</td>
+<td>FLUXONE (API). La integración por VPN / FLUXONE 1.0 es legada y solo
+se admite si FLUXONE y ACH Colombia lo autorizan.</td>
+</tr>
+<tr class="even">
+<td>Autenticación</td>
+<td>OAuth 2.0 y API Key, con token de vigencia de una (1) hora, renovado
+antes de su vencimiento.</td>
+</tr>
+<tr class="odd">
+<td>Cifrado en tránsito</td>
+<td>TLS 1.2 como mínimo; mTLS opcional cuando FLUXONE o FLUXONE lo
+exijan.</td>
+</tr>
+<tr class="even">
+<td>Cifrado de payload</td>
+<td>JWE con AES cuando aplique.</td>
+</tr>
+<tr class="odd">
+<td>Credenciales</td>
+<td>Personales e intransferibles; se custodian en gestor de secretos; se
+rotan ante sospecha de compromiso y al menos [●].</td>
+</tr>
+<tr class="even">
+<td>Código de Servicio</td>
+<td>Asignado por Comercio y por tipo de recaudo; no podrá compartirse
+con otros comercios.</td>
+</tr>
+<tr class="odd">
+<td>Módulo Administrativo FLUXONE</td>
+<td>El Comercio gestiona usuarios y roles propios, y responde por su uso
+(numeral 5.5).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>B. Certificación y puesta en producción</strong></p>
+<blockquote>
+<p>1. <strong>Solicitud:</strong> el Comercio entrega la información y
+documentos de vinculación y de las actividades del Anexo 3.</p>
+<p>2. <strong>Ambiente de pruebas:</strong> FLUXONE habilita el ambiente
+de pruebas y el Comercio ejecuta los casos de prueba definidos para la
+certificación como desarrollo propio.</p>
+<p>3. <strong>Certificación:</strong> una vez aprobadas las pruebas,
+FLUXONE gestiona la certificación ante FLUXONE. La conexión a producción
+debe realizarse dentro de los dos (2) meses siguientes a la
+certificación; vencido el plazo, podrá requerirse nueva
+certificación.</p>
+<p>4. <strong>Producción:</strong> FLUXONE habilita el Comercio una vez
+completados los requisitos, la firma de estos Términos y
+Condiciones.</p>
+<p>5. <strong>Plazos:</strong> los tiempos de FLUXONE dependen de la
+entrega oportuna de la información y de los tiempos de FLUXONE; FLUXONE
+no responde por demoras atribuibles a FLUXONE o al Comercio.</p>
+</blockquote>
+<p><strong>C. Recertificación</strong></p>
+<p>Se exigirá recertificación, a cargo del Comercio, cuando haya cambios
+de versión o de arquitectura de la integración, cambios de URL o
+dominios, nuevos Códigos de Servicio, cambios sustanciales en el flujo
+de pago, hallazgos de ACH Colombia, o cuando FLUXONE lo exija por
+actualización. El Comercio no usará en producción una versión sin
+recertificar.</p>
+<p><strong>D. Niveles de servicio y operación</strong></p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 67%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Indicador</strong></th>
+<th><strong>Compromiso</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tasa de aprobación mensual</td>
+<td>Superior al 90% (numeral 6.3). El Comercio ejecutará el plan de
+acción cuando esté por debajo.</td>
+</tr>
+<tr class="even">
+<td>Sonda de FLUXONE</td>
+<td>3 intentos en 21 minutos; luego, rechazo. El Comercio no entregará
+el bien o servicio con transacción pendiente.</td>
+</tr>
+<tr class="odd">
+<td>Datos del pagador</td>
+<td>El Comercio envía tipo y número de documento, nombre, correo,
+teléfono y dirección, completos y veraces.</td>
+</tr>
+<tr class="even">
+<td>Política de Límites</td>
+<td>El Comercio respeta los límites por Código de Servicio; el fallo
+10001 indica exceso.</td>
+</tr>
+<tr class="odd">
+<td>Disponibilidad del servicio de FLUXONE</td>
+<td>[●]% mensual, excluidos mantenimientos programados, fuerza mayor y
+fallas de FLUXONE, de entidades financieras o del Comercio.</td>
+</tr>
+<tr class="even">
+<td>Severidad y tiempos de soporte</td>
+<td>Conforme a la tabla del numeral 6.5. FLUXONE no ofrece un ANS mayor
+al que FLUXONE le ofrece.</td>
+</tr>
+<tr class="odd">
+<td>Reportes</td>
+<td>Reporte mensual de transacciones, aprobación y rechazos, disponible
+dentro de los [●] días hábiles siguientes al cierre del mes.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>E. Cambios y mantenimientos</strong></p>
+<p>FLUXONE avisará con la antelación razonable que FLUXONE le conceda
+los cambios del servicio que afecten la integración. El Comercio los
+implementará en el plazo informado.</p>
+<h2 id="anexo-3-actividades-con-requisitos-adicionales-y-actividades">Anexo 3. Actividades con requisitos adicionales y actividades prohibidas</h2>
+<p>FLUXONE podrá exigir requisitos adicionales o negar la vinculación de
+actividades no previstas aquí, con base en su análisis de riesgo. Los
+documentos se aportarán en la vinculación y se actualizarán cuando
+FLUXONE lo solicite.</p>
+<p><strong>A. Actividades con requisitos adicionales</strong></p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 67%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Actividad del Comercio</strong></th>
+<th><strong>Requisitos adicionales</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Desarrolladoras de software y empresas de tecnología que faciliten
+transacciones electrónicas</td>
+<td>Certificado del Representante Legal en el que se compromete a usar
+el botón para recaudos propios y no para convertirse en proveedor de
+servicio como agregador de pagos</td>
+</tr>
+<tr class="even">
+<td>Pasarelas y agregadores de pago</td>
+<td>No pueden vincularse al Servicio de Gateway de FLUXONE sin
+autorización previa y escrita de FLUXONE y de ACH Colombia. Ejercer la
+actividad de pasarela o agregador sin autorización de ACH Colombia
+conlleva la deshabilitación sin previo aviso.</td>
+</tr>
+<tr class="odd">
+<td>Empresas con unidades de negocio (NIT asociado)</td>
+<td>Carta firmada por el representante legal que indique que la empresa
+maneja varias unidades de negocio y que el botón se usará solo para su
+recaudo, relacionando el NIT principal y los NIT asociados; certificado
+de cámara de comercio del grupo empresarial que demuestre la
+relación.</td>
+</tr>
+<tr class="even">
+<td>Grupos económicos</td>
+<td>Carta del representante legal de la sociedad que maneja las unidades
+de negocio; carta del representante legal de la sociedad beneficiaria
+del NIT asociado que autorice la vinculación; certificación de
+composición accionaria (firmada por representante legal o revisor
+fiscal, con antigüedad no mayor a 30 días) que acredite participación
+superior al 50% de la sociedad con el NIT principal; certificados de
+existencia y representación legal de todas las sociedades.</td>
+</tr>
+<tr class="odd">
+<td>Billeteras, monederos o bolsillos virtuales</td>
+<td>Certificado firmado por el Representante Legal o la persona de
+cumplimiento que indique que cuenta con un sistema de prevención de
+riesgos LA/FT.</td>
+</tr>
+<tr class="even">
+<td>Servicios de ahorro, crédito o inversiones no vigilados por la
+Superintendencia Financiera o la Supersolidaria</td>
+<td>Certificado del Representante Legal y/o Contador que informe si
+realiza crédito con recursos propios o de terceros.</td>
+</tr>
+<tr class="odd">
+<td>Entidades con actividades financieras, bursátiles o aseguradoras, o
+relacionadas con el manejo o inversión de recursos captados del público,
+no vigiladas por la Superintendencia Financiera</td>
+<td>Certificado del ente regulador que aplique, que confirme que
+autoriza el ejercicio de la actividad.</td>
+</tr>
+<tr class="even">
+<td>Recaudos a nombre de terceros con fiducia (NIT asociado)</td>
+<td>Contrato de fiducia o documentos que soporten el acuerdo con la
+fiduciaria o el tercero recaudador; carta de la empresa que autorice el
+abono de los recursos al tercero; certificado de existencia y
+representación legal del tercero. Las cuentas deben estar en
+fiduciarias.</td>
+</tr>
+<tr class="odd">
+<td>Carteras colectivas</td>
+<td>RUT del fondo de inversión; carta de solicitud de vinculación de la
+sociedad administradora que mencione el fondo recaudador; cámara de
+comercio de la sociedad administradora. Cada cartera colectiva requiere
+un botón independiente.</td>
+</tr>
+<tr class="even">
+<td>Donaciones o financiación colectiva (crowdfunding)</td>
+<td>Mínimo dos (2) años de constitución; certificado del Representante
+Legal que confirme controles de devolución o reversión de pagos,
+investigaciones, informes de debida diligencia sobre los proyectos
+financiados e identificación del beneficiario final. Aplican topes
+transaccionales.</td>
+</tr>
+<tr class="odd">
+<td>Juegos de suerte y azar; venta de billetes o números de lotería</td>
+<td>Certificación de autorización para operar de Coljuegos o entidad
+equivalente; carta del Representante Legal o encargado de cumplimiento
+sobre sistema de prevención de LA/FT, prevención de fraude y seguridad
+de la información; certificado del Representante Legal sobre controles
+(auditorías, reversión de pagos, límites, número máximo de operaciones,
+bloqueos preventivos e investigaciones). Aplican topes
+transaccionales.</td>
+</tr>
+<tr class="even">
+<td>Empresas farmacéuticas de fabricación con fines medicinales y
+científicos de cannabis</td>
+<td>Licencia del Ministerio de Salud y Protección Social y registro en
+el listado de licenciatarios del MICC o del Ministerio de Justicia y del
+Derecho, según aplique; registro INVIMA; certificación de políticas de
+prevención de LA/FT en toda la cadena de suministro.</td>
+</tr>
+<tr class="odd">
+<td>Empresas en liquidación</td>
+<td>Certificación firmada por el Liquidador sobre la finalidad del uso
+del botón, limitada a los actos propios de la liquidación.</td>
+</tr>
+<tr class="even">
+<td>Personas naturales</td>
+<td>Si no cuenta con certificado de existencia y representación legal,
+certificación de las razones, junto con RUT y cédula de ciudadanía.</td>
+</tr>
+<tr class="odd">
+<td>Servicios prepago y recargas</td>
+<td>Mínimo dos (2) años de constitución; certificado del Representante
+Legal que garantice el registro de los usuarios que realizan la
+recarga.</td>
+</tr>
+<tr class="even">
+<td>Giros nacionales</td>
+<td>Licencia de Servicio Postal de Pago del Ministerio de las TIC;
+funcionalidad que garantice el registro de los usuarios que realizan los
+giros y controles antifraude; certificado de controles de devoluciones o
+reversiones, límites de montos y verificación del beneficiario
+final.</td>
+</tr>
+<tr class="odd">
+<td>Consorcios y uniones temporales</td>
+<td>La vinculación la realiza uno de los integrantes, titular de la
+cuenta recaudadora; certificados de existencia y representación legal de
+las entidades que conforman el consorcio.</td>
+</tr>
+<tr class="even">
+<td>Fabricación y comercialización de armas</td>
+<td>Certificado del Departamento Control Comercio de Armas, Municiones y
+Explosivos (DCCA) que autorice la actividad.</td>
+</tr>
+<tr class="odd">
+<td>Compra y venta de divisas</td>
+<td>Certificación del representante legal sobre mecanismos de prevención
+y control de LA/FT y conocimiento del cliente enfocado en el origen de
+los fondos.</td>
+</tr>
+<tr class="even">
+<td>Minería (extracción, fabricación, comercio y actividades de
+apoyo)</td>
+<td>Certificado RUCOM; certificado del sistema de prevención de
+LA/FT/FPADM firmado por el Oficial de Cumplimiento o encargado. Aplica a
+titulares mineros, explotadores, comercializadores, plantas de beneficio
+y demás actores de la cadena.</td>
+</tr>
+<tr class="odd">
+<td>Transporte</td>
+<td>Certificado del sistema de prevención de LA/FT/FPADM firmado por el
+Oficial de Cumplimiento o encargado.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>B. Actividades prohibidas</strong></p>
+<p>FLUXONE no vinculará ni procesará, y podrá suspender o terminar de
+inmediato la relación con el Comercio que realice, las siguientes
+actividades (ACH Colombia deshabilita la conexión cuando las
+evidencia):</p>
+<blockquote>
+<p>1. Captación de recursos de terceros cuando la entidad no se
+encuentre vigilada y controlada por un ente regulador.</p>
+<p>2. Uso del botón FLUXONE para la compra directa de activos
+virtuales.</p>
+<p>3. Actividades vinculadas con pornografía o comercio sexual.</p>
+<p>4. Vínculo o nexo con actividades ilegales como narcotráfico,
+contrabando, lavado de activos, financiación del terrorismo, trata de
+personas, o que se encuentren en curso de investigaciones penales o en
+listas restrictivas, entre otras.</p>
+<p>5. Cualquier otra actividad que FLUXONE determine incompatible con su
+apetito de riesgo, la ley colombiana o la reglamentación de FLUXONE y de
+ACH Colombia.</p>
+</blockquote>
+
+    </article>
+    <aside class="lg-toc"><h5>Contenido</h5><a href="#1-identificación-de-las-partes-ámbito-y-documentos-integrant">1. Identificación de las partes, ámbito y documentos integrantes</a><a href="#2-definiciones">2. Definiciones</a><a href="#3-objeto-alcance-naturaleza-del-servicio-y-aceptación">3. Objeto, alcance, naturaleza del servicio y aceptación</a><a href="#4-vinculación-del-comercio-gateway-certificación-y-debida-di">4. Vinculación del comercio gateway, certificación y debida diligencia</a><a href="#5-integración-técnica-y-operación-del-servicio-gateway">5. Integración técnica y operación del servicio gateway</a><a href="#6-obligaciones-de-las-partes-y-niveles-de-servicio">6. Obligaciones de las partes y niveles de servicio</a><a href="#7-tarifas-planes-transaccionales-facturación-e-impuestos">7. Tarifas, planes transaccionales, facturación e impuestos</a><a href="#8-reversiones-devoluciones-fraude-y-reclamaciones">8. Reversiones, devoluciones, fraude y reclamaciones</a><a href="#9-seguridad-de-la-información-continuidad-y-gestión-de-incid">9. Seguridad de la información, continuidad y gestión de incidentes</a><a href="#10-prevención-de-la-ft-fpadm-sagrilaft-y-anticorrupción">10. Prevención de la/ft/fpadm, sagrilaft y anticorrupción</a><a href="#11-suspensión-terminación-y-exclusión-del-servicio">11. Suspensión, terminación y exclusión del servicio</a><a href="#12-responsabilidad-indemnidad-propiedad-intelectual-y-confid">12. Responsabilidad, indemnidad, propiedad intelectual y confidencialidad</a><a href="#13-ley-aplicable-solución-de-controversias-y-disposiciones-g">13. Ley aplicable, solución de controversias y disposiciones generales</a><a href="#anexo-1-tarifas-plan-transaccional-y-canales-de-atención">Anexo 1. Tarifas, plan transaccional y canales de atención</a><a href="#anexo-2-integración-técnica-certificación-y-niveles-de-servi">Anexo 2. Integración técnica, certificación y niveles de servicio</a><a href="#anexo-3-actividades-con-requisitos-adicionales-y-actividades">Anexo 3. Actividades con requisitos adicionales y actividades prohibidas</a></aside>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top-row">
+      <div class="footer-liftoff-col">
+        <h3>Fluye a tu manera</h3>
+      </div>
+      <div class="footer-links-cols">
+        <div class="footer-col">
+          <h4>Productos</h4>
+          <ul>
+            <li><a href="recaudo">Recaudo</a></li>
+            <li><a href="dispersion">Dispersión</a></li>
+            <li><a href="conciliacion">Conciliación</a></li>
+            <li><a href="bi">Capacidades BI</a></li>
+            <li><a href="#" style="pointer-events: none; opacity: 0.5;">Nexa (Pronto)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Desarrolladores</h4>
+          <ul>
+            <li><a href="../developers">API Reference</a></li>
+            <li><a href="#" class="disabled-link">Guías de Integración</a></li>
+            <li><a href="#" class="disabled-link">Status</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-row">
+      <div class="footer-bottom-left" style="display: flex; align-items: center; gap: 24px;">
+        <img src="../assets/images/logos/flux%20one%20en%20blanco_1.svg" alt="fluX One" class="footer-logo-main no-invert" style="height: 36px; width: auto;" decoding="async">
+        <span style="color: rgba(255,255,255,0.2);">|</span>
+        <a href="https://www.praxisglobe.com/" target="_blank" rel="noopener noreferrer"><img src="../assets/images/logos/PRAXIS%20COLOR.svg" alt="Praxis" class="footer-logo-small no-invert" style="filter: brightness(0) invert(1);" decoding="async"></a>
+      </div>
+      <div class="footer-legal-links">
+        <a href="../terminos">Términos y condiciones</a>
+        <a href="../politica-privacidad">Política de Privacidad</a>
+        <a href="../politica-cookies">Política de Cookies</a>
+      </div>
+      <div class="footer-bottom-right">
+        <div class="footer-certs">
+          <img src="../assets/images/logos/pci-dss-blanco.svg" alt="PCI DSS" decoding="async">
+          <img src="../assets/images/logos/iso-27001-blanco.svg" alt="ISO 27001" decoding="async">
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="demo-modal" class="modal">
+    <div class="modal-overlay" onclick="closeModal()"></div>
+    <div class="modal-container">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-header">
+        <h2>Agenda tu demo de fluX</h2>
+        <p>Te contactamos en menos de 24 horas hábiles</p>
+      </div>
+      <form id="modal-demo-form" class="demo-form" onsubmit="submitDemoForm(event)">
+        <div class="form-row">
+          <input type="text" name="nombre" placeholder="Nombre completo" required>
+          <input type="email" name="email" placeholder="Email corporativo" required>
+        </div>
+                <div class="form-row" style="grid-template-columns: 1fr;">
+          <input type="tel" name="telefono" placeholder="Teléfono" required>
+        </div>
+<button type="submit" class="btn-primary" style="margin-top: 24px;">Enviar solicitud →</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/main.js?v=63"></script>
+  <script src="../js/modal.js?v=2"></script>
+  <script>
+    function toggleFaq(element) {
+      element.classList.toggle('active');
+    }
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('menu-toggle');
+      if (menu) {
+        menu.classList.toggle('active');
+        if (btn) btn.classList.toggle('active');
+        document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+      }
+    }
+    function openPanel(panelId) {
+      document.getElementById('panel-main').classList.add('slide-out');
+      document.getElementById(panelId).classList.add('active');
+    }
+    function closePanel(panelId) {
+      document.getElementById(panelId).classList.remove('active');
+      document.getElementById('panel-main').classList.remove('slide-out');
+    }
+  </script>
+
+  <script>
+    (function(){
+      var sw=document.querySelector('.lg-switch');
+      if(sw){sw.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){
+        if(a.classList.contains('on'))return; e.preventDefault();
+        var to=a.getAttribute('href').indexOf('/mx/')>-1?'mx':'co';
+        sw.classList.remove('mx-on','co-on'); sw.classList.add(to+'-on');
+        sw.querySelectorAll('a').forEach(function(x){x.classList.toggle('on',x===a);});
+        document.body.classList.add('lg-leaving');
+        setTimeout(function(){window.location.href=a.href;},430);
+      });});}
+      window.addEventListener('pageshow',function(){document.body.classList.remove('lg-leaving');});
+    })();
+    (function(){
+      var links=[].slice.call(document.querySelectorAll('.lg-toc a'));
+      if(!links.length||!('IntersectionObserver' in window))return;
+      var byId={};links.forEach(function(l){byId[l.getAttribute('href').slice(1)]=l;});
+      var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+        links.forEach(function(l){l.classList.remove('on');});var l=byId[e.target.id];if(l)l.classList.add('on');}});},
+        {rootMargin:'-15% 0px -75% 0px'});
+      document.querySelectorAll('.lg-doc h2[id]').forEach(function(h){obs.observe(h);});
+    })();
+  </script>
+</body>
+</html>

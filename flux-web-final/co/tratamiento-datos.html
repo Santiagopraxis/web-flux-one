@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logos/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/images/logos/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/logos/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/logos/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tratamiento de Datos Personales — fluX One Colombia</title>
+  <link rel="stylesheet" href="../css/styles.css?v=ultra_v81">
+  <style>
+    .lg-hero{position:relative;text-align:center;padding:150px 24px 90px;overflow:hidden;background:#000}
+    .lg-hero::before{content:"";position:absolute;left:50%;top:80px;width:min(1500px,170vw);height:760px;transform:translate(-50%,-50%);pointer-events:none;
+      background:
+        radial-gradient(9% 14% at 50% 50%,rgba(255,255,255,.8),rgba(255,255,255,0) 100%),
+        radial-gradient(34% 40% at 50% 50%,rgba(60,184,235,.55),rgba(60,184,235,0) 100%),
+        radial-gradient(50% 58% at 50% 50%,rgba(171,75,150,.45),rgba(171,75,150,0) 100%);
+      filter:blur(34px)}
+    .lg-hero::after{content:"";position:absolute;left:50%;top:80px;width:min(760px,80vw);height:1px;transform:translateX(-50%);
+      background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none}
+    .lg-hero > *{position:relative}
+    .lg-logo-wrap{width:min(980px,88vw);margin:70px auto 0}
+    .lg-logo{width:100%;height:auto;display:block;
+      -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.62) 22%,rgba(0,0,0,.36) 45%,rgba(0,0,0,.16) 68%,rgba(0,0,0,.04) 88%,rgba(0,0,0,0) 100%),linear-gradient(90deg,rgba(0,0,0,.5) 0%,#000 24%,#000 76%,rgba(0,0,0,.5) 100%);-webkit-mask-composite:source-in;
+      mask-image:linear-gradient(180deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.62) 22%,rgba(0,0,0,.36) 45%,rgba(0,0,0,.16) 68%,rgba(0,0,0,.04) 88%,rgba(0,0,0,0) 100%),linear-gradient(90deg,rgba(0,0,0,.5) 0%,#000 24%,#000 76%,rgba(0,0,0,.5) 100%);mask-composite:intersect}
+    .lg-word{margin:6px 0 26px;padding-left:.75em;font-size:clamp(22px,2.6vw,38px);font-weight:200;letter-spacing:.75em;
+      text-transform:uppercase;color:rgba(255,255,255,.92);line-height:1}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .lg-hero p{max-width:640px;margin:0 auto;font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:rgba(255,255,255,.82);font-weight:300}
+    .lg-switch{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:34px;padding:5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+    .lg-switch-pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/2);border-radius:999px;background:#fff;
+      transition:transform .45s cubic-bezier(.65,0,.35,1);z-index:0}
+    .lg-switch.co-on .lg-switch-pill{transform:translateX(0)}
+    .lg-switch.mx-on .lg-switch-pill{transform:translateX(100%)}
+    .lg-switch a{position:relative;z-index:1;display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:8px 22px;border-radius:999px;
+      color:rgba(255,255,255,.72);font-size:.88rem;text-decoration:none;transition:color .35s ease}
+    .lg-switch a img{width:18px;border-radius:2px}
+    .lg-switch a.on{color:#000;font-weight:600}
+    .lg-doc,.lg-nav,.lg-toc{transition:opacity .3s ease}
+    body.lg-leaving .lg-doc,body.lg-leaving .lg-nav,body.lg-leaving .lg-toc{opacity:0}
+    .lg-divider{max-width:1220px;margin:0 auto;border:0;border-top:1px solid rgba(255,255,255,.12)}
+    .lg-wrap{max-width:1280px;margin:0 auto;padding:56px 32px 110px;display:grid;grid-template-columns:300px minmax(0,1fr) 230px;gap:44px;align-items:start;background:#000}
+    .lg-wrap.no-toc{grid-template-columns:300px minmax(0,1fr)}
+    .lg-nav{position:sticky;top:110px;padding:28px 26px;border-radius:16px;border:1px solid rgba(255,255,255,.14);
+      background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));max-height:calc(100vh - 130px);overflow-y:auto}
+    .lg-nav h4{color:#fff;font-size:1rem;font-weight:500;margin:0 0 12px}
+    .lg-nav h4:not(:first-child){margin-top:26px}
+    .lg-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+    .lg-nav a{color:rgba(255,255,255,.55);font-size:.9rem;line-height:1.35;text-decoration:none;font-weight:300}
+    .lg-nav a:hover{color:#fff}
+    .lg-nav a.on{color:#3CB8EB;font-weight:600}
+    .lg-doc{min-width:0;color:rgba(255,255,255,.78)}
+    .lg-doc .lg-title{font-size:clamp(30px,3.6vw,48px);font-weight:500;color:#fff;letter-spacing:-.025em;line-height:1.1;margin:0 0 18px}
+    .lg-doc .lg-meta{font-size:1rem;color:rgba(255,255,255,.75);margin:0 0 34px}
+    .lg-doc h2{font-size:1.35rem;color:#fff;font-weight:600;letter-spacing:-.01em;margin:46px 0 14px;scroll-margin-top:110px}
+    .lg-doc h3{font-size:1.06rem;color:#fff;font-weight:600;margin:28px 0 10px}
+    .lg-doc h4{font-size:.98rem;color:#fff;font-weight:600;margin:22px 0 8px}
+    .lg-doc p,.lg-doc li{font-size:1rem;line-height:1.75;font-weight:300}
+    .lg-doc p{margin:0 0 16px}
+    .lg-doc strong{color:#fff;font-weight:600}
+    .lg-doc a{color:#3CB8EB}
+    .lg-doc ul,.lg-doc ol{padding-left:22px;margin:0 0 18px;display:flex;flex-direction:column;gap:8px}
+    .lg-doc table{width:100%;border-collapse:collapse;margin:8px 0 24px;font-size:.9rem;display:block;overflow-x:auto}
+    .lg-doc th,.lg-doc td{border:1px solid rgba(255,255,255,.14);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.55}
+    .lg-doc th{color:#fff;background:rgba(255,255,255,.05);font-weight:600}
+    .lg-doc blockquote{margin:0 0 16px;padding-left:16px;border-left:2px solid rgba(60,184,235,.6)}
+    .lg-doc h2:not(.lg-title),.lg-doc h3,.lg-doc h4,.lg-toc a,.lg-nav a,.lg-card b{text-transform:none}
+    .lg-nav h4{font-size:.78rem;letter-spacing:.12em;color:rgba(255,255,255,.9)}
+    mark.legal-pending{background:none;color:inherit;padding:0;font-weight:inherit}
+    .lg-toc{position:sticky;top:110px;max-height:calc(100vh - 130px);overflow-y:auto}
+    .lg-toc h5{color:#fff;font-size:1.05rem;font-weight:600;margin:0 0 14px}
+    .lg-toc a{display:block;color:rgba(255,255,255,.85);font-size:.86rem;line-height:1.4;padding:5px 0;text-decoration:none;font-weight:400}
+    .lg-toc a:hover,.lg-toc a.on{color:#3CB8EB}
+    .lg-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:6px 0 34px}
+    .lg-card{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:16px;border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));text-decoration:none;transition:transform .2s,border-color .2s}
+    .lg-card:hover{transform:translateY(-3px);border-color:rgba(60,184,235,.55)}
+    .lg-card b{color:#fff;font-size:1.05rem;font-weight:600}
+    .lg-card span{color:rgba(255,255,255,.62);font-size:.9rem;line-height:1.5;font-weight:300}
+    .lg-card i{font-style:normal;color:#3CB8EB;font-size:.85rem;margin-top:auto}
+    .lg-help{margin-top:10px;padding:26px;border-radius:16px;background:rgba(60,184,235,.07);border:1px solid rgba(60,184,235,.25)}
+    .lg-help b{color:#fff}
+    @media (max-width:1180px){.lg-wrap{grid-template-columns:260px minmax(0,1fr)}.lg-toc{display:none}}
+    @media (max-width:820px){
+      .lg-hero{padding:120px 16px 56px}
+      .lg-hero::before{width:150vw;height:340px;top:70px;filter:blur(22px);
+        background:
+          radial-gradient(7% 12% at 50% 50%,rgba(255,255,255,.7),rgba(255,255,255,0) 100%),
+          radial-gradient(22% 30% at 50% 50%,rgba(60,184,235,.45),rgba(60,184,235,0) 100%),
+          radial-gradient(36% 46% at 50% 50%,rgba(171,75,150,.35),rgba(171,75,150,0) 100%)}
+      .lg-hero::after{top:70px;width:60vw}
+      .lg-word{letter-spacing:.55em;padding-left:.55em}
+      .lg-logo-wrap{margin-top:36px}
+      .lg-wrap,.lg-wrap.no-toc{grid-template-columns:1fr;padding:32px 20px 80px !important;gap:28px;box-sizing:border-box;width:100%}
+      .lg-nav{box-sizing:border-box;width:100%}
+      .lg-nav{position:static;max-height:none}
+    }
+</style>
+  <script>
+    if (sessionStorage.getItem('flux_preloader_loaded')) {
+      document.documentElement.classList.add('preloader-skip');
+    }
+  </script>
+</head>
+<body class="preloader-active">
+  <!-- fluX Preloader -->
+  <div id="flux-preloader">
+    <div class="preloader-content">
+      <img src="../assets/images/logos/xo%20banco.svg" alt="fluX" class="preloader-logo" decoding="async">
+      <div class="preloader-rings">
+        <div class="preloader-ring"></div>
+        <div class="preloader-ring"></div>
+        <div class="preloader-ring"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="./" class="logo nav-logo">
+        <img src="../assets/images/logos/flux%20one%20en%20blanco_1.svg" alt="fluX One" class="logo-blanco" decoding="async">
+        <img src="../assets/images/logos/flux%20one%20en%20negro_1.svg" alt="fluX One" class="logo-negro" decoding="async">
+      </a>
+      
+      <ul class="nav-menu">
+        <li class="dropdown mega-dropdown">
+          <a href="#">Productos <span>▾</span></a>
+          <div class="dropdown-menu mega-menu-panel">
+            <div class="mega-menu-content">
+              <div class="mega-menu-phrase">
+                <h3>INFRAESTRUCTURA DE NUEVA GENERACIÓN</h3>
+              </div>
+              <div class="mega-menu-divider"></div>
+              <div class="mega-menu-list-container">
+                <span class="mega-menu-subtitle">PRODUCTOS</span>
+                <ul class="mega-menu-links vertical-links">
+                  <li><a href="recaudo">Recaudo</a></li>
+                  <li><a href="dispersion">Dispersión</a></li>
+                  <li><a href="conciliacion">Conciliación</a></li>
+                  <li><a href="bi">Capacidades BI</a></li>
+                  <li><a href="#" style="pointer-events: none; opacity: 0.5;">Nexa (Pronto)</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li><a href="nosotros">Nosotros</a></li>
+        <li><a href="../developers">Desarrolladores</a></li>
+        <li class="dropdown mega-dropdown">
+          <a href="#">Recursos <span>▾</span></a>
+          <div class="dropdown-menu mega-menu-panel">
+            <div class="mega-menu-content">
+              <div class="mega-menu-phrase">
+                <h3>CONOCIMIENTO Y SOPORTE</h3>
+              </div>
+              <div class="mega-menu-divider"></div>
+              <div class="mega-menu-list-container">
+                <span class="mega-menu-subtitle">RECURSOS</span>
+                <ul class="mega-menu-links vertical-links">
+                  <li><a href="blog">Blog</a></li>
+                  <li><a href="faq">Preguntas Frecuentes</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
+        
+        <!-- COUNTRY SELECTOR -->
+        <li class="country-selector dropdown">
+          <a href="#" id="current-country">
+            <img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/co.svg" width="18" height="13" style="border-radius:2px;vertical-align:middle;display:inline-block;" alt="CO" id="current-flag-img" loading="lazy" decoding="async"> <span id="current-country-text">Col</span> <span>▾</span>
+          </a>
+          <ul class="dropdown-menu" style="background: #000000; border: 1px solid rgba(255,255,255,0.08);">
+            <li><a href="faq"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/co.svg" width="18" height="13" style="border-radius:2px;vertical-align:middle;display:inline-block;" alt="CO" loading="lazy" decoding="async"> Colombia</a></li>
+            <li><a href="../mx/faq"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/mx.svg" width="18" height="13" style="border-radius:2px;vertical-align:middle;display:inline-block;" alt="MX" loading="lazy" decoding="async"> México</a></li>
+          </ul>
+        </li>
+        
+        <!-- LANGUAGE SELECTOR -->
+        <li class="language-selector dropdown" style="margin-left: 8px;">
+          <a href="#" id="current-lang">
+            <span style="font-size: 0.875rem; font-weight: 500; color: var(--flux-gray-300); vertical-align: middle;">ES</span> <span>▾</span>
+          </a>
+          <ul class="dropdown-menu" style="background: #000000; min-width: 100px; border: 1px solid rgba(255,255,255,0.08);">
+            <li><a href="faq"><span style="font-size: 0.85rem;">Español</span></a></li>
+            <li><a href="../en/faq"><span style="font-size: 0.85rem;">English</span></a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-text hide-mobile" onclick="window.location.href='login'">Iniciar sesión</button>
+        <button class="btn-primary hide-mobile" onclick="openModal()">Comienza hoy</button>
+        
+        <!-- Hamburger Menu — 3 lines for proper X animation -->
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE OVERLAY MENU -->
+  <div class="mobile-menu-overlay" id="mobile-menu" role="dialog" aria-modal="true">
+    <div class="mobile-menu-drawer">
+      <div class="mobile-menu-header">
+        <a href="./" style="display: flex; align-items: center;"><img src="../assets/images/logos/xo%20banco.svg" alt="fluX One" class="mobile-drawer-logo" decoding="async"></a>
+        <button class="mobile-menu-close" onclick="toggleMenu()" aria-label="Cerrar menú">✕</button>
+      </div>
+      
+      <div class="menu-content" style="padding: 0; flex: 1; display: flex;">
+        <div class="menu-panels-container">
+          
+          <!-- PANEL 1: MAIN MENU -->
+          <div class="menu-panel panel-main" id="panel-main" style="padding: 32px;">
+            <nav class="mobile-nav">
+              <a href="./" class="mobile-link" onclick="toggleMenu()">Inicio</a>
+              <button class="drilldown-btn" onclick="openPanel('panel-productos')">
+                Productos <span class="drilldown-arrow">›</span>
+              </button>
+              <a href="nosotros.html" class="mobile-link" onclick="toggleMenu()">Nosotros</a>
+              <button class="drilldown-btn" onclick="openPanel('panel-recursos')">
+                Recursos <span class="drilldown-arrow">›</span>
+              </button>
+              <a href="../developers" class="mobile-link" onclick="toggleMenu()">Desarrolladores</a>
+              <a href="#contacto" class="mobile-link" onclick="toggleMenu()">Hablemos</a>
+            </nav>
+            
+            <div class="mobile-cta-group">
+              <a href="login" class="btn-text mobile-login-btn" style="text-decoration:none;" onclick="toggleMenu()">Iniciar sesión</a>
+              <a href="#" class="btn-primary mobile-signup-btn" style="text-decoration:none;" onclick="toggleMenu(); openModal();">Comienza hoy</a>
+            </div>
+            
+            <div class="menu-footer">
+                            <div class="menu-country">
+                <a href="./" class="active"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/co.svg" width="16" height="11" style="border-radius:1px;vertical-align:middle;margin-right:4px;" alt="CO"> CO</a>
+                <span class="divider">|</span>
+                <a href="../mx/"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/mx.svg" width="16" height="11" style="border-radius:1px;vertical-align:middle;margin-right:4px;" alt="MX"> MX</a>
+              </div>
+              <div class="menu-lang">
+                <a href="faq" class="active">ES</a>
+                <span class="divider">|</span>
+                <a href="../en/faq">EN</a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- PANEL 2: PRODUCTOS -->
+          <div class="menu-panel panel-sub" id="panel-productos" style="padding: 32px;">
+            <div class="panel-header">
+              <button class="back-btn" onclick="closePanel('panel-productos')">‹ Volver</button>
+              <div class="panel-title">Productos</div>
+            </div>
+            <nav class="mobile-nav">
+              <a href="recaudo" class="mobile-link" onclick="toggleMenu()">Recaudo Inteligente</a>
+              <a href="dispersion" class="mobile-link" onclick="toggleMenu()">Dispersión Automática</a>
+              <a href="conciliacion" class="mobile-link" onclick="toggleMenu()">Conciliación en tiempo real</a>
+              <a href="bi" class="mobile-link" onclick="toggleMenu()">Capacidades BI</a>
+              <a href="#" class="mobile-link" style="pointer-events: none; opacity: 0.5;" onclick="toggleMenu()">Nexa (Pronto)</a>
+            </nav>
+          </div>
+
+          <!-- PANEL 3: RECURSOS -->
+          <div class="menu-panel panel-sub" id="panel-recursos" style="padding: 32px;">
+            <div class="panel-header">
+              <button class="back-btn" onclick="closePanel('panel-recursos')">‹ Volver</button>
+              <div class="panel-title">Recursos</div>
+            </div>
+            <nav class="mobile-nav">
+              <a href="blog" class="mobile-link" onclick="toggleMenu()">Blog</a>
+              <a href="faq" class="mobile-link" onclick="toggleMenu()">Preguntas Frecuentes</a>
+            </nav>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="lg-hero">
+    <div class="lg-logo-wrap" aria-hidden="true"><img class="lg-logo" src="../assets/images/logos/flux%20one%20en%20blanco_1.svg" alt=""></div>
+    <h1 class="lg-word"><span class="sr-only">fluX One </span>Legal</h1>
+    <p>Aquí encuentras los términos y políticas que aplican al sitio, la plataforma y los servicios de fluX One en Colombia.</p>
+    <nav class="lg-switch co-on" aria-label="País"><span class="lg-switch-pill" aria-hidden="true"></span><a class="on" href="../co/legal"><img src="https://flagcdn.com/w40/co.png" alt="">Colombia</a><a class="" href="../mx/legal"><img src="https://flagcdn.com/w40/mx.png" alt="">México</a></nav>
+  </header>
+  <hr class="lg-divider">
+  <section class="lg-wrap">
+    <aside class="lg-nav"><h4>Términos</h4><ul><li><a href="../terminos">Términos y Condiciones del sitio</a></li><li><a href="terminos-gateway">Modelo Gateway</a></li><li><a href="terminos-agregador">Modelo Agregador</a></li></ul><h4>Atención y pagos</h4><ul><li><a href="pqrs">Política de PQRS</a></li><li><a href="contracargos">Contracargos y disputas</a></li></ul><h4>Privacidad y datos</h4><ul><li><a class="on" href="tratamiento-datos">Tratamiento de Datos Personales</a></li><li><a href="../politica-cookies">Política de Cookies</a></li><li><a href="../eliminacion-datos">Eliminación de datos</a></li></ul></aside>
+    <article class="lg-doc">
+      <h2 class="lg-title" style="margin-top:0">Tratamiento de Datos Personales</h2>
+      <p class="lg-meta">FLUXONE COLOMBIA S.A.S. · NIT 901.253.464-8 · Última actualización: 17 de octubre de 2026</p>
+<h2 id="1-glosario">1. Glosario</h2>
+<ul>
+<li><p><strong>Autorización:</strong> Consentimiento previo, expreso e
+informado del Titular para llevar a cabo el Tratamiento de Datos
+Personales.</p></li>
+</ul>
+<ul>
+<li><p><strong>Aviso de Privacidad:</strong> Comunicación verbal o
+escrita generada por el responsable, dirigida al Titular, mediante la
+cual se le informa sobre la existencia de las políticas de tratamiento
+de información que le serán aplicables, la forma de acceder a ellas y
+las finalidades del Tratamiento que se pretende dar a sus datos
+personales.</p></li>
+<li><p><strong>Base de Datos:</strong> Conjunto organizado de datos
+personales que sea objeto de Tratamiento.</p></li>
+<li><p><strong>Beneficiario Final:</strong> Persona o personas naturales
+que finalmente poseen o controlan, directa o indirectamente, a un
+cliente o a la persona en cuyo nombre se realiza una operación,
+incluidas quienes ejercen el control efectivo final sobre una persona
+jurídica o estructura sin personería jurídica, conforme a los criterios
+y porcentajes previstos en la normatividad aplicable.</p></li>
+<li><p><strong>Causahabiente:</strong> Persona natural o jurídica que ha
+sucedido o reemplazado a otra, el causante, por cualquier título legal
+en el derecho de otra.</p></li>
+<li><p><strong>Dato Personal:</strong> Cualquier información vinculada o
+que pueda asociarse a una o varias personas naturales determinadas o
+determinables.</p></li>
+<li><p><strong>Dato Privado:</strong> Dato que por su naturaleza íntima
+o reservada solo es relevante para el Titular.</p></li>
+<li><p><strong>Dato Público:</strong> Es el dato que no sea semiprivado,
+privado o sensible. Son considerados datos públicos, entre otros, los
+datos relativos al estado civil de las personas, a su profesión u oficio
+y a su calidad de comerciante o de servidor público. Por su naturaleza,
+los datos públicos pueden estar contenidos, entre otros, en registros
+públicos, documentos públicos, gacetas y boletines oficiales y
+sentencias judiciales debidamente ejecutoriadas que no estén sometidas a
+reserva.</p></li>
+<li><p><strong>Dato Semiprivado:</strong> El dato que no tiene
+naturaleza íntima, reservada ni pública y cuyo conocimiento o
+divulgación puede interesar no solo a su Titular sino a cierto sector o
+grupo de personas o a la sociedad en general, como el dato financiero y
+crediticio de actividad comercial.</p></li>
+<li><p><strong>Datos Sensibles:</strong> Aquellos que afectan la
+intimidad del Titular o cuyo uso indebido puede generar su
+discriminación, tales como los que revelen el origen racial o étnico, la
+orientación política, las convicciones religiosas o filosóficas, la
+pertenencia a sindicatos, organizaciones sociales o de derechos humanos,
+o que promuevan intereses de cualquier partido político o garanticen los
+derechos y garantías de partidos políticos de oposición, así como los
+datos relativos a la salud, a la vida sexual y los datos
+biométricos.</p></li>
+<li><p><strong>Encargado del Tratamiento:</strong> Persona natural o
+jurídica, pública o privada, que por sí misma o en asocio con otros,
+realice el Tratamiento de Datos Personales por cuenta del Responsable
+del Tratamiento.</p></li>
+<li><p><strong>Incidente de Seguridad:</strong> Evento que compromete la
+confidencialidad, integridad o disponibilidad de los Datos Personales,
+tal como la violación de los códigos de seguridad, o la pérdida, robo,
+adulteración, consulta, uso o acceso no autorizado o fraudulento de la
+información.</p></li>
+<li><p><strong>Persona Expuesta Políticamente (PEP):</strong> Persona
+que, conforme a la normatividad aplicable en Colombia, desempeña o ha
+desempeñado funciones públicas destacadas, nacionales o extranjeras, o
+funciones prominentes en organizaciones internacionales, así como las
+personas vinculadas a ellas en los términos de la ley.</p></li>
+<li><p><strong>Responsable del Tratamiento:</strong> Persona natural o
+jurídica, pública o privada, que por sí misma o en asocio con otros,
+decida sobre la Base de Datos y/o el Tratamiento de los datos.</p></li>
+<li><p><strong>Registro Nacional de Bases de Datos (RNBD):</strong>
+Directorio público de las Bases de Datos sujetas a Tratamiento que
+operan en el país, administrado por la Superintendencia de Industria y
+Comercio.</p></li>
+<li><p><strong>Titular:</strong> Persona natural cuyos Datos Personales
+sean objeto de Tratamiento.</p></li>
+<li><p><strong>Transferencia:</strong> Tiene lugar cuando el Responsable
+y/o Encargado del Tratamiento de Datos Personales, ubicado en Colombia,
+envía la información o los Datos Personales a un receptor, que a su vez
+es Responsable del Tratamiento y se encuentra dentro o fuera del
+país.</p></li>
+<li><p><strong>Transmisión:</strong> Tratamiento de Datos Personales que
+implica la comunicación de los mismos dentro o fuera del territorio de
+la República de Colombia cuando tenga por objeto la realización de un
+Tratamiento por el Encargado por cuenta del responsable.</p></li>
+<li><p><strong>Tratamiento:</strong> Cualquier operación o conjunto de
+operaciones sobre Datos Personales, tales como la recolección,
+almacenamiento, uso, circulación o supresión.</p></li>
+</ul>
+<h2 id="2-objetivo">2. Objetivo</h2>
+<p>Definir los requisitos, parámetros y reglas que <strong>FLUXONE
+COLOMBIA S.A.S.</strong>, sociedad comercial identificada con NIT
+901.253.464-8, con domicilio en Bogotá D.C., Colombia (de
+ahora en adelante “FLUXONE”, “la Empresa” o “la Sociedad”), empleará con
+sus clientes, usuarios, colaboradores, aspirantes, accionistas,
+proveedores, contratistas y visitantes para garantizar el correcto
+Tratamiento de los Datos Personales que recolecta, gestiona y/o almacena
+para el desarrollo de sus actividades empresariales y comerciales, así
+como definir los lineamientos para la atención de consultas y reclamos
+de los Titulares de Datos Personales y establecer las reglas para el
+Tratamiento de la información requerida para la identificación y el
+conocimiento de sus clientes y para la prevención de actividades
+relacionadas con el lavado de activos, la financiación del terrorismo y
+la financiación de la proliferación de armas de destrucción masiva
+(LA/FT/FPADM).</p>
+<h2 id="3-disposiciones-generales">3. Disposiciones generales</h2>
+<p>Como parte de las actividades realizadas por FLUXONE, se realiza el
+Tratamiento de Datos Personales de usuarios, clientes, proveedores,
+contratistas, colaboradores, aspirantes, accionistas y visitantes. Para
+protegerlos, se toman las precauciones y medidas de seguridad
+requeridas. De esta manera, FLUXONE se sujeta a la normatividad vigente
+en protección de Datos Personales y al derecho fundamental de habeas
+data consagrado en el artículo 15 de la Constitución Política de
+Colombia. En el momento en que FLUXONE recolecta y trata Datos
+Personales, dichos datos deben ser tratados con la debida observancia a
+lo dispuesto en la Ley 1581 de 2012, sus decretos reglamentarios y esta
+Política de Tratamiento de Datos Personales (en adelante, la
+“Política”).</p>
+<p><strong>3.1. Identificación del Responsable del
+Tratamiento</strong></p>
+<ul>
+<li><p><strong>Razón social:</strong> FLUXONE COLOMBIA S.A.S.</p></li>
+<li><p><strong>NIT:</strong> 901.253.464-8</p></li>
+<li><p><strong>Domicilio y dirección:</strong> Calle 110 # 9-25, Oficina 1703, Bogotá D.C., Colombia</p></li>
+<li><p><strong>Correo electrónico para asuntos de protección de
+datos:</strong> <mark class="legal-pending">[correo electrónico]</mark></p></li>
+<li><p><strong>Teléfono:</strong> (601) 742 4287</p></li>
+<li><p><strong>Sitio web:</strong> www.fluxone.co</p></li>
+<li><p><strong>Área responsable de la función de protección de
+datos:</strong> <mark class="legal-pending">[nombre del área o cargo, p. ej., Oficial de
+Protección de Datos Personales]</mark></p></li>
+</ul>
+<p><strong>3.2. Ámbito de aplicación</strong></p>
+<p>Esta Política es de observancia obligatoria para todos los
+colaboradores, directivos, contratistas, socios comerciales y áreas
+administrativas de FLUXONE que intervengan en la admisión y vinculación
+de clientes, la facturación, la comercialización de servicios, software
+y plataformas tecnológicas, la gestión de proveedores, la gestión del
+talento humano o cualquier otra actividad que implique Tratamiento de
+Datos Personales. Se aplica a todas las Bases de Datos que se encuentren
+en poder de FLUXONE y a los Tratamientos realizados en territorio
+colombiano o cuando la ley colombiana resulte aplicable.</p>
+<p>La Política aplica a los siguientes Titulares: (i) clientes, usuarios
+y prospectos; (ii) proveedores y contratistas; (iii) colaboradores y sus
+familiares o beneficiarios; (iv) aspirantes a vacantes y candidatos en
+procesos de selección; (v) accionistas, socios y miembros de la junta
+directiva; (vi) acreedores y deudores; y (vii) visitantes.</p>
+<h2 id="4-normatividad-aplicable">4. Normatividad aplicable</h2>
+<ul>
+<li><p>Artículo 15 de la Constitución Política de Colombia, que consagra
+los derechos a la intimidad, al buen nombre y a la protección de Datos
+Personales o habeas data, y artículo 20, sobre el derecho a la
+información.</p></li>
+<li><p>Ley Estatutaria 1581 de 2012, que dicta disposiciones generales
+para la Protección de Datos Personales.</p></li>
+<li><p>Decreto 1377 de 2013, que regula parcialmente la Ley 1581 de 2012
+en aspectos relacionados con la autorización del Titular, las políticas
+de tratamiento, las transferencias de Datos Personales y la
+responsabilidad demostrada, y Decreto 886 de 2014, que regula el
+Registro Nacional de Bases de Datos, ambos compilados en el Decreto
+Único Reglamentario 1074 de 2015.</p></li>
+<li><p>Decreto 090 de 2018, que modifica el ámbito de aplicación del
+Registro Nacional de Bases de Datos.</p></li>
+<li><p>Ley 1266 de 2008, modificada por la Ley 2157 de 2021, cuando se
+trate de información financiera, crediticia, comercial y de
+servicios.</p></li>
+<li><p>Ley 2300 de 2023, que establece medidas para proteger el derecho
+a la intimidad de los consumidores frente a los canales, horarios y
+frecuencia de las comunicaciones de cobranza y de oferta de productos y
+servicios.</p></li>
+<li><p>Título V de la Circular Única de la Superintendencia de Industria
+y Comercio (incluidas las reglas sobre Registro Nacional de Bases de
+Datos, transferencias internacionales y responsabilidad demostrada) y
+demás instrucciones de la Superintendencia de Industria y
+Comercio.</p></li>
+<li><p>Normatividad aplicable en materia de prevención y control del
+lavado de activos, la financiación del terrorismo y la financiación de
+la proliferación de armas de destrucción masiva, incluido, cuando
+resulte aplicable, el Sistema de Autocontrol y Gestión del Riesgo
+Integral LA/FT/FPADM (SAGRILAFT) de la Superintendencia de Sociedades y
+las disposiciones sobre Personas Expuestas Políticamente y Beneficiarios
+Finales.</p></li>
+<li><p>Cualquier otra disposición que modifique, regule, sustituya o
+derogue las normas mencionadas.</p></li>
+</ul>
+<h2 id="5-principios-para-el-tratamiento-de-datos-personales">5. Principios para el tratamiento de datos personales</h2>
+<p>El Tratamiento de Datos Personales en FLUXONE se guiará por los
+siguientes principios:</p>
+<ul>
+<li><p><strong>Principio de Legalidad:</strong> El Tratamiento de datos
+es una actividad regulada que debe sujetarse a lo establecido en la Ley
+1581 de 2012, la Ley 1266 de 2008 y en las demás disposiciones que las
+desarrollen, modifiquen o complementen.</p></li>
+<li><p><strong>Principio de Finalidad:</strong> El Tratamiento debe
+obedecer a una finalidad legítima, la cual debe ser informada al
+Titular.</p></li>
+<li><p><strong>Principio de Libertad:</strong> El Tratamiento solo puede
+ejercerse con el consentimiento previo, expreso e informado del Titular.
+Los Datos Personales no podrán ser obtenidos o divulgados sin previa
+autorización, salvo en el caso de un mandato legal o judicial que releve
+el consentimiento.</p></li>
+<li><p><strong>Principio de Veracidad o Calidad:</strong> Los Datos
+Personales parciales, incompletos, fraccionados o que induzcan a error
+no podrán ser objeto de Tratamiento; en este sentido, los Datos
+Personales deberán ser veraces, completos, exactos, actualizados,
+comprobables y comprensibles.</p></li>
+<li><p><strong>Principio de Transparencia:</strong> El Titular de los
+Datos Personales en poder de FLUXONE tendrá derecho a obtener, en
+cualquier momento y sin restricciones, información acerca de la
+existencia de sus datos.</p></li>
+<li><p><strong>Principio de Acceso y Circulación Restringida:</strong>
+El Tratamiento está sujeto a los límites derivados de la naturaleza de
+los datos. Por lo tanto, solo podrá realizarse por personas autorizadas
+por el Titular y/o por las personas autorizadas por la ley aplicable.
+Con excepción de la información pública, los Datos Personales en poder
+de FLUXONE no se publicarán en internet u otros medios de divulgación
+masiva, salvo que el acceso a dicha información pueda ser realizado de
+forma exclusiva por el Titular o por terceros autorizados por
+él.</p></li>
+<li><p><strong>Principio de Seguridad:</strong> La información sujeta a
+Tratamiento por el Responsable o Encargado se deberá manejar con las
+medidas técnicas, humanas y administrativas que sean necesarias para
+otorgar seguridad a los registros, evitando su adulteración, pérdida,
+consulta, uso o acceso no autorizado o fraudulento.</p></li>
+<li><p><strong>Principio de Confidencialidad:</strong> Todas las
+personas que intervengan en el Tratamiento de Datos Personales que no
+tengan la naturaleza de públicos están obligadas a garantizar la reserva
+de la información, inclusive después de finalizada su relación con
+alguna de las labores que comprende el Tratamiento. Solo podrán
+suministrar o comunicar Datos Personales cuando ello corresponda al
+desarrollo de las actividades autorizadas en la Ley 1581 de 2012 y en
+los términos de la misma.</p></li>
+<li><p><strong>Principio de Necesidad y Proporcionalidad:</strong> Los
+Datos Personales registrados en una Base de Datos deben ser
+estrictamente necesarios para el cumplimiento de las finalidades del
+Tratamiento informadas al Titular. En este sentido, deberán ser
+adecuados, pertinentes y acordes con las finalidades para las cuales
+fueron recolectados.</p></li>
+<li><p><strong>Principio de Temporalidad u Obsolescencia:</strong> El
+período de conservación de los Datos Personales será el necesario para
+alcanzar la finalidad para la cual se recolectaron. La información del
+Titular no podrá ser suministrada a usuarios o a terceros cuando deje de
+servir a la finalidad de la Base de Datos.</p></li>
+<li><p><strong>Principio de Interpretación Integral de los Derechos
+Constitucionales:</strong> La normatividad se interpretará de forma que
+se protejan de manera adecuada los derechos constitucionales, como el
+habeas data, el derecho al buen nombre, el derecho al honor, el derecho
+a la intimidad y el derecho a la información.</p></li>
+<li><p><strong>Principio de Limitación de la Recolección:</strong>
+FLUXONE procurará recolectar únicamente los datos que sean
+indispensables o necesarios en atención a las finalidades y al
+Tratamiento que realiza sobre los Datos Personales recolectados para la
+prestación de sus servicios.</p></li>
+<li><p><strong>Principio de Responsabilidad Demostrada:</strong> FLUXONE
+adoptará medidas útiles, apropiadas y efectivas para cumplir sus
+obligaciones en materia de protección de Datos Personales, y podrá
+demostrar ante la Superintendencia de Industria y Comercio, cuando esta
+lo requiera, la implementación de dichas medidas.</p></li>
+</ul>
+<h2 id="6-formas-de-obtener-la-información">6. Formas de obtener la información</h2>
+<p>FLUXONE puede obtener información de los siguientes modos:</p>
+<ul>
+<li><p><strong>Directamente del Titular:</strong> a través de
+formularios físicos o electrónicos, procesos de registro y vinculación,
+contratos, sitio web, aplicaciones y plataformas, correo electrónico,
+llamadas telefónicas, mensajería instantánea, procesos de selección de
+personal, visitas a las instalaciones y cualquiera de los canales que
+FLUXONE tiene habilitados o habilite para este fin. Cuando el Titular se
+comunique con FLUXONE por cualquiera de estos medios y suministre
+voluntariamente sus datos, estos se tratarán para atender su
+comunicación y para las demás finalidades informadas en esta Política,
+según corresponda.</p></li>
+<li><p><strong>De forma automática:</strong> durante el uso del sitio
+web, las aplicaciones y las plataformas de FLUXONE, mediante cookies y
+tecnologías similares, registros de acceso (logs), dirección IP y demás
+medios automáticos de recolección.</p></li>
+<li><p><strong>Durante la ejecución de la relación comercial:</strong>
+incluidas las transacciones u operaciones realizadas por los clientes y
+usuarios a través de las plataformas o servicios de FLUXONE.</p></li>
+<li><p><strong>De terceros y de otras fuentes:</strong> de personas
+vinculadas a personas jurídicas que utilicen los productos o servicios
+de FLUXONE; de sociedades vinculadas o del mismo grupo empresarial; de
+aliados comerciales; de referencias personales, comerciales, bancarias o
+laborales; de sistemas de información públicamente disponibles y
+registros públicos (como el Registro Único Empresarial y Social, RUES);
+de listas restrictivas, vinculantes y de control; y de operadores de
+bases de datos y servicios de información comercial, en los términos de
+esta Política.</p></li>
+</ul>
+<p>Cuando el Titular actúe en nombre de una persona jurídica o
+suministre datos de terceros (por ejemplo, socios, Beneficiarios
+Finales, representantes o empleados), declara contar con la autorización
+de dichas personas para entregarlos a FLUXONE.</p>
+<h2 id="7-datos-recopilados-por-fluxone">7. Datos recopilados por FLUXONE</h2>
+<p>FLUXONE está obligada a garantizar la calidad e integridad de la
+información recolectada, la cual, según la calidad del Titular, puede
+comprender:</p>
+<ul>
+<li><p><strong>Datos de identificación y contacto:</strong> nombre y
+apellidos, tipo y número de documento de identificación (cédula de
+ciudadanía, cédula de extranjería, pasaporte u otro documento válido),
+fecha y lugar de expedición, fecha de nacimiento, nacionalidad,
+dirección, correo electrónico, número de teléfono y datos del Registro
+Único Tributario (RUT).</p></li>
+<li><p><strong>Datos de personas jurídicas y sus vinculados:</strong>
+certificado de existencia y representación legal, documentos de
+constitución, RUT, composición accionaria, información y documento de
+identidad del representante legal, poderes y facultades, y de los
+Beneficiarios Finales.</p></li>
+<li><p><strong>Datos económicos, financieros y transaccionales:</strong>
+información sobre transacciones, monto, fecha y hora, identificación del
+cliente, dirección IP desde la que se realiza la transacción, correo
+electrónico asociado, número de cuenta de depósito, medios de pago y
+datos bancarios, actividad económica, perfil transaccional declarado,
+origen de los recursos e información tributaria y contable.</p></li>
+<li><p><strong>Datos para la gestión del riesgo de LA/FT/FPADM:</strong>
+verificación en listas restrictivas, vinculantes y de control, condición
+de Persona Expuesta Políticamente, información sobre los Beneficiarios
+Finales, señales de alerta y análisis de operaciones inusuales o
+sospechosas.</p></li>
+<li><p><strong>Datos de navegación y uso:</strong> información de
+cookies obtenida a través del sitio web y las plataformas de FLUXONE,
+tal como la ruta de acceso del usuario, páginas visitadas, dirección IP
+de origen, tipo y versión de navegador, idioma del navegador,
+dispositivo y la fecha y hora de la visita.</p></li>
+<li><p><strong>Datos de colaboradores y aspirantes:</strong> hoja de
+vida, formación académica, experiencia laboral, referencias, resultados
+de procesos de selección, información de afiliación al sistema de
+seguridad social, información de nómina y prestaciones, información
+bancaria para el pago, datos de familiares o beneficiarios y de
+contactos de emergencia, y datos sobre desempeño y comunicaciones
+laborales.</p></li>
+<li><p><strong>Datos de proveedores y contratistas:</strong> datos de
+identificación y contacto, RUT, certificaciones bancarias, referencias
+comerciales, información tributaria y de contratación.</p></li>
+<li><p><strong>Datos de accionistas, socios y miembros de junta
+directiva:</strong> datos de identificación, contacto, participación
+accionaria, información bancaria y demás datos requeridos por la ley
+societaria y de prevención de LA/FT/FPADM.</p></li>
+<li><p><strong>Imágenes y videos de videovigilancia:</strong> captados
+por las cámaras de seguridad instaladas en las instalaciones de FLUXONE,
+cuya existencia se informará mediante avisos visibles.</p></li>
+<li><p><strong>Datos sensibles y de niños, niñas y
+adolescentes:</strong> solo en los casos y bajo las condiciones
+previstas en el numeral 8 de esta Política.</p></li>
+<li><p>Usuarios, clientes, colaboradores y proveedores, al otorgar su
+consentimiento previo, expreso e informado, autorizan a FLUXONE a
+confirmar la información personal proporcionada mediante la consulta a
+entidades públicas, empresas especializadas, listas restrictivas o,
+cuando corresponda y con la autorización específica que exija la ley,
+operadores de información financiera y crediticia, así como a sus
+referencias personales, bancarias, comerciales o laborales.</p></li>
+<li><p>Esta información será tratada por FLUXONE como confidencial y es
+de su uso exclusivo, sin perjuicio de las transmisiones, transferencias
+y comunicaciones autorizadas por el Titular o por la ley.</p></li>
+</ul>
+<h2 id="8-tratamiento-de-datos-sensibles-y-de-niños-niñas-y-adolesce">8. Tratamiento de datos sensibles y de niños, niñas y adolescentes</h2>
+<p><strong>8.1. Datos Sensibles</strong></p>
+<p>El Tratamiento de Datos Sensibles está prohibido, salvo que el
+Titular haya otorgado su autorización explícita o se configure alguna de
+las excepciones previstas en el artículo 6 de la Ley 1581 de 2012.
+Ninguna actividad de FLUXONE estará condicionada a que el Titular
+suministre Datos Sensibles, salvo cuando la ley lo exija o cuando sean
+estrictamente necesarios para la ejecución de la relación contractual o
+laboral, y así se le informe.</p>
+<p>Cuando se soliciten Datos Sensibles, FLUXONE informará al Titular:
+(i) que por tratarse de Datos Sensibles no está obligado a autorizar su
+Tratamiento; (ii) cuáles de los datos solicitados son sensibles; y (iii)
+la finalidad específica del Tratamiento. FLUXONE podrá tratar Datos
+Sensibles, entre otros, en los siguientes casos: datos de salud de
+colaboradores para la gestión de seguridad y salud en el trabajo,
+exámenes médicos ocupacionales, incapacidades y afiliaciones al sistema
+de seguridad social; datos biométricos (p. ej., huella dactilar,
+reconocimiento facial o de voz) para la verificación de identidad y la
+prevención del fraude, cuando FLUXONE implemente dichos mecanismos; y la
+afiliación sindical de colaboradores, cuando sea necesaria para el
+cumplimiento de obligaciones laborales.</p>
+<p>FLUXONE no creará Bases de Datos con Datos Sensibles sin una
+justificación legítima y acorde con sus fines, y garantizará su reserva
+y las medidas de seguridad reforzadas que correspondan.</p>
+<p><strong>8.2. Niños, niñas y adolescentes</strong></p>
+<p>FLUXONE no dirige sus productos ni servicios a menores de edad. Sin
+embargo, podrá tratar Datos Personales de niños, niñas y adolescentes
+cuando ello sea necesario, por ejemplo, para la afiliación de los hijos
+de los colaboradores al sistema de seguridad social, cajas de
+compensación familiar o beneficios laborales. En estos casos, el
+Tratamiento se ceñirá a los siguientes parámetros: (i) responderá y
+respetará el interés superior de los niños, niñas y adolescentes; (ii)
+se asegurará el respeto de sus derechos fundamentales; y (iii) requerirá
+la autorización expresa del representante legal, previo ejercicio del
+derecho del menor a ser escuchado, valorando su opinión según su
+madurez, autonomía y capacidad para entender el asunto. Los datos de
+niños, niñas y adolescentes serán tratados con medidas de seguridad
+reforzadas y no se utilizarán con fines de mercadeo.</p>
+<h2 id="9-autorización-y-uso-de-la-información-personal-recopilada-p">9. Autorización y uso de la información personal recopilada por FLUXONE</h2>
+<p><strong>9.1. Autorización del Titular</strong></p>
+<p>FLUXONE solicitará la Autorización del Titular a más tardar al
+momento de la recolección de sus datos, informándole de manera clara y
+expresa la finalidad del Tratamiento, el carácter facultativo de las
+respuestas cuando se trate de Datos Sensibles o de datos de menores, los
+derechos que le asisten y la identificación y datos de contacto del
+Responsable.</p>
+<p>La Autorización podrá otorgarse por escrito, de forma oral o mediante
+conductas inequívocas del Titular que permitan concluir de forma
+razonable que otorgó la Autorización (por ejemplo, marcar una casilla de
+aceptación que no esté premarcada, pulsar un botón de aceptación o
+validar un mecanismo de autenticación, en cada caso después de haber
+recibido la información antes señalada). El diligenciamiento de un
+formulario físico o electrónico solo será válido como Autorización
+cuando permita acreditar una manifestación afirmativa, previa, expresa e
+informada del Titular, para lo cual el formulario deberá: (i) poner a
+disposición del Titular, antes del envío de sus datos, la información
+exigida por el artículo 12 de la Ley 1581 de 2012 y el acceso a esta
+Política; (ii) incorporar una acción positiva de aceptación del
+Tratamiento, distinta del simple suministro de los datos; y (iii)
+generar un registro verificable de dicha aceptación. El solo suministro
+de datos en un formulario que no cumpla estas condiciones no constituirá
+Autorización. En ningún caso el silencio del Titular, su inacción o el
+uso de casillas premarcadas se asimilarán a una conducta inequívoca ni a
+una Autorización.</p>
+<p>FLUXONE conservará prueba de la Autorización otorgada (incluidos,
+cuando sea electrónica, la fecha, la versión de la Política o de la
+Autorización aceptada y el mecanismo utilizado) y la pondrá a
+disposición del Titular cuando este la solicite. Las finalidades que no
+sean necesarias para la relación contractual o legal con el Titular,
+tales como el envío de publicidad o mercadeo, serán objeto de
+Autorización separada y facultativa. La negativa del Titular a otorgar
+la Autorización para finalidades facultativas, o su revocatoria, no
+condicionará la celebración ni la ejecución de la relación contractual.
+Si FLUXONE pretende tratar los datos para una finalidad distinta a la
+autorizada, deberá obtener una nueva Autorización.</p>
+<p><strong>9.2. Uso de la información</strong></p>
+<p>Una vez que se da la Autorización del Titular para el Tratamiento de
+sus datos, FLUXONE estará facultada para utilizar dicha información para
+las finalidades establecidas en la Autorización y en esta Política.
+FLUXONE no tratará los Datos Personales para fines distintos a los
+descritos sin la autorización expresa del Titular.</p>
+<p><strong>9.3. Casos en que no se requiere Autorización</strong></p>
+<p>De conformidad con el artículo 10 de la Ley 1581 de 2012, FLUXONE
+podrá tratar Datos Personales sin necesidad de Autorización previa en
+los siguientes eventos:</p>
+<ul>
+<li><p>Cuando la información sea requerida por una entidad pública o
+administrativa en ejercicio de sus funciones legales o por orden
+judicial.</p></li>
+<li><p>En el caso de Tratamiento de datos de naturaleza
+pública.</p></li>
+<li><p>En casos de urgencia médica o sanitaria.</p></li>
+<li><p>Para el Tratamiento de información autorizado por la ley para
+fines históricos, estadísticos o científicos.</p></li>
+<li><p>Cuando se trate de datos relacionados con el Registro Civil de
+las Personas.</p></li>
+</ul>
+<p>Aun en estos casos, FLUXONE cumplirá los principios y demás
+disposiciones de la Ley 1581 de 2012.</p>
+<h2 id="10-finalidad-del-tratamiento-de-datos-personales">10. Finalidad del tratamiento de datos personales</h2>
+<p>FLUXONE recolecta y trata Datos Personales para las finalidades que
+se describen a continuación, según la calidad del Titular. Para efectos
+de esta Política, las finalidades se clasifican en: (a) finalidades
+necesarias, que son aquellas indispensables para celebrar y ejecutar la
+relación contractual, laboral o comercial con el Titular o para cumplir
+obligaciones legales o regulatorias de FLUXONE, incluidas las de
+prevención del fraude y del LA/FT/FPADM; y (b) finalidades facultativas,
+identificadas expresamente como tales en este numeral, que no son
+necesarias para dicha relación —como el envío de publicidad, mercadeo u
+ofertas comerciales, el análisis de preferencias con fines comerciales o
+la comunicación de datos a aliados comerciales para sus propios fines— y
+que solo se realizarán si el Titular otorga una Autorización separada,
+que podrá negar o revocar en cualquier momento sin que ello afecte la
+prestación de los servicios.</p>
+<p><strong>10.1. Clientes, usuarios y prospectos</strong></p>
+<ul>
+<li><p>Llevar a cabo el debido registro y vinculación de clientes y
+usuarios, incluida la verificación de su identidad y la integración del
+expediente de identificación previo a la firma de contratos o al inicio
+de operaciones.</p></li>
+<li><p>Prestar los servicios contratados y ejecutar la relación
+comercial, así como informar sobre cambios en los servicios, productos,
+software o plataformas contratados.</p></li>
+<li><p>Generar el seguimiento correspondiente a las obligaciones
+contraídas con ocasión de la relación comercial.</p></li>
+<li><p>Generar facturas, actas, informes y comunicaciones
+correspondientes; procesar pagos, realizar cobranza y verificar saldos
+pendientes.</p></li>
+<li><p>Generar una Base de Datos para efectos de declaraciones
+tributarias y para los diferentes tipos de recaudo o consultas de
+información contable.</p></li>
+<li><p>Enviar o solicitar cotizaciones sobre los servicios ofrecidos por
+FLUXONE.</p></li>
+<li><p>Verificar referencias comerciales y de contratos firmados y
+servicios prestados.</p></li>
+<li><p>Evaluar la calidad del servicio prestado y atender las
+necesidades de los clientes en relación con los servicios
+contratados.</p></li>
+<li><p>Finalidad facultativa (requiere Autorización separada): conocer
+las preferencias de los clientes para ofrecerles productos y servicios
+acordes con ellas, y diseñar y ejecutar estrategias comerciales de
+captación y fidelización dirigidas al Titular.</p></li>
+<li><p>Finalidad facultativa (requiere Autorización separada): enviar
+por correo físico o electrónico, teléfono celular, mensaje de texto,
+mensajería instantánea o cualquier otro medio creado o por crearse,
+publicidad e información sobre productos, servicios, promociones y
+eventos de FLUXONE y, cuando el Titular lo autorice de forma específica,
+de sus aliados comerciales, así como desarrollar acciones para
+fortalecer la relación con los clientes.</p></li>
+<li><p>Realizar análisis estadísticos, de uso y de desempeño de los
+servicios, y mejorar la experiencia del usuario, incluso mediante datos
+anonimizados o agregados.</p></li>
+<li><p>Controlar y prevenir el fraude y las conductas contrarias a los
+términos de uso de los servicios.</p></li>
+<li><p>Prevenir y controlar el lavado de activos, la financiación del
+terrorismo y la financiación de la proliferación de armas de destrucción
+masiva, conforme se describe en el numeral 10.6.</p></li>
+<li><p>Con la Autorización específica que exijan las normas, consultar y
+elaborar reportes a centrales de riesgo sobre las obligaciones
+financieras derivadas de la relación comercial (información positiva y/o
+negativa).</p></li>
+<li><p>Ejecutar control, seguimiento, monitoreo y vigilancia para
+garantizar la seguridad de las instalaciones y de las
+plataformas.</p></li>
+<li><p>Dar respuesta a consultas, peticiones, quejas y reclamos de los
+Titulares.</p></li>
+<li><p>Permitir el acceso a la información, bajo el principio de
+necesidad, a las áreas de FLUXONE que la requieran; transmitirla a
+Encargados del Tratamiento, incluidas sociedades vinculadas que presten
+servicios a FLUXONE, cuando sea necesario para ejecutar por cuenta de
+FLUXONE actividades tales como cartera, cobro administrativo, tesorería,
+contabilidad, procesamiento de pagos y soporte tecnológico; y
+transferirla a terceros que actúen como Responsables del Tratamiento
+únicamente cuando se cumplan los requisitos del numeral 13.</p></li>
+<li><p>Atender requerimientos judiciales o de autoridades
+administrativas competentes y dar cumplimiento a la normatividad vigente
+en Colombia.</p></li>
+</ul>
+<p><strong>10.2. Proveedores y contratistas</strong></p>
+<ul>
+<li><p>Llevar a cabo el debido registro de proveedores y contratistas,
+incluido el registro en el formato de selección y evaluación de
+proveedores.</p></li>
+<li><p>Gestionar los procesos de compras, cotización, contratación y
+control de la ejecución de los contratos.</p></li>
+<li><p>Generar seguimiento a las obligaciones contraídas con ocasión de
+la relación comercial o de servicios, evaluar la calidad de los bienes o
+servicios recibidos y verificar referencias comerciales.</p></li>
+<li><p>Procesar pagos, gestionar la facturación, la contabilidad y las
+obligaciones tributarias.</p></li>
+<li><p>Verificar antecedentes y realizar consultas en listas
+restrictivas, vinculantes y de control, y ejecutar los procesos de
+debida diligencia para la prevención del fraude y del
+LA/FT/FPADM.</p></li>
+<li><p>Dar respuesta a consultas, peticiones, quejas y reclamos, y
+atender requerimientos de autoridades competentes.</p></li>
+<li><p>Enviar comunicaciones relacionadas con la relación contractual y
+con los procesos de compras y de contratación de FLUXONE.</p></li>
+</ul>
+<p><strong>10.3. Colaboradores, aspirantes y sus familiares</strong></p>
+<ul>
+<li><p>Seleccionar y contratar personal, incluida la verificación de
+antecedentes, referencias y estudios de seguridad, con la Autorización
+correspondiente.</p></li>
+<li><p>Cumplir con los requerimientos laborales derivados de la
+normatividad vigente o de los contratos firmados, tales como pago de
+nómina, afiliaciones al sistema de seguridad social y a cajas de
+compensación, pago de prestaciones sociales, cesantías o
+indemnizaciones, cuando apliquen, entre otros.</p></li>
+<li><p>Gestionar el desempeño, la capacitación, los beneficios y las
+comunicaciones laborales, y capacitar a los colaboradores sobre el
+objeto social, productos y/o servicios ofrecidos por FLUXONE.</p></li>
+<li><p>Gestionar los procesos de retiro o terminación de la relación
+laboral y las obligaciones posteriores a esta.</p></li>
+<li><p>Ofrecer beneficios laborales con terceros, tales como seguros de
+vida y gastos médicos, entre otros.</p></li>
+<li><p>Notificar a los contactos autorizados en caso de una emergencia
+presentada con alguno de los colaboradores.</p></li>
+<li><p>Dar seguimiento a las actividades realizadas en representación de
+FLUXONE y suministrar información a las diferentes entidades que se
+relacionan con las actividades realizadas o por realizar.</p></li>
+<li><p>Transmitir la información recolectada a Encargados del
+Tratamiento con quienes FLUXONE contrate el almacenamiento y la
+administración de los Datos Personales, bajo los estándares de seguridad
+y confidencialidad a los que está obligada y en los términos del numeral
+13.</p></li>
+<li><p>Crear y actualizar Bases de Datos, y atender peticiones, quejas o
+reclamos que surjan con base en la relación laboral.</p></li>
+<li><p>Gestionar la información de los aspirantes en procesos de
+selección y, con su Autorización, conservar sus hojas de vida para
+informarles oportunamente de empleos o vacantes.</p></li>
+<li><p>Controlar y prevenir el fraude, así como prevenir el
+LA/FT/FPADM.</p></li>
+</ul>
+<p><strong>10.4. Accionistas, socios y miembros de junta
+directiva</strong></p>
+<ul>
+<li><p>Llevar los registros societarios, convocar y gestionar las
+reuniones de los órganos sociales, y dar cumplimiento a las obligaciones
+legales y estatutarias.</p></li>
+<li><p>Gestionar el pago de dividendos y demás obligaciones económicas
+frente a los accionistas o socios.</p></li>
+<li><p>Realizar los procesos de conocimiento y debida diligencia,
+incluida la identificación de Beneficiarios Finales, y atender
+requerimientos de autoridades competentes.</p></li>
+</ul>
+<p><strong>10.5. Visitantes</strong></p>
+<ul>
+<li><p>Controlar el acceso a las instalaciones, registrar las visitas y
+garantizar la seguridad de las personas, los bienes y la información,
+incluso mediante sistemas de videovigilancia.</p></li>
+</ul>
+<p><strong>10.6. Gestión del riesgo de LA/FT/FPADM y conocimiento del
+cliente</strong></p>
+<p>Para prevenir, detectar y reportar operaciones que puedan favorecer o
+prestar ayuda, auxilio o cooperación de cualquier especie para la
+comisión de los delitos de lavado de activos y financiación del
+terrorismo, FLUXONE tratará Datos Personales bajo un enfoque basado en
+riesgo, así:</p>
+<ul>
+<li><p>Integrará un expediente de identificación de cada cliente antes
+de la firma de contratos o del inicio de operaciones. Para personas
+naturales podrá solicitar, entre otros, documento de identificación
+vigente, RUT o documento tributario equivalente, comprobante de
+domicilio, teléfono y correo electrónico de contacto. Para personas
+jurídicas podrá solicitar, entre otros, certificado de existencia y
+representación legal, RUT, comprobante de domicilio, documento de
+identificación y facultades del representante legal, y la identificación
+de los Beneficiarios Finales.</p></li>
+<li><p>Clasificará a los clientes en niveles de riesgo según su perfil
+transaccional y naturaleza, prestando especial atención a las Personas
+Expuestas Políticamente, a las operaciones con jurisdicciones de alto
+riesgo y a las actividades económicas de mayor riesgo. Para los clientes
+de mayor riesgo se requerirá la aprobación de la instancia competente de
+FLUXONE antes de iniciar la relación comercial.</p></li>
+<li><p>Monitoreará las operaciones para detectar señales de alerta,
+tales como la negativa a suministrar información de identificación
+completa, la entrega de documentos ilegibles o alterados, datos falsos o
+inexistentes, pagos realizados por terceros sin relación aparente con el
+cliente, el fraccionamiento de pagos para evadir controles y las
+operaciones inusuales que no concuerden con el perfil transaccional
+declarado.</p></li>
+<li><p>Reportará internamente toda operación inusual o sospechosa al
+Oficial de Cumplimiento designado por la Junta Directiva o el máximo
+órgano social de FLUXONE conforme al Manual SAGRILAFT (o al sistema de
+administración del riesgo de LA/FT/FPADM que resulte aplicable) o, en
+sus ausencias, a su suplente cuando dicho Manual lo prevea, mediante el
+formato interno de reporte confidencial y los canales definidos en el
+mismo Manual. El Oficial de Cumplimiento es la única instancia facultada
+para recibir, analizar, documentar y conservar estos reportes y para
+decidir y efectuar, cuando corresponda, el Reporte de Operación
+Sospechosa (ROS) ante la Unidad de Información y Análisis Financiero
+(UIAF) y los demás reportes exigidos por la normatividad aplicable. Los
+cargos, funciones y procedimientos de reporte serán los establecidos en
+el Manual SAGRILAFT vigente, que prevalecerá en caso de discrepancia con
+este numeral. La función de Oficial de Cumplimiento es distinta de la
+función de protección de Datos Personales a que se refiere el numeral
+3.1, sin perjuicio de la coordinación entre ambas para el Tratamiento
+seguro de la información. La información sobre estos reportes es
+reservada por mandato legal, no será objeto de acceso por parte del
+Titular ni de terceros y no se informará al Titular sobre su
+existencia.</p></li>
+<li><p>Capacitará anualmente a su personal en estas políticas y en las
+actualizaciones normativas aplicables.</p></li>
+<li><p>Conservará los expedientes de identificación de los clientes, de
+forma física o electrónica, durante el término exigido por la
+normatividad aplicable, garantizando su confidencialidad y
+disponibilidad para las autoridades competentes.</p></li>
+</ul>
+<p>FLUXONE no tratará los Datos Personales para fines distintos a los
+descritos en esta Política y en la Autorización correspondiente. Las
+finalidades enunciadas en este numeral no constituyen una autorización
+general ni indeterminada para Tratamientos no descritos. Solo se
+entenderá comprendido en ellas un Tratamiento que, de manera
+concurrente: (i) guarde relación directa y estrecha con una finalidad
+aquí descrita, de modo que resulte razonablemente previsible para el
+Titular; (ii) sea necesario para la ejecución de la relación contractual
+o para el cumplimiento de una obligación legal o regulatoria a cargo de
+FLUXONE; y (iii) no implique el Tratamiento de categorías adicionales de
+datos, en particular Datos Sensibles, ni la comunicación de los datos a
+nuevos destinatarios que actúen como Responsables. Cualquier otro
+Tratamiento, y en especial el que tenga fines comerciales, de mercadeo o
+de elaboración de perfiles, se considerará una nueva finalidad: FLUXONE
+deberá informarla previamente al Titular, actualizar esta Política y
+obtener una nueva Autorización antes de iniciarlo, conforme al Decreto
+1377 de 2013 (compilado en el Decreto 1074 de 2015), salvo que se
+configure alguno de los casos previstos en el numeral 9.3.</p>
+<h2 id="11-mensajería-electrónica">11. Mensajería electrónica</h2>
+<p>Con la aceptación de la Autorización para el Tratamiento de Datos
+Personales a favor de FLUXONE, los Titulares autorizan el envío de
+mensajes informativos y notificaciones por diferentes medios y canales
+(incluyendo correo electrónico, mensajes de texto, mensajería
+instantánea, notificaciones dentro de la aplicación o plataforma,
+llamadas, entre otros) sobre la ejecución del contrato o acuerdo, los
+cambios en los servicios contratados y el cumplimiento de obligaciones
+pecuniarias.</p>
+<p>El envío de publicidad, ofertas y comunicaciones de mercadeo
+dependerá de la Autorización facultativa otorgada para tal fin. FLUXONE
+realizará las comunicaciones de cobranza y de oferta de productos y
+servicios dentro de los canales, horarios y frecuencia permitidos por la
+Ley 2300 de 2023 y las normas que la modifiquen o reglamenten. En
+cualquier momento, el Titular tendrá derecho a optar por no recibir
+futuras comunicaciones de FLUXONE distintas de las estrictamente
+necesarias para la ejecución de la relación contractual, para lo cual
+deberá indicar su intención a través de los canales de atención
+descritos en el numeral 17 y publicados en el sitio web de FLUXONE.</p>
+<h2 id="12-custodia-y-seguridad-de-la-información">12. Custodia y seguridad de la información</h2>
+<p><strong>12.1. Conservación de la información</strong></p>
+<p>La información proporcionada permanecerá almacenada durante el tiempo
+que sea razonable y necesario para permitir que FLUXONE cumpla con los
+fines previstos en el presente documento y para el cumplimiento de las
+obligaciones legales y/o contractuales que apliquen, especialmente en
+materia laboral, contable, fiscal, tributaria y de prevención de
+LA/FT/FPADM, o durante todo el tiempo necesario para cumplir con las
+disposiciones aplicables y los aspectos administrativos, laborales,
+contables, fiscales, legales e históricos de la información. Cumplida la
+finalidad del Tratamiento y vencidos los plazos legales o contractuales
+de conservación, los datos serán suprimidos o anonimizados. Mientras
+corran dichos plazos, los datos se conservarán de manera restringida y
+solo se usarán para las finalidades que justifican su conservación,
+tales como la atención de requerimientos de autoridades o la defensa de
+FLUXONE frente a eventuales reclamaciones.</p>
+<p><strong>12.2. Medidas de seguridad</strong></p>
+<p>FLUXONE se compromete a resguardar los Datos Personales bajo medidas
+de seguridad físicas, técnicas y administrativas adecuadas,
+implementadas conforme a la ley y proporcionales a la naturaleza de los
+datos, con el objeto de protegerlos contra cualquier daño, pérdida,
+alteración, destrucción, consulta, uso, acceso o Tratamiento no
+autorizado o fraudulento, buscando garantizar la confidencialidad,
+integridad y disponibilidad de la información y minimizar cualquier
+riesgo o vulneración que pudiera presentarse. Dichas medidas incluyen,
+entre otras, controles de acceso basados en roles, cifrado o protección
+de la información cuando corresponda, registros de acceso, copias de
+respaldo, políticas de seguridad de la información y capacitación del
+personal.</p>
+<p><strong>12.3. Incidentes de seguridad</strong></p>
+<p>Los colaboradores y contratistas de FLUXONE deberán reportar de
+inmediato cualquier Incidente de Seguridad al área responsable de la
+función de protección de datos. FLUXONE gestionará los incidentes,
+adoptará las medidas para contenerlos y mitigarlos, y los reportará a la
+Superintendencia de Industria y Comercio a través del Registro Nacional
+de Bases de Datos dentro de los quince (15) días hábiles siguientes al
+momento en que se detecten y sean puestos en conocimiento del área
+encargada de atenderlos, e informará a los Titulares afectados cuando
+corresponda.</p>
+<h2 id="13-terceros-contratistas-transmisiones-y-transferencias">13. Terceros, contratistas, transmisiones y transferencias</h2>
+<p>Para efectos de este numeral, FLUXONE distingue entre: (i) la
+Transmisión, que tiene lugar cuando FLUXONE comunica Datos Personales a
+un Encargado para que este los trate por cuenta y bajo las instrucciones
+de FLUXONE, sin poder utilizarlos para fines propios; y (ii) la
+Transferencia, que tiene lugar cuando FLUXONE comunica Datos Personales
+a un tercero que actuará como Responsable y decidirá de manera autónoma
+sobre su Tratamiento. La calificación de cada destinatario se hará
+atendiendo a su rol real en la operación, con independencia de la
+denominación que se dé al contrato.</p>
+<p>A título ilustrativo, en el modelo de agregador de pagos FLUXONE
+actúa, por regla general, como Responsable de los datos de sus comercios
+vinculados y de los datos de los pagadores necesarios para la operación
+y para la gestión del fraude y del riesgo de LA/FT/FPADM; en el modelo
+de pasarela de pagos (gateway), FLUXONE puede actuar como Encargado del
+comercio respecto de los datos de los pagadores que procesa por
+instrucción de este, sin perjuicio de su calidad de Responsable frente a
+los datos de sus propios clientes. Las entidades financieras,
+adquirentes, redes y franquicias de pago, sistemas de pago y operadores
+de información que reciben datos para la autorización, compensación y
+liquidación de las operaciones actúan, en general, como Responsables de
+su propio Tratamiento.</p>
+<p><strong>13.1. Terceros y contratistas</strong></p>
+<p>Los terceros contratados por FLUXONE (contratistas, consultores
+externos, colaboradores temporales, proveedores de tecnología, de
+servicios en la nube, de procesamiento, de verificación de identidad y
+de soporte, entre otros) que en desarrollo del contrato traten Datos
+Personales o tengan acceso a ellos deberán cumplir esta Política y los
+protocolos de seguridad que les resulten aplicables según su rol. Antes
+de su vinculación, FLUXONE evaluará su capacidad para garantizar la
+seguridad y confidencialidad de la información y determinará si actuarán
+como Encargados o como Responsables del Tratamiento. Todo contrato con
+un proveedor que implique el Tratamiento de Datos Personales deberá
+incorporar las obligaciones pertinentes según el rol de cada parte,
+incluidas como mínimo las siguientes:</p>
+<ul>
+<li><p><strong>Instrucciones de Tratamiento:</strong> cuando el
+proveedor actúe como Encargado, el objeto, la naturaleza, la duración y
+el alcance del Tratamiento, las categorías de datos y de Titulares, las
+finalidades autorizadas y la prohibición de tratar los datos para fines
+propios o distintos de las instrucciones documentadas de FLUXONE; cuando
+actúe como Responsable, las finalidades para las cuales se comunican los
+datos, el fundamento de la Transferencia y su compromiso de cumplir
+directamente la normatividad aplicable.</p></li>
+<li><p><strong>Confidencialidad:</strong> el deber de reserva del
+proveedor y de su personal, que subsistirá después de la terminación del
+contrato.</p></li>
+<li><p><strong>Seguridad:</strong> las medidas técnicas, humanas y
+administrativas proporcionales a la naturaleza de los datos, incluidos,
+cuando corresponda, controles de acceso, cifrado, registros de auditoría
+y el cumplimiento de los estándares aplicables a la industria de pagos
+(p. ej., PCI DSS para datos de tarjetas), así como la facultad de
+FLUXONE de verificar su cumplimiento mediante auditorías,
+certificaciones o reportes.</p></li>
+<li><p><strong>Subencargados:</strong> la prohibición de subcontratar el
+Tratamiento sin autorización previa y escrita de FLUXONE y la obligación
+de trasladar a los subencargados obligaciones equivalentes.</p></li>
+<li><p><strong>Gestión de incidentes:</strong> la obligación de
+notificar a FLUXONE, sin dilación indebida y dentro del plazo
+contractual que se fije, cualquier Incidente de Seguridad, con la
+información necesaria para que FLUXONE cumpla su deber de reporte ante
+la Superintendencia de Industria y Comercio y, cuando corresponda, ante
+los Titulares, y de cooperar en su contención y mitigación.</p></li>
+<li><p><strong>Atención de solicitudes de Titulares:</strong> la
+obligación del Encargado de trasladar a FLUXONE, dentro del plazo
+contractual, toda consulta o reclamo que reciba y de apoyarla para
+responder dentro de los términos legales; cuando el proveedor actúe como
+Responsable, la obligación de atender directamente los derechos de los
+Titulares respecto de su propio Tratamiento.</p></li>
+<li><p><strong>Devolución o supresión de datos:</strong> a la
+terminación del contrato o cuando cese la finalidad, la devolución de
+los datos a FLUXONE y/o su supresión segura, con la respectiva
+certificación, salvo que la ley exija su conservación, caso en el cual
+se mantendrán bloqueados y bajo deber de confidencialidad.</p></li>
+<li><p><strong>Ubicación y circulación internacional:</strong> la
+indicación de los países donde se tratarán los datos o desde donde se
+accederá a ellos, y la sujeción a los mecanismos previstos en los
+numerales 13.3 y 13.4.</p></li>
+<li><p><strong>Responsabilidad:</strong> las consecuencias del
+incumplimiento, incluida la facultad de FLUXONE de terminar el
+contrato.</p></li>
+</ul>
+<p>Cuando el proveedor no trate Datos Personales pero pueda tener acceso
+incidental a ellos, el contrato incluirá, como mínimo, obligaciones de
+confidencialidad y de seguridad.</p>
+<p><strong>13.2. Transmisiones</strong></p>
+<p>FLUXONE podrá transmitir Datos Personales a Encargados, dentro o
+fuera de Colombia, para que realicen el Tratamiento por cuenta y bajo
+las instrucciones de FLUXONE, exclusivamente para las finalidades
+informadas al Titular. Toda Transmisión, nacional o internacional, se
+regulará mediante un contrato de transmisión de datos u otro instrumento
+jurídico vinculante que defina, como mínimo, el alcance del Tratamiento,
+las actividades que el Encargado realizará por cuenta de FLUXONE y las
+obligaciones de este frente al Titular y a FLUXONE, incluidas las
+previstas en el numeral 13.1, en el artículo 18 de la Ley 1581 de 2012 y
+en el artículo 25 del Decreto 1377 de 2013.</p>
+<p>La regulación contractual de la Transmisión y la Autorización del
+Titular son cuestiones distintas: la Autorización legitima el
+Tratamiento para las finalidades informadas al Titular, mientras que el
+contrato de transmisión regula la relación entre FLUXONE y el Encargado
+y es exigible en todos los casos. De conformidad con el artículo 24 del
+Decreto 1377 de 2013, las Transmisiones internacionales que cuenten con
+dicho contrato no requerirán ser informadas al Titular ni contar con su
+consentimiento específico. En cualquier caso, FLUXONE evaluará en cada
+operación los requisitos aplicables, atendiendo, entre otros factores, a
+la naturaleza y sensibilidad de los datos, al país de destino o desde el
+cual se accederá a ellos, a las medidas de seguridad del Encargado, a la
+intervención de subencargados y al deber de informar las Transmisiones
+internacionales en el Registro Nacional de Bases de Datos.</p>
+<p><strong>13.3. Transferencias</strong></p>
+<p>FLUXONE podrá transferir Datos Personales a terceros que actúen como
+Responsables del Tratamiento, dentro o fuera de Colombia, únicamente
+cuando: (i) el Titular haya otorgado Autorización previa, expresa e
+informada que comprenda la Transferencia, con indicación del
+destinatario o de la categoría de destinatarios y de la finalidad para
+la cual se comunican los datos; o (ii) se configure alguno de los casos
+en que la ley no exige Autorización, conforme al numeral 9.3, incluidos
+la orden de autoridad judicial o administrativa competente y el
+Tratamiento de información de naturaleza pública. Las Transferencias
+necesarias para la prestación de los servicios de pago (por ejemplo, a
+entidades financieras, adquirentes, redes y franquicias de pago y
+sistemas de pago, para la autorización, compensación y liquidación de
+las operaciones y la gestión de contracargos y del fraude) se informarán
+al Titular como finalidades necesarias en la Autorización
+correspondiente.</p>
+<p>La mención, en esta Política o en la Autorización, de sociedades
+vinculadas, filiales o del mismo grupo empresarial, aliados comerciales
+u otros terceros como posibles destinatarios no constituye por sí sola
+autorización suficiente para cualquier Transferencia. Cada Transferencia
+deberá: (a) corresponder a una finalidad concreta informada al Titular;
+(b) limitarse a los datos necesarios para esa finalidad; (c)
+formalizarse mediante un acuerdo con el destinatario que precise las
+finalidades, las obligaciones de seguridad y confidencialidad y el
+compromiso de respetar los derechos de los Titulares; y (d) cumplir,
+cuando sea internacional, los requisitos adicionales del párrafo
+siguiente. La Transferencia a aliados comerciales para que utilicen los
+datos con fines propios de mercadeo o publicidad es una finalidad
+facultativa que requerirá Autorización separada.</p>
+<p>Las Transferencias internacionales de Datos Personales solo se
+realizarán cuando, previa verificación del área responsable de la
+función de protección de datos, se acredite alguno de los siguientes
+mecanismos: (i) que el país de destino ofrezca un nivel adecuado de
+protección de datos, conforme a los estándares y al listado de países
+fijados por la Superintendencia de Industria y Comercio en el Título V
+de su Circular Única; (ii) que, tratándose de países sin nivel adecuado,
+se configure alguna de las excepciones previstas en el artículo 26 de la
+Ley 1581 de 2012, tales como la Autorización expresa e inequívoca del
+Titular para la Transferencia, las transferencias bancarias o bursátiles
+conforme a la legislación que les resulte aplicable, las transferencias
+necesarias para la ejecución de un contrato entre el Titular y FLUXONE o
+para la ejecución de medidas precontractuales, siempre que se cuente con
+la Autorización del Titular, o las transferencias legalmente exigidas
+para la salvaguarda del interés público o para el reconocimiento,
+ejercicio o defensa de un derecho en un proceso judicial; o (iii) que se
+haya obtenido la declaración de conformidad de la Superintendencia de
+Industria y Comercio.</p>
+<p>En todos los casos, FLUXONE suscribirá con el destinatario un acuerdo
+de transferencia que incorpore garantías adecuadas, para lo cual podrá
+adoptar las cláusulas contractuales modelo de la Red Iberoamericana de
+Protección de Datos acogidas por la Superintendencia de Industria y
+Comercio mediante la Circular Externa 003 de 2025, sin disminuir el
+nivel de protección que estas prevén. El uso de dichas cláusulas
+constituye una medida de responsabilidad demostrada y no sustituye, por
+sí solo, el cumplimiento de alguno de los supuestos (i) a (iii)
+anteriores. FLUXONE documentará el mecanismo utilizado en cada
+Transferencia internacional e informará estas operaciones en el Registro
+Nacional de Bases de Datos, en los términos que exija la
+Superintendencia de Industria y Comercio.</p>
+<p><strong>13.4. Acceso internacional por parte de proveedores
+tecnológicos</strong></p>
+<p>Cuando FLUXONE utilice proveedores de servicios en la nube, de
+alojamiento, de procesamiento, de soporte o de software como servicio
+cuyos servidores, centros de datos o personal se encuentren fuera de
+Colombia, o que puedan acceder remotamente a los Datos Personales desde
+el exterior, dicho almacenamiento o acceso se considerará una
+Transmisión internacional cuando el proveedor actúe como Encargado, o
+una Transferencia internacional cuando actúe como Responsable, y se
+sujetará a lo previsto en los numerales 13.1 a 13.3. En particular,
+FLUXONE:</p>
+<ul>
+<li><p>identificará, antes de la contratación, los países donde se
+almacenarán los datos y desde donde se podrá acceder a ellos, y exigirá
+al proveedor informar previamente cualquier cambio;</p></li>
+<li><p>verificará que el proveedor cuente con medidas de seguridad
+acordes con la naturaleza de los datos, tales como cifrado en tránsito y
+en reposo, gestión de claves, controles de acceso con mínimo privilegio,
+registros de acceso y certificaciones o atestaciones reconocidas (p.
+ej., ISO/IEC 27001, SOC 2 o PCI DSS cuando se traten datos de
+tarjetas);</p></li>
+<li><p>incorporará en el contrato las obligaciones del numeral 13.1,
+incluidas la autorización previa de subencargados y las reglas de
+devolución y supresión de los datos al término del servicio;</p></li>
+<li><p>exigirá que el proveedor le informe, en la medida en que la ley
+se lo permita, cualquier requerimiento de autoridades extranjeras para
+acceder a los datos y que limite su respuesta a lo estrictamente
+exigido; y</p></li>
+<li><p>mantendrá un inventario actualizado de los proveedores
+tecnológicos con acceso internacional a Datos Personales y del mecanismo
+jurídico aplicable a cada uno.</p></li>
+</ul>
+<h2 id="14-órdenes-de-autoridades-competentes-requisitos-legales">14. Órdenes de autoridades competentes - requisitos legales</h2>
+<p>FLUXONE puede divulgar información personal de los Titulares
+exclusivamente bajo el requerimiento de las autoridades judiciales o
+administrativas competentes, de acuerdo con la legislación aplicable y
+vigente. Los colaboradores de FLUXONE deben asegurarse de que solo se
+divulguen los datos y la información solicitada por la respectiva
+autoridad judicial o administrativa, ya que es necesario analizar la
+información sujeta a las obligaciones legales y/o contractuales de
+FLUXONE, por lo que su divulgación podría constituir un incumplimiento
+de las obligaciones de la Empresa.</p>
+<p>Las personas y colaboradores responsables de atender los
+requerimientos de una autoridad competente deben realizar todas las
+gestiones necesarias para dar respuesta a dichos requerimientos dentro
+del plazo otorgado por la respectiva autoridad administrativa o
+judicial.</p>
+<h2 id="15-deberes-como-responsable-y-encargado-del-tratamiento-de-d">15. Deberes como responsable y encargado del tratamiento de datos personales</h2>
+<p>FLUXONE, como Responsable de los Datos Personales, cumplirá los
+siguientes deberes, sin perjuicio de las demás disposiciones previstas
+en la ley y en las demás que rijan su actividad:</p>
+<ul>
+<li><p>Garantizar al Titular, en todo tiempo, el pleno y efectivo
+ejercicio del derecho de habeas data.</p></li>
+<li><p>Solicitar y conservar, en las condiciones previstas en la ley,
+copia de la Autorización otorgada por el Titular.</p></li>
+<li><p>Informar debidamente al Titular sobre la finalidad de la
+recolección y los derechos que le asisten por virtud de la Autorización
+otorgada.</p></li>
+<li><p>Conservar la información bajo las condiciones de seguridad
+necesarias para evitar su adulteración, pérdida, consulta, uso o acceso
+no autorizado o fraudulento.</p></li>
+<li><p>Garantizar que la información que se suministre al Encargado del
+Tratamiento sea veraz, completa, exacta, actualizada, comprobable y
+comprensible.</p></li>
+<li><p>Actualizar la información, comunicando de manera oportuna al
+Encargado del Tratamiento todas las novedades respecto de los datos que
+previamente le haya suministrado y adoptando las demás medidas
+necesarias para que la información suministrada se mantenga
+actualizada.</p></li>
+<li><p>Rectificar la información cuando sea incorrecta e informar de
+este hecho al Encargado del Tratamiento.</p></li>
+<li><p>Suministrar al Encargado del Tratamiento, según el caso,
+únicamente datos cuyo Tratamiento esté previamente autorizado.</p></li>
+<li><p>Exigir al Encargado del Tratamiento, en todo momento, el respeto
+a las condiciones de seguridad y privacidad de la información del
+Titular.</p></li>
+<li><p>Tramitar las consultas y reclamos formulados en los términos
+señalados en la ley y en esta Política.</p></li>
+<li><p>Adoptar un manual interno de políticas y procedimientos para
+garantizar el adecuado cumplimiento de la ley y, en especial, para la
+atención de consultas y reclamos, y designar a la persona o área que
+asuma la función de protección de Datos Personales.</p></li>
+<li><p>Informar al Encargado del Tratamiento cuando determinada
+información se encuentre en discusión por parte del Titular, una vez se
+haya presentado el reclamo y no haya finalizado el trámite
+respectivo.</p></li>
+<li><p>Informar al Titular, a solicitud de este, sobre el uso dado a sus
+datos.</p></li>
+<li><p>Informar a la Superintendencia de Industria y Comercio cuando se
+presenten violaciones a los códigos de seguridad y existan riesgos en la
+administración de la información de los Titulares.</p></li>
+<li><p>Cumplir las instrucciones y requerimientos que imparta la
+Superintendencia de Industria y Comercio.</p></li>
+<li><p>Inscribir las Bases de Datos en el Registro Nacional de Bases de
+Datos cuando sea obligatorio y mantener actualizada dicha
+información.</p></li>
+<li><p>Publicar esta Política en su sitio web y en los diferentes
+canales de atención que FLUXONE ha establecido o pueda establecer, en un
+lenguaje sencillo que pueda ser fácilmente entendido por los
+Titulares.</p></li>
+</ul>
+<p>Adicionalmente, en los casos en que actúe como Encargado del
+Tratamiento, FLUXONE cumplirá los siguientes deberes adicionales:</p>
+<ul>
+<li><p>Realizar todas las actividades necesarias, en coordinación con el
+Responsable, para garantizar al Titular el pleno y efectivo ejercicio
+del derecho de habeas data.</p></li>
+<li><p>Conservar la información bajo condiciones de seguridad que
+tiendan a impedir su adulteración, pérdida, consulta, uso o acceso no
+autorizado o fraudulento.</p></li>
+<li><p>Realizar oportunamente la actualización, rectificación o
+supresión de los Datos Personales a su cargo, según lo informado y/o
+solicitado por el Responsable.</p></li>
+<li><p>Actualizar la información reportada por los Responsables dentro
+de los cinco (5) días hábiles contados a partir de su recibo.</p></li>
+<li><p>Tramitar las consultas y reclamos formulados por los Titulares en
+los términos señalados en la ley.</p></li>
+<li><p>Adoptar un manual interno de políticas y procedimientos para
+garantizar el adecuado cumplimiento de la ley y, en especial, para la
+atención de consultas y reclamos por parte de los Titulares.</p></li>
+<li><p>Reenviar las consultas y reclamos formulados por los Titulares a
+los Responsables de los Datos Personales, a más tardar dentro de los dos
+(2) días hábiles siguientes a la fecha de recepción de la solicitud por
+parte del Titular.</p></li>
+<li><p>Registrar en la Base de Datos la leyenda “reclamo en trámite” en
+la forma en que se regula en la Ley 1581 de 2012.</p></li>
+<li><p>Insertar en la Base de Datos la leyenda “información en discusión
+judicial” una vez notificado por parte de la autoridad competente sobre
+procesos judiciales relacionados con la calidad del dato
+personal.</p></li>
+<li><p>Abstenerse de circular información que esté siendo controvertida
+por el Titular y cuyo bloqueo haya sido ordenado por la Superintendencia
+de Industria y Comercio.</p></li>
+<li><p>Permitir el acceso a la información únicamente a las personas que
+pueden tener acceso a ella.</p></li>
+<li><p>Informar a la Superintendencia de Industria y Comercio cuando se
+presenten violaciones a los códigos de seguridad y existan riesgos en la
+administración de la información de los Titulares.</p></li>
+</ul>
+<h2 id="16-derechos-de-los-titulares">16. Derechos de los titulares</h2>
+<p>De conformidad con el artículo 8 de la Ley 1581 de 2012, los
+Titulares de Datos Personales tienen los siguientes derechos:</p>
+<ul>
+<li><p>Conocer, actualizar y rectificar sus Datos Personales frente a
+FLUXONE o los Encargados del Tratamiento. Este derecho se podrá ejercer,
+entre otros, frente a datos parciales, inexactos, incompletos,
+fraccionados, que induzcan a error, o aquellos cuyo Tratamiento esté
+expresamente prohibido o no haya sido autorizado.</p></li>
+<li><p>Solicitar prueba de la Autorización otorgada a FLUXONE, salvo
+cuando expresamente se exceptúe como requisito para el Tratamiento, de
+conformidad con lo previsto en el artículo 10 de la Ley 1581 de
+2012.</p></li>
+<li><p>Ser informado por FLUXONE o el Encargado del Tratamiento, previa
+solicitud, respecto del uso que se le ha dado a sus Datos
+Personales.</p></li>
+<li><p>Presentar ante la Superintendencia de Industria y Comercio quejas
+por infracciones a lo dispuesto en la Ley 1581 de 2012 y las demás
+normas que la modifiquen, adicionen o complementen, una vez agotado el
+trámite de consulta o reclamo ante FLUXONE.</p></li>
+<li><p>Revocar la Autorización y/o solicitar la supresión del dato
+cuando en el Tratamiento no se respeten los principios, derechos y
+garantías constitucionales y legales. La revocatoria y/o supresión
+procederá cuando la Superintendencia de Industria y Comercio haya
+determinado que en el Tratamiento el Responsable o Encargado ha
+incurrido en conductas contrarias a la ley y a la Constitución, o cuando
+el Titular lo solicite y no exista un deber legal o contractual de
+permanecer en la Base de Datos.</p></li>
+<li><p>Acceder de forma gratuita a sus Datos Personales que hayan sido
+objeto de Tratamiento, al menos una vez cada mes calendario y cada vez
+que existan modificaciones sustanciales de esta Política que motiven
+nuevas consultas.</p></li>
+</ul>
+<h2 id="17-procedimientos-para-asegurar-la-vigencia-de-los-derechos-">17. Procedimientos para asegurar la vigencia de los derechos de los titulares de la información</h2>
+<p><strong>17.1. Canales de atención</strong></p>
+<p>Para ejercer los derechos de los Titulares, presentar consultas,
+reclamos o solicitudes de revocatoria de la Autorización, el Titular
+podrá contactar al área responsable de la protección de Datos Personales
+de FLUXONE (<mark class="legal-pending">[nombre del área o cargo]</mark>) a través de los
+siguientes canales: correo electrónico <mark class="legal-pending">[correo
+electrónico]</mark>; dirección física Calle 110 # 9-25, Oficina 1703, Bogotá D.C.; teléfono (601) 742 4287; o mediante el
+formulario disponible en nuestro sitio web www.fluxone.co.</p>
+<p>La información mínima que deben contener las solicitudes de consultas
+o reclamos sobre Datos Personales de los que FLUXONE es Responsable
+es:</p>
+<ul>
+<li><p>Nombre completo y documento de identificación del
+Titular.</p></li>
+<li><p>Datos de contacto, como dirección física y/o electrónica y
+número(s) de teléfono de contacto.</p></li>
+<li><p>Motivo(s) o hecho(s) que dan lugar a la solicitud, con una breve
+descripción del derecho que desea ejercer (conocer, actualizar,
+rectificar, solicitar prueba de la Autorización otorgada, revocar,
+suprimir, acceder a la información), y los documentos que se quieran
+hacer valer.</p></li>
+</ul>
+<p><strong>17.2. Legitimación para ejercer los derechos</strong></p>
+<p>Los derechos de los Titulares podrán ser ejercidos por: (i) el
+Titular, previa acreditación de su identidad; (ii) sus Causahabientes,
+previa acreditación de tal calidad; (iii) el representante y/o apoderado
+del Titular, previa acreditación de la representación o poder; y (iv)
+por estipulación a favor de otro o para otro. Los derechos de los niños,
+niñas y adolescentes se ejercerán por las personas que estén facultadas
+para representarlos.</p>
+<p><strong>17.3. Consultas</strong></p>
+<ul>
+<li><p>Los Titulares, personas autorizadas o sus Causahabientes podrán
+consultar su información personal que repose en las Bases de Datos de
+FLUXONE, en cuyo caso se les suministrará la información solicitada,
+previa verificación de su legitimidad para presentar dicha
+solicitud.</p></li>
+<li><p>Dado el riesgo de fraude generado por el robo de identidad de los
+Titulares de los datos, los colaboradores de FLUXONE encargados de
+tramitar las consultas deberán validar y documentar que la persona que
+ha realizado la consulta sea el Titular, o el representante o el
+Causahabiente del Titular de la información que se consulta.</p></li>
+<li><p>Por lo tanto, podrán validar la identidad de los Titulares a
+través de procedimientos de confrontación, o solicitando documentación o
+declaraciones adicionales que acrediten plenamente la identificación del
+Titular o la circunstancia de representación o sucesión.</p></li>
+<li><p>En el caso de solicitudes a través de apoderados, se deberá
+verificar que la identidad del poderdante (Titular) y del apoderado
+correspondan con la información asignada en el poder, así como que el
+poder otorgue expresamente la facultad a favor del apoderado para
+realizar consultas y recibir información personal o bancaria del
+Titular.</p></li>
+<li><p>Todas las consultas se atenderán en un término máximo de diez
+(10) días hábiles contados a partir de la fecha de recepción de la
+respectiva solicitud.</p></li>
+<li><p>Cuando no sea posible atender la consulta dentro de dicho
+término, se informarán los motivos de la demora, indicando la fecha en
+que se atenderá la consulta, la cual en ningún caso podrá exceder los
+cinco (5) días hábiles siguientes al vencimiento del primer
+término.</p></li>
+</ul>
+<p><strong>17.4. Reclamos</strong></p>
+<ul>
+<li><p>El Titular o sus Causahabientes que consideren que la información
+contenida en una Base de Datos de FLUXONE debe ser objeto de corrección,
+actualización o supresión, o cuando adviertan el presunto incumplimiento
+de cualquiera de los deberes contenidos en la ley, podrán presentar un
+reclamo dirigido al Responsable o al Encargado del Tratamiento.</p></li>
+<li><p>Si el reclamo está incompleto, se requerirá al interesado dentro
+de los cinco (5) días siguientes a la recepción del reclamo para que
+subsane las fallas.</p></li>
+<li><p>Si transcurridos dos (2) meses desde la fecha del requerimiento
+sin que el solicitante presente la información requerida, se entenderá
+que ha desistido del reclamo.</p></li>
+<li><p>En caso de que la persona que reciba el reclamo no sea competente
+para resolverlo, se le dará traslado a la persona correspondiente en un
+término máximo de dos (2) días hábiles, y se informará de la situación
+al interesado.</p></li>
+<li><p>Una vez recibido el reclamo completo, se incluirá en la Base de
+Datos una leyenda que diga “reclamo en trámite” y el motivo del mismo,
+en un término no superior a dos (2) días hábiles. Dicha leyenda deberá
+mantenerse hasta que se decida el reclamo.</p></li>
+<li><p>El término máximo para atender el reclamo será de quince (15)
+días hábiles contados a partir del día siguiente a la fecha de su
+recepción.</p></li>
+<li><p>Cuando no sea posible atender el reclamo dentro de dicho término,
+se informará al interesado los motivos de la demora y la fecha en que se
+atenderá su reclamo, la cual en ningún caso podrá exceder los ocho (8)
+días hábiles siguientes al vencimiento del primer término.</p></li>
+</ul>
+<p><strong>17.5. Revocatoria de la Autorización y supresión de
+datos</strong></p>
+<p>El Titular podrá solicitar en cualquier momento la revocatoria total
+o parcial de la Autorización otorgada o la supresión de sus datos,
+mediante los canales de atención señalados en esta Política. La
+solicitud de revocatoria o supresión no procederá cuando el Titular
+tenga un deber legal o contractual de permanecer en la Base de Datos de
+FLUXONE, o cuando la conservación de los datos sea necesaria para el
+cumplimiento de obligaciones legales, tales como las de carácter
+contable, tributario, laboral o de prevención de LA/FT/FPADM. La
+revocatoria de la Autorización para finalidades facultativas, como el
+mercadeo, no afectará la ejecución de la relación contractual.</p>
+<p><strong>17.6. Requisito de procedibilidad</strong></p>
+<p>El Titular o Causahabiente solo podrá elevar queja ante la
+Superintendencia de Industria y Comercio una vez haya agotado el trámite
+de consulta o reclamo ante FLUXONE.</p>
+<h2 id="18-sanciones">18. Sanciones</h2>
+<p>El incumplimiento o violación de esta Política por parte de los
+colaboradores, administradores, funcionarios y directivos constituye una
+falta grave en los términos del numeral 6 del literal A del artículo 62
+del Código Sustantivo del Trabajo, y del Reglamento Interno de Trabajo y
+los contratos individuales, según corresponda. En consecuencia, y en los
+casos en que haya lugar, podrá dar lugar a la imposición de las
+sanciones disciplinarias correspondientes y, dado el caso, a la
+terminación del contrato de trabajo por justa causa. En el caso de
+contratistas y proveedores, el incumplimiento constituirá un
+incumplimiento contractual.</p>
+<h2 id="19-vigencia">19. Vigencia</h2>
+<p>Esta Política entra en vigencia a partir de la fecha de su última
+actualización indicada en el encabezado de este documento y deja sin
+efectos las versiones anteriores. Las Bases de Datos de FLUXONE estarán
+vigentes durante el tiempo que sea razonable y necesario para cumplir
+las finalidades del Tratamiento y las obligaciones legales
+aplicables.</p>
+<p>FLUXONE podrá modificar esta Política en cualquier momento. Cualquier
+modificación sustancial se dará a conocer oportunamente a los Titulares,
+a más tardar al momento de implementar las nuevas políticas, mediante la
+publicación en el sitio web de FLUXONE y/o por medios electrónicos
+eficientes, y a todos los trabajadores, funcionarios, proveedores y
+contratistas de FLUXONE. Las personas sujetas a esta Política deben
+asegurarse de revisar periódicamente el sitio web para verificar dichos
+cambios.</p>
+
+    </article>
+    <aside class="lg-toc"><h5>Contenido</h5><a href="#1-glosario">1. Glosario</a><a href="#2-objetivo">2. Objetivo</a><a href="#3-disposiciones-generales">3. Disposiciones generales</a><a href="#4-normatividad-aplicable">4. Normatividad aplicable</a><a href="#5-principios-para-el-tratamiento-de-datos-personales">5. Principios para el tratamiento de datos personales</a><a href="#6-formas-de-obtener-la-información">6. Formas de obtener la información</a><a href="#7-datos-recopilados-por-fluxone">7. Datos recopilados por FLUXONE</a><a href="#8-tratamiento-de-datos-sensibles-y-de-niños-niñas-y-adolesce">8. Tratamiento de datos sensibles y de niños, niñas y adolescentes</a><a href="#9-autorización-y-uso-de-la-información-personal-recopilada-p">9. Autorización y uso de la información personal recopilada por FLUXONE</a><a href="#10-finalidad-del-tratamiento-de-datos-personales">10. Finalidad del tratamiento de datos personales</a><a href="#11-mensajería-electrónica">11. Mensajería electrónica</a><a href="#12-custodia-y-seguridad-de-la-información">12. Custodia y seguridad de la información</a><a href="#13-terceros-contratistas-transmisiones-y-transferencias">13. Terceros, contratistas, transmisiones y transferencias</a><a href="#14-órdenes-de-autoridades-competentes-requisitos-legales">14. Órdenes de autoridades competentes - requisitos legales</a><a href="#15-deberes-como-responsable-y-encargado-del-tratamiento-de-d">15. Deberes como responsable y encargado del tratamiento de datos personales</a><a href="#16-derechos-de-los-titulares">16. Derechos de los titulares</a><a href="#17-procedimientos-para-asegurar-la-vigencia-de-los-derechos-">17. Procedimientos para asegurar la vigencia de los derechos de los titulares de la información</a><a href="#18-sanciones">18. Sanciones</a><a href="#19-vigencia">19. Vigencia</a></aside>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top-row">
+      <div class="footer-liftoff-col">
+        <h3>Fluye a tu manera</h3>
+      </div>
+      <div class="footer-links-cols">
+        <div class="footer-col">
+          <h4>Productos</h4>
+          <ul>
+            <li><a href="recaudo">Recaudo</a></li>
+            <li><a href="dispersion">Dispersión</a></li>
+            <li><a href="conciliacion">Conciliación</a></li>
+            <li><a href="bi">Capacidades BI</a></li>
+            <li><a href="#" style="pointer-events: none; opacity: 0.5;">Nexa (Pronto)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Desarrolladores</h4>
+          <ul>
+            <li><a href="../developers">API Reference</a></li>
+            <li><a href="#" class="disabled-link">Guías de Integración</a></li>
+            <li><a href="#" class="disabled-link">Status</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-row">
+      <div class="footer-bottom-left" style="display: flex; align-items: center; gap: 24px;">
+        <img src="../assets/images/logos/flux%20one%20en%20blanco_1.svg" alt="fluX One" class="footer-logo-main no-invert" style="height: 36px; width: auto;" decoding="async">
+        <span style="color: rgba(255,255,255,0.2);">|</span>
+        <a href="https://www.praxisglobe.com/" target="_blank" rel="noopener noreferrer"><img src="../assets/images/logos/PRAXIS%20COLOR.svg" alt="Praxis" class="footer-logo-small no-invert" style="filter: brightness(0) invert(1);" decoding="async"></a>
+      </div>
+      <div class="footer-legal-links">
+        <a href="../terminos">Términos y condiciones</a>
+        <a href="../politica-privacidad">Política de Privacidad</a>
+        <a href="../politica-cookies">Política de Cookies</a>
+      </div>
+      <div class="footer-bottom-right">
+        <div class="footer-certs">
+          <img src="../assets/images/logos/pci-dss-blanco.svg" alt="PCI DSS" decoding="async">
+          <img src="../assets/images/logos/iso-27001-blanco.svg" alt="ISO 27001" decoding="async">
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="demo-modal" class="modal">
+    <div class="modal-overlay" onclick="closeModal()"></div>
+    <div class="modal-container">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-header">
+        <h2>Agenda tu demo de fluX</h2>
+        <p>Te contactamos en menos de 24 horas hábiles</p>
+      </div>
+      <form id="modal-demo-form" class="demo-form" onsubmit="submitDemoForm(event)">
+        <div class="form-row">
+          <input type="text" name="nombre" placeholder="Nombre completo" required>
+          <input type="email" name="email" placeholder="Email corporativo" required>
+        </div>
+                <div class="form-row" style="grid-template-columns: 1fr;">
+          <input type="tel" name="telefono" placeholder="Teléfono" required>
+        </div>
+<button type="submit" class="btn-primary" style="margin-top: 24px;">Enviar solicitud →</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/main.js?v=63"></script>
+  <script src="../js/modal.js?v=2"></script>
+  <script>
+    function toggleFaq(element) {
+      element.classList.toggle('active');
+    }
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('menu-toggle');
+      if (menu) {
+        menu.classList.toggle('active');
+        if (btn) btn.classList.toggle('active');
+        document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+      }
+    }
+    function openPanel(panelId) {
+      document.getElementById('panel-main').classList.add('slide-out');
+      document.getElementById(panelId).classList.add('active');
+    }
+    function closePanel(panelId) {
+      document.getElementById(panelId).classList.remove('active');
+      document.getElementById('panel-main').classList.remove('slide-out');
+    }
+  </script>
+
+  <script>
+    (function(){
+      var sw=document.querySelector('.lg-switch');
+      if(sw){sw.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){
+        if(a.classList.contains('on'))return; e.preventDefault();
+        var to=a.getAttribute('href').indexOf('/mx/')>-1?'mx':'co';
+        sw.classList.remove('mx-on','co-on'); sw.classList.add(to+'-on');
+        sw.querySelectorAll('a').forEach(function(x){x.classList.toggle('on',x===a);});
+        document.body.classList.add('lg-leaving');
+        setTimeout(function(){window.location.href=a.href;},430);
+      });});}
+      window.addEventListener('pageshow',function(){document.body.classList.remove('lg-leaving');});
+    })();
+    (function(){
+      var links=[].slice.call(document.querySelectorAll('.lg-toc a'));
+      if(!links.length||!('IntersectionObserver' in window))return;
+      var byId={};links.forEach(function(l){byId[l.getAttribute('href').slice(1)]=l;});
+      var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+        links.forEach(function(l){l.classList.remove('on');});var l=byId[e.target.id];if(l)l.classList.add('on');}});},
+        {rootMargin:'-15% 0px -75% 0px'});
+      document.querySelectorAll('.lg-doc h2[id]').forEach(function(h){obs.observe(h);});
+    })();
+  </script>
+</body>
+</html>
