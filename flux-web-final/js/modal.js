@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', function() {
       var note = document.createElement('div');
       note.className = 'automata-legal-note';
       note.style.cssText = 'padding:8px 16px;font-size:11px;line-height:1.4;color:#64748b;background:#f8fafc;border-top:1px solid rgba(15,23,42,0.06);text-align:center;';
-      var avisoUrl = (p.indexOf('/en/') !== -1 ? '../../' : '../') + 'legal/mx-aviso-privacidad';
+      var avisoUrl = '/mx/aviso-privacidad';
       note.innerHTML = document.documentElement.lang === 'en'
         ? 'Submitting requests information or a demonstration. It does not contract services, authorize charges or consent to a referral to GETNET. Operated in Mexico by Trueque Digital, S.A. de C.V. See the <a href="' + avisoUrl + '" target="_blank" rel="noopener" style="color:#0f172a;text-decoration:underline;">Privacy Notice</a>.'
         : 'El envío solicita información o una demostración. No contrata servicios, no autoriza cargos ni consiente una referencia a GETNET. Operado en México por Trueque Digital, S.A. de C.V. Consulte el <a href="' + avisoUrl + '" target="_blank" rel="noopener" style="color:#0f172a;text-decoration:underline;">Aviso de Privacidad Integral</a>.';
