@@ -21,7 +21,7 @@ COUNTRIES = {
         "intro": "Aquí encuentras los términos y políticas que aplican al sitio, la plataforma y los servicios de fluX One en Colombia.",
         "groups": [
             ("Términos", [
-                ("_ext:../terminos", "Términos y Condiciones del sitio", None, None),
+                ("terminos", "Términos y Condiciones del sitio", "co-sitio-terminos.html", "4 de noviembre de 2026"),
                 ("terminos-gateway", "Modelo Gateway", "co-gateway.html", None),
                 ("terminos-agregador", "Modelo Agregador", "co-agregador.html", None),
             ]),
@@ -31,8 +31,8 @@ COUNTRIES = {
             ]),
             ("Privacidad y datos", [
                 ("tratamiento-datos", "Tratamiento de Datos Personales", "co-datos.html", "17 de octubre de 2026"),
-                ("_ext:../politica-cookies", "Política de Cookies", None, None),
-                ("_ext:../eliminacion-datos", "Eliminación de datos", None, None),
+                ("cookies", "Política de Cookies", "co-cookies.html", "22 de junio de 2026"),
+                ("eliminacion-datos", "Eliminación de datos", "co-eliminacion.html", "4 de noviembre de 2026"),
             ]),
         ],
     },
@@ -53,7 +53,9 @@ COUNTRIES = {
     },
 }
 CARD_DESC = {
-    "terminos": "Cómo funcionan el sitio, la plataforma y nuestros servicios tecnológicos.",
+    "cookies": "Qué cookies usa el sitio y cómo controlarlas.",
+    "eliminacion-datos": "Cómo pedir que borremos tus datos personales.",
+    "terminos": "Cómo funcionan el sitio, la plataforma y nuestros servicios.",
     "aviso-privacidad": "Qué datos usamos, para qué, con quién los compartimos y cómo ejercer tus derechos.",
     "aviso-legal": "Quién opera fluX One y qué hace cada proveedor financiero.",
     "terminos-gateway": "El recaudo llega directo a tu cuenta. Reglas del servicio de pasarela.",

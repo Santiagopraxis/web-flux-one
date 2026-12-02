@@ -655,7 +655,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const isMexico = window.location.pathname.includes('/mx/');
       const cookiePolicyUrl = isMexico
         ? '/mx/aviso-privacidad#8-cookies-y-otras-tecnologías-del-sitio'
-        : (isEnglish ? `${pathPrefix}cookies-policy.html` : `${pathPrefix}politica-cookies.html`);
+        : (isEnglish ? `${pathPrefix}cookies-policy.html` : '/co/cookies');
 
       const titleText = 'Cookies';
       const bodyText = isEnglish

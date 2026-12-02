@@ -43,7 +43,7 @@ def clean_fragment(frag):
     frag = re.sub(r"<p>Versión revisada[^<]*</p>\s*", "", frag)
     frag = re.sub(r'<h([1-6])[^>]*>\s*(<strong>\s*</strong>)?\s*</h\1>\s*', "", frag)
     m = re.search(r"<h1[\s>]", frag)
-    if m:
+    if m and "Tabla de contenido" in frag[:m.start()]:
         frag = frag[m.start():]
     frag = re.sub(r"<p>\s*(<strong>)?\s*\*{3}\s*(</strong>)?\s*</p>", "", frag)
     frag = re.sub(r'<span>\d+</span>', "", frag)
