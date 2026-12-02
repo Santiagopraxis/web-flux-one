@@ -67,7 +67,7 @@ CSS = """
     .lg-hero{position:relative;text-align:center;padding:150px 24px 90px;overflow:hidden;background:#000}
     .lg-hero::before{content:"";position:absolute;left:50%;top:80px;width:min(1500px,170vw);height:760px;transform:translate(-50%,-50%);pointer-events:none;
       background:
-        radial-gradient(18% 24% at 50% 50%,rgba(255,255,255,.75),rgba(255,255,255,0) 100%),
+        radial-gradient(9% 14% at 50% 50%,rgba(255,255,255,.8),rgba(255,255,255,0) 100%),
         radial-gradient(34% 40% at 50% 50%,rgba(60,184,235,.55),rgba(60,184,235,0) 100%),
         radial-gradient(50% 58% at 50% 50%,rgba(171,75,150,.45),rgba(171,75,150,0) 100%);
       filter:blur(34px)}
@@ -76,8 +76,8 @@ CSS = """
     .lg-hero > *{position:relative}
     .lg-logo-wrap{width:min(980px,88vw);margin:70px auto 0}
     .lg-logo{width:100%;height:auto;display:block;
-      -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.62) 22%,rgba(0,0,0,.36) 45%,rgba(0,0,0,.16) 68%,rgba(0,0,0,.04) 88%,rgba(0,0,0,0) 100%);
-      mask-image:linear-gradient(180deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.62) 22%,rgba(0,0,0,.36) 45%,rgba(0,0,0,.16) 68%,rgba(0,0,0,.04) 88%,rgba(0,0,0,0) 100%)}
+      -webkit-mask-image:radial-gradient(58% 135% at 50% -12%,rgba(0,0,0,1) 0%,rgba(0,0,0,.78) 25%,rgba(0,0,0,.42) 50%,rgba(0,0,0,.14) 75%,rgba(0,0,0,0) 100%);
+      mask-image:radial-gradient(58% 135% at 50% -12%,rgba(0,0,0,1) 0%,rgba(0,0,0,.78) 25%,rgba(0,0,0,.42) 50%,rgba(0,0,0,.14) 75%,rgba(0,0,0,0) 100%)}
     .lg-word{margin:6px 0 26px;padding-left:.75em;font-size:clamp(22px,2.6vw,38px);font-weight:200;letter-spacing:.75em;
       text-transform:uppercase;color:rgba(255,255,255,.92);line-height:1}
     .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
