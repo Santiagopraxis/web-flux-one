@@ -34,8 +34,8 @@ DOCS = [
      "Peticiones, quejas, reclamos y solicitudes: canales, plazos y procedimiento.", None),
     ("co-contracargos", "co", "Política de Contracargos y Disputas", "co-contracargos.html", "26 de octubre de 2026",
      "Gestión de contracargos, reversiones y disputas transaccionales en ambos modelos.", None),
-    ("co-privacidad", "co", "Política de Privacidad y Tratamiento de Datos", None, None,
-     "Tratamiento de datos personales conforme a la Ley 1581 de 2012.", "../politica-privacidad"),
+    ("co-tratamiento-datos", "co", "Política de Tratamiento de Datos Personales", "co-datos.html", "17 de octubre de 2026",
+     "Finalidades, autorización, derechos de los titulares, transmisión y transferencia de datos (Ley 1581 de 2012).", None),
     ("co-cookies", "co", "Política de Cookies", None, None, "Uso de cookies en el sitio de Colombia.", "../politica-cookies"),
     ("co-eliminacion-datos", "co", "Eliminación de datos", None, None, "Cómo solicitar la eliminación de sus datos.", "../eliminacion-datos"),
 ]
