@@ -121,7 +121,7 @@ CSS = """
     .lg-doc blockquote{margin:0 0 16px;padding-left:16px;border-left:2px solid rgba(60,184,235,.6)}
     .lg-doc h2:not(.lg-title),.lg-doc h3,.lg-doc h4,.lg-toc a,.lg-nav a,.lg-card b{text-transform:none}
     .lg-nav h4{font-size:.78rem;letter-spacing:.12em;color:rgba(255,255,255,.9)}
-    mark.legal-pending{background:#ffe066;color:#000;padding:0 4px;border-radius:4px;font-weight:600}
+    mark.legal-pending{background:none;color:inherit;padding:0;font-weight:inherit}
     .lg-toc{position:sticky;top:110px;max-height:calc(100vh - 130px);overflow-y:auto}
     .lg-toc h5{color:#fff;font-size:1.05rem;font-weight:600;margin:0 0 14px}
     .lg-toc a{display:block;color:rgba(255,255,255,.85);font-size:.86rem;line-height:1.4;padding:5px 0;text-decoration:none;font-weight:400}
