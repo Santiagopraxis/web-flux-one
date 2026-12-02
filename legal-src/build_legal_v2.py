@@ -16,21 +16,6 @@ ROOT = Path(sys.argv[1])
 SRC = Path(__file__).parent
 
 COUNTRIES = {
-    "mx": {
-        "name": "México", "operator": "Trueque Digital, S.A. de C.V.",
-        "intro": "Aquí encuentras los términos y avisos que aplican al sitio, la plataforma y los servicios de fluX One en México.",
-        "groups": [
-            ("Términos", [
-                ("terminos", "Términos y Condiciones", "mx-terminos.html", "23 de septiembre de 2026"),
-            ]),
-            ("Privacidad y datos", [
-                ("aviso-privacidad", "Aviso de Privacidad Integral", "aviso.html", "5 de octubre de 2026"),
-            ]),
-            ("Sobre nosotros", [
-                ("aviso-legal", "Aviso legal e identidad del operador", "mx-aviso-legal.html", "29 de octubre de 2026"),
-            ]),
-        ],
-    },
     "co": {
         "name": "Colombia", "operator": "FLUXONE COLOMBIA S.A.S. · NIT 901.253.464-8",
         "intro": "Aquí encuentras los términos y políticas que aplican al sitio, la plataforma y los servicios de fluX One en Colombia.",
@@ -48,6 +33,21 @@ COUNTRIES = {
                 ("tratamiento-datos", "Tratamiento de Datos Personales", "co-datos.html", "17 de octubre de 2026"),
                 ("_ext:../politica-cookies", "Política de Cookies", None, None),
                 ("_ext:../eliminacion-datos", "Eliminación de datos", None, None),
+            ]),
+        ],
+    },
+    "mx": {
+        "name": "México", "operator": "Trueque Digital, S.A. de C.V.",
+        "intro": "Aquí encuentras los términos y avisos que aplican al sitio, la plataforma y los servicios de fluX One en México.",
+        "groups": [
+            ("Términos", [
+                ("terminos", "Términos y Condiciones", "mx-terminos.html", "23 de septiembre de 2026"),
+            ]),
+            ("Privacidad y datos", [
+                ("aviso-privacidad", "Aviso de Privacidad Integral", "aviso.html", "5 de octubre de 2026"),
+            ]),
+            ("Sobre nosotros", [
+                ("aviso-legal", "Aviso legal e identidad del operador", "mx-aviso-legal.html", "29 de octubre de 2026"),
             ]),
         ],
     },
@@ -82,10 +82,17 @@ CSS = """
       text-transform:uppercase;color:rgba(255,255,255,.92);line-height:1}
     .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
     .lg-hero p{max-width:640px;margin:0 auto;font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:rgba(255,255,255,.82);font-weight:300}
-    .lg-switch{display:inline-flex;gap:6px;margin-top:34px;padding:5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
-    .lg-switch a{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;color:rgba(255,255,255,.7);font-size:.88rem;text-decoration:none}
+    .lg-switch{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:34px;padding:5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+    .lg-switch-pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/2);border-radius:999px;background:#fff;
+      transition:transform .45s cubic-bezier(.65,0,.35,1);z-index:0}
+    .lg-switch.co-on .lg-switch-pill{transform:translateX(0)}
+    .lg-switch.mx-on .lg-switch-pill{transform:translateX(100%)}
+    .lg-switch a{position:relative;z-index:1;display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:8px 22px;border-radius:999px;
+      color:rgba(255,255,255,.72);font-size:.88rem;text-decoration:none;transition:color .35s ease}
     .lg-switch a img{width:18px;border-radius:2px}
-    .lg-switch a.on{background:#fff;color:#000;font-weight:600}
+    .lg-switch a.on{color:#000;font-weight:600}
+    .lg-doc,.lg-nav,.lg-toc{transition:opacity .3s ease}
+    body.lg-leaving .lg-doc,body.lg-leaving .lg-nav,body.lg-leaving .lg-toc{opacity:0}
     .lg-divider{max-width:1220px;margin:0 auto;border:0;border-top:1px solid rgba(255,255,255,.12)}
     .lg-wrap{max-width:1280px;margin:0 auto;padding:56px 32px 110px;display:grid;grid-template-columns:300px minmax(0,1fr) 230px;gap:44px;align-items:start;background:#000}
     .lg-wrap.no-toc{grid-template-columns:300px minmax(0,1fr)}
@@ -131,6 +138,12 @@ CSS = """
     @media (max-width:1180px){.lg-wrap{grid-template-columns:260px minmax(0,1fr)}.lg-toc{display:none}}
     @media (max-width:820px){
       .lg-hero{padding:120px 16px 56px}
+      .lg-hero::before{width:150vw;height:340px;top:70px;filter:blur(22px);
+        background:
+          radial-gradient(7% 12% at 50% 50%,rgba(255,255,255,.7),rgba(255,255,255,0) 100%),
+          radial-gradient(22% 30% at 50% 50%,rgba(60,184,235,.45),rgba(60,184,235,0) 100%),
+          radial-gradient(36% 46% at 50% 50%,rgba(171,75,150,.35),rgba(171,75,150,0) 100%)}
+      .lg-hero::after{top:70px;width:60vw}
       .lg-word{letter-spacing:.55em;padding-left:.55em}
       .lg-logo-wrap{margin-top:36px}
       .lg-wrap,.lg-wrap.no-toc{grid-template-columns:1fr;padding:32px 20px 80px !important;gap:28px;box-sizing:border-box;width:100%}
@@ -141,6 +154,18 @@ CSS = """
 
 JS = """
   <script>
+    (function(){
+      var sw=document.querySelector('.lg-switch');
+      if(sw){sw.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){
+        if(a.classList.contains('on'))return; e.preventDefault();
+        var to=a.getAttribute('href').indexOf('/mx/')>-1?'mx':'co';
+        sw.classList.remove('mx-on','co-on'); sw.classList.add(to+'-on');
+        sw.querySelectorAll('a').forEach(function(x){x.classList.toggle('on',x===a);});
+        document.body.classList.add('lg-leaving');
+        setTimeout(function(){window.location.href=a.href;},430);
+      });});}
+      window.addEventListener('pageshow',function(){document.body.classList.remove('lg-leaving');});
+    })();
     (function(){
       var links=[].slice.call(document.querySelectorAll('.lg-toc a'));
       if(!links.length||!('IntersectionObserver' in window))return;
@@ -154,6 +179,9 @@ JS = """
 """
 
 
+MISSING = set()
+
+
 def href(slug):
     return slug[5:] if slug.startswith("_ext:") else slug
 
@@ -163,6 +191,9 @@ def nav(country, active):
     for title, items in COUNTRIES[country]["groups"]:
         out.append(f"<h4>{html.escape(title)}</h4><ul>")
         for slug, name, _, _ in items:
+            if slug in MISSING:
+                out.append(f'<li><span style="color:rgba(255,255,255,.35);font-size:.9rem;font-weight:300">{html.escape(name)} · Próximamente</span></li>')
+                continue
             on = ' class="on"' if slug == active else ""
             out.append(f'<li><a{on} href="{href(slug)}">{html.escape(name)}</a></li>')
         out.append("</ul>")
@@ -171,14 +202,14 @@ def nav(country, active):
 
 def hero(country):
     c = COUNTRIES[country]
-    sw = "".join(
+    sw = '<span class="lg-switch-pill" aria-hidden="true"></span>' + "".join(
         f'<a class="{"on" if k == country else ""}" href="../{k}/legal"><img src="https://flagcdn.com/w40/{k}.png" alt="">{v["name"]}</a>'
         for k, v in COUNTRIES.items())
     return f"""  <header class="lg-hero">
     <div class="lg-logo-wrap" aria-hidden="true"><img class="lg-logo" src="../assets/images/logos/flux%20one%20en%20blanco_1.svg" alt=""></div>
     <h1 class="lg-word"><span class="sr-only">fluX One </span>Legal</h1>
     <p>{html.escape(c['intro'])}</p>
-    <nav class="lg-switch" aria-label="País">{sw}</nav>
+    <nav class="lg-switch {country}-on" aria-label="País">{sw}</nav>
   </header>
   <hr class="lg-divider">
 """
@@ -214,6 +245,7 @@ def build(country):
             frag_path = SRC / src
             if not frag_path.exists():
                 print("FALTA", country, slug, src)
+                MISSING.add(slug)
                 continue
             frag = clean_fragment(frag_path.read_text(encoding="utf-8"))
             heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', frag)
@@ -227,6 +259,9 @@ def build(country):
             print(f"ok {country}/{slug}: {len(heads)} secciones")
         for slug, name, src, fecha in items:
             desc = CARD_DESC.get(slug, "")
+            if slug in MISSING:
+                cards.append(f'<div class="lg-card" style="opacity:.55;pointer-events:none"><b>{html.escape(name)}</b><span>{html.escape(desc)}</span><i>Próximamente</i></div>')
+                continue
             cards.append(f'<a class="lg-card" href="{href(slug)}"><b>{html.escape(name)}</b><span>{html.escape(desc)}</span><i>Leer →</i></a>')
     body = f"""      <h2 class="lg-title" style="margin-top:0">¿Qué quieres revisar?</h2>
       <p class="lg-meta">Operado por {html.escape(c['operator'])}</p>

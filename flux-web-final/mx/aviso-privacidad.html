@@ -29,10 +29,17 @@
       text-transform:uppercase;color:rgba(255,255,255,.92);line-height:1}
     .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
     .lg-hero p{max-width:640px;margin:0 auto;font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:rgba(255,255,255,.82);font-weight:300}
-    .lg-switch{display:inline-flex;gap:6px;margin-top:34px;padding:5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
-    .lg-switch a{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;color:rgba(255,255,255,.7);font-size:.88rem;text-decoration:none}
+    .lg-switch{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:34px;padding:5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+    .lg-switch-pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/2);border-radius:999px;background:#fff;
+      transition:transform .45s cubic-bezier(.65,0,.35,1);z-index:0}
+    .lg-switch.co-on .lg-switch-pill{transform:translateX(0)}
+    .lg-switch.mx-on .lg-switch-pill{transform:translateX(100%)}
+    .lg-switch a{position:relative;z-index:1;display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:8px 22px;border-radius:999px;
+      color:rgba(255,255,255,.72);font-size:.88rem;text-decoration:none;transition:color .35s ease}
     .lg-switch a img{width:18px;border-radius:2px}
-    .lg-switch a.on{background:#fff;color:#000;font-weight:600}
+    .lg-switch a.on{color:#000;font-weight:600}
+    .lg-doc,.lg-nav,.lg-toc{transition:opacity .3s ease}
+    body.lg-leaving .lg-doc,body.lg-leaving .lg-nav,body.lg-leaving .lg-toc{opacity:0}
     .lg-divider{max-width:1220px;margin:0 auto;border:0;border-top:1px solid rgba(255,255,255,.12)}
     .lg-wrap{max-width:1280px;margin:0 auto;padding:56px 32px 110px;display:grid;grid-template-columns:300px minmax(0,1fr) 230px;gap:44px;align-items:start;background:#000}
     .lg-wrap.no-toc{grid-template-columns:300px minmax(0,1fr)}
@@ -78,6 +85,12 @@
     @media (max-width:1180px){.lg-wrap{grid-template-columns:260px minmax(0,1fr)}.lg-toc{display:none}}
     @media (max-width:820px){
       .lg-hero{padding:120px 16px 56px}
+      .lg-hero::before{width:150vw;height:340px;top:70px;filter:blur(22px);
+        background:
+          radial-gradient(7% 12% at 50% 50%,rgba(255,255,255,.7),rgba(255,255,255,0) 100%),
+          radial-gradient(22% 30% at 50% 50%,rgba(60,184,235,.45),rgba(60,184,235,0) 100%),
+          radial-gradient(36% 46% at 50% 50%,rgba(171,75,150,.35),rgba(171,75,150,0) 100%)}
+      .lg-hero::after{top:70px;width:60vw}
       .lg-word{letter-spacing:.55em;padding-left:.55em}
       .lg-logo-wrap{margin-top:36px}
       .lg-wrap,.lg-wrap.no-toc{grid-template-columns:1fr;padding:32px 20px 80px !important;gap:28px;box-sizing:border-box;width:100%}
@@ -272,11 +285,11 @@
     <div class="lg-logo-wrap" aria-hidden="true"><img class="lg-logo" src="../assets/images/logos/flux%20one%20en%20blanco_1.svg" alt=""></div>
     <h1 class="lg-word"><span class="sr-only">fluX One </span>Legal</h1>
     <p>Aquí encuentras los términos y avisos que aplican al sitio, la plataforma y los servicios de fluX One en México.</p>
-    <nav class="lg-switch" aria-label="País"><a class="on" href="../mx/legal"><img src="https://flagcdn.com/w40/mx.png" alt="">México</a><a class="" href="../co/legal"><img src="https://flagcdn.com/w40/co.png" alt="">Colombia</a></nav>
+    <nav class="lg-switch mx-on" aria-label="País"><span class="lg-switch-pill" aria-hidden="true"></span><a class="" href="../co/legal"><img src="https://flagcdn.com/w40/co.png" alt="">Colombia</a><a class="on" href="../mx/legal"><img src="https://flagcdn.com/w40/mx.png" alt="">México</a></nav>
   </header>
   <hr class="lg-divider">
   <section class="lg-wrap">
-    <aside class="lg-nav"><h4>Términos</h4><ul><li><a href="terminos">Términos y Condiciones</a></li></ul><h4>Privacidad y datos</h4><ul><li><a class="on" href="aviso-privacidad">Aviso de Privacidad Integral</a></li></ul><h4>Sobre nosotros</h4><ul><li><a href="aviso-legal">Aviso legal e identidad del operador</a></li></ul></aside>
+    <aside class="lg-nav"><h4>Términos</h4><ul><li><span style="color:rgba(255,255,255,.35);font-size:.9rem;font-weight:300">Términos y Condiciones · Próximamente</span></li></ul><h4>Privacidad y datos</h4><ul><li><a class="on" href="aviso-privacidad">Aviso de Privacidad Integral</a></li></ul><h4>Sobre nosotros</h4><ul><li><a href="aviso-legal">Aviso legal e identidad del operador</a></li></ul></aside>
     <article class="lg-doc">
       <h2 class="lg-title" style="margin-top:0">Aviso de Privacidad Integral</h2>
       <p class="lg-meta">Trueque Digital, S.A. de C.V. · Última actualización: 5 de octubre de 2026</p>
@@ -749,7 +762,7 @@ derechos ni las facultades de la autoridad.</p>
         <a href="https://www.praxisglobe.com/" target="_blank" rel="noopener noreferrer"><img src="../assets/images/logos/PRAXIS%20COLOR.svg" alt="Praxis" class="footer-logo-small no-invert" style="filter: brightness(0) invert(1);" decoding="async"></a>
       </div>
       <div class="footer-legal-links">
-        <a href="terminos">Términos y condiciones</a>
+        <a href="legal">Términos y condiciones</a>
         <a href="aviso-privacidad">Aviso de Privacidad</a>
         <a href="../politica-cookies">Política de Cookies</a>
       </div>
@@ -814,6 +827,18 @@ derechos ni las facultades de la autoridad.</p>
   </script>
 
   <script>
+    (function(){
+      var sw=document.querySelector('.lg-switch');
+      if(sw){sw.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){
+        if(a.classList.contains('on'))return; e.preventDefault();
+        var to=a.getAttribute('href').indexOf('/mx/')>-1?'mx':'co';
+        sw.classList.remove('mx-on','co-on'); sw.classList.add(to+'-on');
+        sw.querySelectorAll('a').forEach(function(x){x.classList.toggle('on',x===a);});
+        document.body.classList.add('lg-leaving');
+        setTimeout(function(){window.location.href=a.href;},430);
+      });});}
+      window.addEventListener('pageshow',function(){document.body.classList.remove('lg-leaving');});
+    })();
     (function(){
       var links=[].slice.call(document.querySelectorAll('.lg-toc a'));
       if(!links.length||!('IntersectionObserver' in window))return;
