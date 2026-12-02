@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logos/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/images/logos/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/logos/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/logos/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Términos y Condiciones — fluX One México</title>
+  <link rel="stylesheet" href="../css/styles.css?v=ultra_v81">
+  <style>
+    .lg-hero{position:relative;text-align:center;padding:150px 24px 90px;overflow:hidden;background:#000}
+    .lg-hero::before{content:"";position:absolute;left:50%;top:80px;width:min(1500px,170vw);height:760px;transform:translate(-50%,-50%);pointer-events:none;
+      background:
+        radial-gradient(9% 14% at 50% 50%,rgba(255,255,255,.8),rgba(255,255,255,0) 100%),
+        radial-gradient(34% 40% at 50% 50%,rgba(60,184,235,.55),rgba(60,184,235,0) 100%),
+        radial-gradient(50% 58% at 50% 50%,rgba(171,75,150,.45),rgba(171,75,150,0) 100%);
+      filter:blur(34px)}
+    .lg-hero::after{content:"";position:absolute;left:50%;top:80px;width:min(760px,80vw);height:1px;transform:translateX(-50%);
+      background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none}
+    .lg-hero > *{position:relative}
+    .lg-logo-wrap{width:min(980px,88vw);margin:70px auto 0}
+    .lg-logo{width:100%;height:auto;display:block;
+      -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.62) 22%,rgba(0,0,0,.36) 45%,rgba(0,0,0,.16) 68%,rgba(0,0,0,.04) 88%,rgba(0,0,0,0) 100%),linear-gradient(90deg,rgba(0,0,0,.5) 0%,#000 24%,#000 76%,rgba(0,0,0,.5) 100%);-webkit-mask-composite:source-in;
+      mask-image:linear-gradient(180deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.62) 22%,rgba(0,0,0,.36) 45%,rgba(0,0,0,.16) 68%,rgba(0,0,0,.04) 88%,rgba(0,0,0,0) 100%),linear-gradient(90deg,rgba(0,0,0,.5) 0%,#000 24%,#000 76%,rgba(0,0,0,.5) 100%);mask-composite:intersect}
+    .lg-word{margin:6px 0 26px;padding-left:.75em;font-size:clamp(22px,2.6vw,38px);font-weight:200;letter-spacing:.75em;
+      text-transform:uppercase;color:rgba(255,255,255,.92);line-height:1}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .lg-hero p{max-width:640px;margin:0 auto;font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:rgba(255,255,255,.82);font-weight:300}
+    .lg-switch{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:34px;padding:5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+    .lg-switch-pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/2);border-radius:999px;background:#fff;
+      transition:transform .45s cubic-bezier(.65,0,.35,1);z-index:0}
+    .lg-switch.co-on .lg-switch-pill{transform:translateX(0)}
+    .lg-switch.mx-on .lg-switch-pill{transform:translateX(100%)}
+    .lg-switch a{position:relative;z-index:1;display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:8px 22px;border-radius:999px;
+      color:rgba(255,255,255,.72);font-size:.88rem;text-decoration:none;transition:color .35s ease}
+    .lg-switch a img{width:18px;border-radius:2px}
+    .lg-switch a.on{color:#000;font-weight:600}
+    .lg-doc,.lg-nav,.lg-toc{transition:opacity .3s ease}
+    body.lg-leaving .lg-doc,body.lg-leaving .lg-nav,body.lg-leaving .lg-toc{opacity:0}
+    .lg-divider{max-width:1220px;margin:0 auto;border:0;border-top:1px solid rgba(255,255,255,.12)}
+    .lg-wrap{max-width:1280px;margin:0 auto;padding:56px 32px 110px;display:grid;grid-template-columns:300px minmax(0,1fr) 230px;gap:44px;align-items:start;background:#000}
+    .lg-wrap.no-toc{grid-template-columns:300px minmax(0,1fr)}
+    .lg-nav{position:sticky;top:110px;padding:28px 26px;border-radius:16px;border:1px solid rgba(255,255,255,.14);
+      background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));max-height:calc(100vh - 130px);overflow-y:auto}
+    .lg-nav h4{color:#fff;font-size:1rem;font-weight:500;margin:0 0 12px}
+    .lg-nav h4:not(:first-child){margin-top:26px}
+    .lg-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+    .lg-nav a{color:rgba(255,255,255,.55);font-size:.9rem;line-height:1.35;text-decoration:none;font-weight:300}
+    .lg-nav a:hover{color:#fff}
+    .lg-nav a.on{color:#3CB8EB;font-weight:600}
+    .lg-doc{min-width:0;color:rgba(255,255,255,.78)}
+    .lg-doc .lg-title{font-size:clamp(30px,3.6vw,48px);font-weight:500;color:#fff;letter-spacing:-.025em;line-height:1.1;margin:0 0 18px}
+    .lg-doc .lg-meta{font-size:1rem;color:rgba(255,255,255,.75);margin:0 0 34px}
+    .lg-doc h2{font-size:1.35rem;color:#fff;font-weight:600;letter-spacing:-.01em;margin:46px 0 14px;scroll-margin-top:110px}
+    .lg-doc h3{font-size:1.06rem;color:#fff;font-weight:600;margin:28px 0 10px}
+    .lg-doc h4{font-size:.98rem;color:#fff;font-weight:600;margin:22px 0 8px}
+    .lg-doc p,.lg-doc li{font-size:1rem;line-height:1.75;font-weight:300}
+    .lg-doc p{margin:0 0 16px}
+    .lg-doc strong{color:#fff;font-weight:600}
+    .lg-doc a{color:#3CB8EB}
+    .lg-doc ul,.lg-doc ol{padding-left:22px;margin:0 0 18px;display:flex;flex-direction:column;gap:8px}
+    .lg-doc table{width:100%;border-collapse:collapse;margin:8px 0 24px;font-size:.9rem;display:block;overflow-x:auto}
+    .lg-doc th,.lg-doc td{border:1px solid rgba(255,255,255,.14);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.55}
+    .lg-doc th{color:#fff;background:rgba(255,255,255,.05);font-weight:600}
+    .lg-doc blockquote{margin:0 0 16px;padding-left:16px;border-left:2px solid rgba(60,184,235,.6)}
+    .lg-doc h2:not(.lg-title),.lg-doc h3,.lg-doc h4,.lg-toc a,.lg-nav a,.lg-card b{text-transform:none}
+    .lg-nav h4{font-size:.78rem;letter-spacing:.12em;color:rgba(255,255,255,.9)}
+    mark.legal-pending{background:none;color:inherit;padding:0;font-weight:inherit}
+    .lg-toc{position:sticky;top:110px;max-height:calc(100vh - 130px);overflow-y:auto}
+    .lg-toc h5{color:#fff;font-size:1.05rem;font-weight:600;margin:0 0 14px}
+    .lg-toc a{display:block;color:rgba(255,255,255,.85);font-size:.86rem;line-height:1.4;padding:5px 0;text-decoration:none;font-weight:400}
+    .lg-toc a:hover,.lg-toc a.on{color:#3CB8EB}
+    .lg-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:6px 0 34px}
+    .lg-card{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:16px;border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));text-decoration:none;transition:transform .2s,border-color .2s}
+    .lg-card:hover{transform:translateY(-3px);border-color:rgba(60,184,235,.55)}
+    .lg-card b{color:#fff;font-size:1.05rem;font-weight:600}
+    .lg-card span{color:rgba(255,255,255,.62);font-size:.9rem;line-height:1.5;font-weight:300}
+    .lg-card i{font-style:normal;color:#3CB8EB;font-size:.85rem;margin-top:auto}
+    .lg-help{margin-top:10px;padding:26px;border-radius:16px;background:rgba(60,184,235,.07);border:1px solid rgba(60,184,235,.25)}
+    .lg-help b{color:#fff}
+    @media (max-width:1180px){.lg-wrap{grid-template-columns:260px minmax(0,1fr)}.lg-toc{display:none}}
+    @media (max-width:820px){
+      .lg-hero{padding:120px 16px 56px}
+      .lg-hero::before{width:150vw;height:340px;top:70px;filter:blur(22px);
+        background:
+          radial-gradient(7% 12% at 50% 50%,rgba(255,255,255,.7),rgba(255,255,255,0) 100%),
+          radial-gradient(22% 30% at 50% 50%,rgba(60,184,235,.45),rgba(60,184,235,0) 100%),
+          radial-gradient(36% 46% at 50% 50%,rgba(171,75,150,.35),rgba(171,75,150,0) 100%)}
+      .lg-hero::after{top:70px;width:60vw}
+      .lg-word{letter-spacing:.55em;padding-left:.55em}
+      .lg-logo-wrap{margin-top:36px}
+      .lg-wrap,.lg-wrap.no-toc{grid-template-columns:1fr;padding:32px 20px 80px !important;gap:28px;box-sizing:border-box;width:100%}
+      .lg-nav{box-sizing:border-box;width:100%}
+      .lg-nav{position:static;max-height:none}
+    }
+</style>
+  <script>
+    if (sessionStorage.getItem('flux_preloader_loaded')) {
+      document.documentElement.classList.add('preloader-skip');
+    }
+  </script>
+</head>
+<body class="preloader-active">
+  <!-- fluX Preloader -->
+  <div id="flux-preloader">
+    <div class="preloader-content">
+      <img src="../assets/images/logos/xo%20banco.svg" alt="fluX" class="preloader-logo" decoding="async">
+      <div class="preloader-rings">
+        <div class="preloader-ring"></div>
+        <div class="preloader-ring"></div>
+        <div class="preloader-ring"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="./" class="logo nav-logo">
+        <img src="../assets/images/logos/flux%20one%20en%20blanco_1.svg" alt="fluX One" class="logo-blanco" decoding="async">
+        <img src="../assets/images/logos/flux%20one%20en%20negro_1.svg" alt="fluX One" class="logo-negro" decoding="async">
+      </a>
+      
+      <ul class="nav-menu">
+        <li class="dropdown mega-dropdown">
+          <a href="#">Productos <span>▾</span></a>
+          <div class="dropdown-menu mega-menu-panel">
+            <div class="mega-menu-content">
+              <div class="mega-menu-phrase">
+                <h3>INFRAESTRUCTURA DE NUEVA GENERACIÓN</h3>
+              </div>
+              <div class="mega-menu-divider"></div>
+              <div class="mega-menu-list-container">
+                <span class="mega-menu-subtitle">PRODUCTOS</span>
+                <ul class="mega-menu-links vertical-links">
+                  <li><a href="cobranza">Cobranza</a></li>
+                  <li><a href="dispersion">Dispersión</a></li>
+                  <li><a href="conciliacion">Conciliación</a></li>
+                  <li><a href="bi">Capacidades BI</a></li>
+                  <li><a href="#" style="pointer-events: none; opacity: 0.5;">Nexa (Pronto)</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li><a href="nosotros">Nosotros</a></li>
+        <li><a href="../developers">Desarrolladores</a></li>
+        <li class="dropdown mega-dropdown">
+          <a href="#">Recursos <span>▾</span></a>
+          <div class="dropdown-menu mega-menu-panel">
+            <div class="mega-menu-content">
+              <div class="mega-menu-phrase">
+                <h3>CONOCIMIENTO Y SOPORTE</h3>
+              </div>
+              <div class="mega-menu-divider"></div>
+              <div class="mega-menu-list-container">
+                <span class="mega-menu-subtitle">RECURSOS</span>
+                <ul class="mega-menu-links vertical-links">
+                  <li><a href="blog">Blog</a></li>
+                  <li><a href="faq">Preguntas Frecuentes</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
+        
+        <!-- COUNTRY SELECTOR -->
+        <li class="country-selector dropdown">
+          <a href="#" id="current-country">
+            <img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/mx.svg" width="18" height="13" style="border-radius:2px;vertical-align:middle;display:inline-block;" alt="MX" id="current-flag-img" loading="lazy" decoding="async"> <span id="current-country-text">Méx</span> <span>▾</span>
+          </a>
+          <ul class="dropdown-menu" style="background: #000000; border: 1px solid rgba(255,255,255,0.08);">
+            <li><a href="../co/faq"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/co.svg" width="18" height="13" style="border-radius:2px;vertical-align:middle;display:inline-block;" alt="CO" loading="lazy" decoding="async"> Colombia</a></li>
+            <li><a href="faq"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/mx.svg" width="18" height="13" style="border-radius:2px;vertical-align:middle;display:inline-block;" alt="MX" loading="lazy" decoding="async"> México</a></li>
+          </ul>
+        </li>
+        
+        <!-- LANGUAGE SELECTOR -->
+        <li class="language-selector dropdown" style="margin-left: 8px;">
+          <a href="#" id="current-lang">
+            <span style="font-size: 0.875rem; font-weight: 500; color: var(--flux-gray-300); vertical-align: middle;">ES</span> <span>▾</span>
+          </a>
+          <ul class="dropdown-menu" style="background: #000000; min-width: 100px; border: 1px solid rgba(255,255,255,0.08);">
+            <li><a href="faq"><span style="font-size: 0.85rem;">Español</span></a></li>
+            <li><a href="../en/faq"><span style="font-size: 0.85rem;">English</span></a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-text hide-mobile" onclick="window.location.href='login'">Iniciar sesión</button>
+        <button class="btn-primary hide-mobile" onclick="openModal()">Comienza hoy</button>
+        
+        <!-- Hamburger Menu — 3 lines for proper X animation -->
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE OVERLAY MENU -->
+  <div class="mobile-menu-overlay" id="mobile-menu" role="dialog" aria-modal="true">
+    <div class="mobile-menu-drawer">
+      <div class="mobile-menu-header">
+        <a href="./" style="display: flex; align-items: center;"><img src="../assets/images/logos/xo%20banco.svg" alt="fluX One" class="mobile-drawer-logo" decoding="async"></a>
+        <button class="mobile-menu-close" onclick="toggleMenu()" aria-label="Cerrar menú">✕</button>
+      </div>
+      
+      <div class="menu-content" style="padding: 0; flex: 1; display: flex;">
+        <div class="menu-panels-container">
+          
+          <!-- PANEL 1: MAIN MENU -->
+          <div class="menu-panel panel-main" id="panel-main" style="padding: 32px;">
+            <nav class="mobile-nav">
+              <a href="./" class="mobile-link" onclick="toggleMenu()">Inicio</a>
+              <button class="drilldown-btn" onclick="openPanel('panel-productos')">
+                Productos <span class="drilldown-arrow">›</span>
+              </button>
+              <a href="nosotros.html" class="mobile-link" onclick="toggleMenu()">Nosotros</a>
+              <button class="drilldown-btn" onclick="openPanel('panel-recursos')">
+                Recursos <span class="drilldown-arrow">›</span>
+              </button>
+              <a href="../developers" class="mobile-link" onclick="toggleMenu()">Desarrolladores</a>
+              <a href="#contacto" class="mobile-link" onclick="toggleMenu()">Hablemos</a>
+            </nav>
+            
+            <div class="mobile-cta-group">
+              <a href="login" class="btn-text mobile-login-btn" style="text-decoration:none;" onclick="toggleMenu()">Iniciar sesión</a>
+              <a href="#" class="btn-primary mobile-signup-btn" style="text-decoration:none;" onclick="toggleMenu(); openModal();">Comienza hoy</a>
+            </div>
+            
+            <div class="menu-footer">
+                            <div class="menu-country">
+                <a href="../co/"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/co.svg" width="16" height="11" style="border-radius:1px;vertical-align:middle;margin-right:4px;" alt="CO"> CO</a>
+                <span class="divider">|</span>
+                <a href="./" class="active"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.11.0/flags/4x3/mx.svg" width="16" height="11" style="border-radius:1px;vertical-align:middle;margin-right:4px;" alt="MX"> MX</a>
+              </div>
+              <div class="menu-lang">
+                <a href="faq" class="active">ES</a>
+                <span class="divider">|</span>
+                <a href="../en/faq">EN</a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- PANEL 2: PRODUCTOS -->
+          <div class="menu-panel panel-sub" id="panel-productos" style="padding: 32px;">
+            <div class="panel-header">
+              <button class="back-btn" onclick="closePanel('panel-productos')">‹ Volver</button>
+              <div class="panel-title">Productos</div>
+            </div>
+            <nav class="mobile-nav">
+              <a href="cobranza" class="mobile-link" onclick="toggleMenu()">Cobranza Inteligente</a>
+              <a href="dispersion" class="mobile-link" onclick="toggleMenu()">Dispersión Automática</a>
+              <a href="conciliacion" class="mobile-link" onclick="toggleMenu()">Conciliación en tiempo real</a>
+              <a href="bi" class="mobile-link" onclick="toggleMenu()">Capacidades BI</a>
+              <a href="#" class="mobile-link" style="pointer-events: none; opacity: 0.5;" onclick="toggleMenu()">Nexa (Pronto)</a>
+            </nav>
+          </div>
+
+          <!-- PANEL 3: RECURSOS -->
+          <div class="menu-panel panel-sub" id="panel-recursos" style="padding: 32px;">
+            <div class="panel-header">
+              <button class="back-btn" onclick="closePanel('panel-recursos')">‹ Volver</button>
+              <div class="panel-title">Recursos</div>
+            </div>
+            <nav class="mobile-nav">
+              <a href="blog" class="mobile-link" onclick="toggleMenu()">Blog</a>
+              <a href="faq" class="mobile-link" onclick="toggleMenu()">Preguntas Frecuentes</a>
+            </nav>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="lg-hero">
+    <div class="lg-logo-wrap" aria-hidden="true"><img class="lg-logo" src="../assets/images/logos/flux%20one%20en%20blanco_1.svg" alt=""></div>
+    <h1 class="lg-word"><span class="sr-only">fluX One </span>Legal</h1>
+    <p>Aquí encuentras los términos y avisos que aplican al sitio, la plataforma y los servicios de fluX One en México.</p>
+    <nav class="lg-switch mx-on" aria-label="País"><span class="lg-switch-pill" aria-hidden="true"></span><a class="" href="../co/legal"><img src="https://flagcdn.com/w40/co.png" alt="">Colombia</a><a class="on" href="../mx/legal"><img src="https://flagcdn.com/w40/mx.png" alt="">México</a></nav>
+  </header>
+  <hr class="lg-divider">
+  <section class="lg-wrap">
+    <aside class="lg-nav"><h4>Términos</h4><ul><li><a class="on" href="terminos">Términos y Condiciones</a></li></ul><h4>Privacidad y datos</h4><ul><li><a href="aviso-privacidad">Aviso de Privacidad Integral</a></li></ul><h4>Sobre nosotros</h4><ul><li><a href="aviso-legal">Aviso legal e identidad del operador</a></li></ul></aside>
+    <article class="lg-doc">
+      <h2 class="lg-title" style="margin-top:0">Términos y Condiciones</h2>
+      <p class="lg-meta">Trueque Digital, S.A. de C.V. · Última actualización: 23 de septiembre de 2026</p>
+<h2 id="aviso-importante">Aviso importante</h2>
+<p>fluX One es la marca y la plataforma tecnológica operada en México por Trueque Digital, S.A. de C.V. (“Trueque”). En estos Términos, las referencias a fluX One describen la Plataforma, sus módulos e interfaces, y toda obligación atribuida a fluX One se entiende asumida por Trueque. Trueque presta servicios tecnológicos de integración, transmisión de información e Instrucciones, automatización, conciliación, reportería y analítica. Por virtud de los Servicios, Trueque no actúa como banco, institución de fondos de pago electrónico, transmisor de dinero, adquirente, agregador, participante directo o indirecto del SPEI ni custodio de recursos. Trueque no recibe, mantiene, administra ni dispone de recursos de Clientes, Pagadores o Beneficiarios, salvo el cobro de sus propias contraprestaciones. Las funciones financieras corresponden a los Proveedores Financieros Integrados y las funciones tecnológicas de terceros a los Proveedores Tecnológicos Integrados, cada uno conforme a sus contratos, autorizaciones y ámbito de control.</p>
+<p>Estos Términos y Condiciones regulan el acceso y uso del sitio web www.fluxone.com.mx, de fluX One y de los Servicios Tecnológicos que Trueque presta en México. Las condiciones particulares de cada relación comercial se complementan con el Acuerdo Comercial, la Especificación de Servicio, los anexos de datos y seguridad y los niveles de servicio que resulten aplicables.</p>
+<p>La navegación del Sitio, el envío de un formulario, la solicitud de una demostración o el acceso a un ambiente de prueba no activan un Servicio, no constituyen afiliación a una red de pagos y no obligan a Trueque ni a un Proveedor Integrado a aceptar, autorizar, procesar o liquidar una Operación. La contratación requiere una aceptación afirmativa y comprobable del instrumento aplicable.</p>
+
+<h2 id="1-identidad-objeto-y-ámbito">1. Identidad, objeto y ámbito</h2>
+<p>Trueque Digital, S.A. de C.V. opera en México la marca y plataforma tecnológica fluX One. En estos Términos se le denomina “Trueque”. fluX One no es una persona jurídica distinta de Trueque; la denominación se utiliza para identificar la Plataforma, sus módulos y la experiencia tecnológica ofrecida por Trueque.</p>
+<p>Estos Términos aplican al Sitio, a fluX One y a los Servicios prestados en México. No regulan servicios ofrecidos en otros países ni implican que una funcionalidad, proveedor, medio de pago o referencia de otra jurisdicción se encuentre disponible en México. Cada funcionalidad sólo estará disponible cuando conste en el Acuerdo Comercial o la Especificación de Servicio y haya sido habilitada para producción.</p>
+<p>El Sitio y fluX One están dirigidos principalmente a personas morales, personas físicas con actividad empresarial y profesionales que actúan con fines relacionados con su negocio. Los Pagadores y Beneficiarios pueden interactuar con determinadas interfaces por cuenta de un Cliente, sin adquirir por ello el carácter de Cliente ni trasladar a Trueque la relación subyacente. Cuando una persona contrate directamente con Trueque como destinataria final y tenga el carácter de Consumidor, conservará todos los derechos que le reconozcan la Ley Federal de Protección al Consumidor y las demás disposiciones aplicables.</p>
+
+<h2 id="2-definiciones">2. Definiciones</h2>
+<p>a) <strong>“Acuerdo Comercial”</strong> significa el contrato marco de servicios, contrato de RSC, propuesta aceptada u otro instrumento celebrado entre Trueque y el Cliente que establece las condiciones generales de su relación comercial.</p>
+<p>b) <strong>“Beneficiario”</strong> significa la persona a cuya cuenta un Proveedor Financiero Integrado debe acreditar recursos conforme a una Instrucción autorizada.</p>
+<p>c) <strong>“Cliente”</strong> significa la persona física o moral que contrata Servicios Tecnológicos con Trueque y que, cuando resulte necesario para una Operación, celebra y mantiene directamente los contratos, cuentas, afiliaciones o mandatos requeridos con los Proveedores Integrados.</p>
+<p>d) <strong>“Consumidor”</strong> significa la persona física o moral que adquiera, realice o disfrute como destinataria final un bien o servicio, en los supuestos y con el alcance reconocidos por la legislación de protección al consumidor aplicable.</p>
+<p>e) <strong>“Especificación de Servicio”</strong> significa la orden de servicio, adenda, anexo o documento aceptado por Trueque y el Cliente que identifica el módulo o integración contratado, su alcance, Proveedores Integrados, precio, flujos de datos, dependencias, niveles de servicio, criterios de aceptación y fecha de activación productiva.</p>
+<p>f) <strong>“Instrucción”</strong> significa la orden, archivo, mensaje, parámetro o conjunto de datos que un Cliente, Usuario Autorizado o Pagador transmite mediante fluX One para su validación tecnológica y, cuando corresponda, su envío al Proveedor Integrado. Una Instrucción no acredita por sí misma que la Operación haya sido autorizada, aceptada o liquidada.</p>
+<p>g) <strong>“Operación”</strong> significa el pago, cobro, devolución, reembolso, dispersión u otra transacción financiera cuya Instrucción se canaliza mediante fluX One y cuyo procesamiento y resultado corresponden al Proveedor Financiero Integrado. Las consultas, validaciones, conciliaciones, reportes, mensajes y demás eventos tecnológicos no constituyen por sí solos una Operación financiera.</p>
+<p>h) <strong>“Pagador”</strong> significa la persona que realiza o autoriza un pago relacionado con bienes, servicios, créditos, facturas u obligaciones administradas por un Cliente.</p>
+<p>i) <strong>“fluX One” o la “Plataforma”</strong> significa los portales, APIs, interfaces, tableros, conectores, agentes, módulos de integración y demás componentes tecnológicos operados por Trueque o puestos a su disposición por Proveedores Tecnológicos Integrados.</p>
+<p>j) <strong>“Proveedor Financiero Integrado”</strong> significa el banco, institución financiera, participante o participante indirecto de un sistema de pagos, adquirente, agregador, facilitador u otra entidad legalmente habilitada que, conforme a su propio contrato con el Cliente o con otro participante, sea responsable de autorizar, procesar, compensar, liquidar, custodiar, devolver o gestionar Operaciones financieras.</p>
+<p>k) <strong>“Proveedor Tecnológico Integrado”</strong> significa el procesador, gateway, proveedor de tokenización, mensajería, nube, conectividad, seguridad u otra infraestructura tecnológica de tercero conectada a fluX One.</p>
+<p>l) <strong>“Proveedor Integrado”</strong> significa indistintamente, un Proveedor Financiero Integrado o un Proveedor Tecnológico Integrado, según la función de que se trate.</p>
+<p>m) <strong>“Servicios Tecnológicos” o “Servicios”</strong> significa los servicios de integración, recepción y transmisión tecnológica de información e Instrucciones, orquestación, conciliación, reportería, analítica, automatización, soporte y demás funcionalidades expresamente contratadas. Los Servicios no comprenden la recepción o custodia de recursos ni la ejecución de actividades financieras reservadas.</p>
+<p>n) <strong>“Sitio”</strong> significa www.fluxone.com.mx y sus páginas, subdominios y documentación pública destinada a México.</p>
+<p>o) <strong>“Usuario Autorizado”</strong> significa la persona designada por el Cliente para acceder a fluX One, configurar funcionalidades, consultar información o transmitir Instrucciones dentro de los permisos asignados.</p>
+
+<h2 id="3-aceptación-y-estructura-contractual">3. Aceptación y estructura contractual</h2>
+<p>El acceso al Sitio sujeta a la persona usuaria únicamente a las reglas de navegación, seguridad, propiedad intelectual y uso lícito que correspondan. La contratación de un Servicio requiere una manifestación afirmativa y comprobable de aceptación. La navegación, el silencio, una demostración, la recepción de credenciales de prueba o el uso de documentación técnica no equivalen a contratar un Servicio ni a aceptar cargos.</p>
+<p>Quien acepte un Acuerdo Comercial o una Especificación de Servicio en nombre de una organización declara contar con facultades suficientes para obligarla. Trueque podrá solicitar evidencia razonable de dichas facultades.</p>
+<p>Los Servicios se rigen por el Acuerdo Comercial, la Especificación de Servicio, los anexos de datos y seguridad, los niveles de servicio aceptados, estos Términos y la documentación técnica aplicable. En caso de contradicción, el Acuerdo Comercial prevalece respecto de las condiciones jurídicas generales y la Especificación de Servicio respecto del módulo, alcance, precio, criterios de aceptación y niveles de servicio que identifique expresamente. La documentación técnica describe la operación del Servicio, pero no modifica la distribución de responsabilidades ni el carácter tecnológico de Trueque salvo acuerdo expreso de representantes autorizados.</p>
+<p>Estos Términos complementan la información comercial y no pueden contradecir, ocultar o dejar sin efecto una condición material ofrecida de forma clara al Cliente o al Consumidor. Cuando exista una contradicción con una norma imperativa o con un derecho irrenunciable del Consumidor, prevalece la disposición legal aplicable.</p>
+
+<h2 id="4-naturaleza-tecnológica-de-trueque">4. Naturaleza tecnológica de Trueque</h2>
+<p>A través de fluX One, Trueque conecta sistemas, recibe y transmite información e Instrucciones, consulta resultados, automatiza procesos, concilia información y genera analítica. Trueque no abre cuentas bancarias o de fondos de pago electrónico, no emite saldos monetarios propios, no recibe recursos para entregarlos posteriormente a un Beneficiario y no se convierte en deudor de los montos mostrados en fluX One.</p>
+<p>La afiliación de comercios, autorización, procesamiento financiero, compensación, liquidación, custodia, devolución, reembolso y gestión de contracargos corresponden al Proveedor Financiero Integrado y, respecto de la relación subyacente, al Cliente. Trueque puede recibir y transmitir datos o archivos por cuenta del Cliente como canal tecnológico, pero no ejecuta débitos, créditos o liquidaciones ni valida por ese solo hecho la legitimidad de la Operación.</p>
+<p>Las referencias a SPEI, tarjetas, marcas de aceptación, Banco de México, CNBV u otros esquemas y autoridades describen integraciones, sistemas o marcos utilizados por Proveedores Integrados. No implican que Trueque actúe, por virtud de estos Servicios, como participante del SPEI, institución financiera, adquirente, agregador o entidad supervisada directamente por la CNBV, ni que actúe en nombre o con patrocinio de Banco de México.</p>
+<p>Cualquier saldo, posición, cuenta virtual, subregistro o movimiento mostrado por fluX One tiene carácter informativo y refleja datos recibidos del Cliente o de un Proveedor Integrado. No constituye dinero electrónico, depósito, cuenta bancaria, recurso custodiado por Trueque ni derecho de cobro contra Trueque.</p>
+
+<h2 id="5-información-pública-publicidad-y-demostraciones">5. Información pública, publicidad y demostraciones</h2>
+<p>El Sitio presenta las capacidades generales y casos de uso de fluX One. Las pantallas, simulaciones o demostraciones que no correspondan a una funcionalidad productiva se identifican como tales. Las cifras, tiempos, porcentajes, ahorros, predicciones, certificaciones y resultados se entienden dentro del contexto, periodo, metodología, proveedor y condiciones expresamente indicados. Las condiciones concretas ofrecidas de manera clara por Trueque se respetan y no pueden ser neutralizadas por estos Términos.</p>
+<p>Trueque se obliga a publicar información y publicidad veraz, comprobable, clara y congruente con las funcionalidades efectivamente disponibles. Trueque mantiene respaldo documental de las afirmaciones objetivas que difunde y presenta de forma clara y oportuna las restricciones, dependencias de terceros, límites, plazos y condiciones que puedan modificar la decisión del Cliente o Consumidor. Estos Términos no corrigen ni neutralizan una promesa publicitaria que, por sí misma, resulte inexacta o incompleta.</p>
+<p>Las funcionalidades identificadas como “próximamente”, “en desarrollo”, “beta”, “piloto” o mediante expresiones equivalentes no están disponibles para producción hasta que consten en la Especificación de Servicio y Trueque confirme por escrito su activación. La disponibilidad de cada medio de pago depende del Proveedor Integrado, contrato, moneda, sector, evaluación de riesgo y habilitación técnica aplicables.</p>
+<p>Cuando Trueque publique una promoción dirigida a Consumidores, la publicación identifica sus condiciones, vigencia o volumen disponible, restricciones y mecánica. Ninguna promoción o afirmación pública autoriza cargos, renovaciones o Servicios adicionales que no hayan sido aceptados expresamente.</p>
+
+<h2 id="6-contratación-y-activación-de-servicios">6. Contratación y activación de Servicios</h2>
+<p>El Cliente contrata los Servicios mediante un Acuerdo Comercial. Cada módulo, integración o ampliación material de alcance se documenta en una Especificación de Servicio que identifica, al menos, la funcionalidad, los Proveedores Integrados, el precio, los flujos de datos, los criterios de aceptación, los niveles de servicio y la fecha de producción. Ningún módulo, cargo o volumen mínimo se considera aceptado únicamente por aparecer en el Sitio, en una demostración o en documentación general.</p>
+<p>La activación de un Servicio relacionado con pagos requiere, según corresponda, que el Cliente haya celebrado el contrato o afiliación directa con el Proveedor Financiero Integrado, que se encuentren disponibles las cuentas, credenciales y ambientes necesarios, que concluyan las pruebas de aceptación y que Trueque confirme por escrito el paso a producción. Trueque no habilita Operaciones reales antes de cumplir dichas condiciones ni garantiza que un Proveedor Integrado acepte al Cliente o mantenga indefinidamente una integración.</p>
+<p>Si Trueque habilita la contratación directa de un Servicio con un Consumidor, antes de la aceptación pone a su disposición su identidad y domicilio, las características esenciales del Servicio, el precio total con impuestos y cargos inevitables, la duración, restricciones, forma de pago, condiciones de renovación y cancelación y canales de aclaración. Trueque conserva evidencia de la aceptación y entrega o pone a disposición una copia de las condiciones aplicables.</p>
+<p>El envío de formularios del Sitio únicamente genera una solicitud de contacto, información o demostración. Los ambientes de prueba, credenciales de prueba y datos simulados no autorizan Operaciones reales, no constituyen aceptación productiva y no generan cargos distintos de los expresamente pactados por escrito.</p>
+
+<h2 id="7-cuentas-usuarios-e-instrucciones">7. Cuentas, usuarios e instrucciones</h2>
+<p>El Cliente deberá designar Usuarios Autorizados, asignarles permisos proporcionales a sus funciones y mantener actualizada su relación de accesos. El Cliente responde por las actuaciones realizadas con sus credenciales, claves API, certificados, tokens o dispositivos, salvo que haya notificado oportunamente su vulneración o uso no autorizado y la actuación derive de una falla de seguridad bajo control de Trueque.</p>
+<p>Las credenciales son personales y no deberán compartirse. El Cliente utilizará autenticación reforzada cuando esté disponible, protegerá sus llaves y secretos, verificará los dominios y endpoints utilizados y notificará de inmediato cualquier acceso o Instrucción no reconocida.</p>
+<p>Trueque aplica a las Instrucciones únicamente las validaciones tecnológicas acordadas y las transmite por los canales habilitados. El Cliente es responsable de verificar su autorización, montos, Beneficiarios, referencias, duplicidades y fechas antes del envío. Trueque no modifica Beneficiarios o montos salvo Instrucción expresa y trazable del Cliente. La recepción o validación técnica de una Instrucción no significa que el Proveedor Financiero Integrado la haya aceptado o ejecutado.</p>
+
+<h2 id="8-cobranza-y-aceptación-de-pagos">8. Cobranza y aceptación de pagos</h2>
+<p>A través de fluX One, Trueque permite al Cliente presentar adeudos, generar referencias o ligas, recibir archivos o Instrucciones, canalizarlos al Proveedor Integrado, mostrar los estados recibidos y conciliar resultados. El Cliente conserva la relación jurídica sobre el bien, servicio, factura o adeudo subyacente y, cuando se requiera afiliación o contratación financiera, celebra directamente el contrato correspondiente. El Proveedor Financiero Integrado acepta el medio de pago y autoriza, procesa, compensa y liquida la Operación conforme a su propio contrato. Los recursos se acreditan en la cuenta determinada bajo dicho contrato y no son recibidos por Trueque por cuenta del Cliente.</p>
+<p>Trueque no garantiza que una Instrucción sea autorizada ni que un pago sea irrevocable. Una confirmación de recepción, envío, validación o procesamiento inicial mostrada por fluX One no equivale a liquidación final. El estado confirmado por el Proveedor Financiero Integrado determina el resultado financiero de la Operación.</p>
+<p>Cuando una Operación se relacione con bienes, servicios, facturas o adeudos del Cliente, éste es responsable de su oferta, existencia, importe, calidad, entrega, facturación, impuestos, garantías, devoluciones y atención de reclamaciones. Trueque responde por las obligaciones tecnológicas que haya asumido directamente y que se encuentren bajo su control.</p>
+
+<h2 id="9-dispersión-y-procesamiento-de-archivos">9. Dispersión y procesamiento de archivos</h2>
+<p>Los módulos de dispersión permiten al Cliente preparar y transmitir Instrucciones de pago con cargo a una cuenta o recursos mantenidos a nombre del Cliente con un Proveedor Financiero Integrado. Los recursos no pasan por cuentas de Trueque; Trueque no fondea, concentra, compensa ni distribuye recursos de Clientes.</p>
+<p>Cuando el Servicio contemple archivos o lotes, el Cliente genera y autoriza el archivo y lo carga mediante el canal habilitado, incluido SFTP o API. Trueque recibe el archivo en su calidad de canal tecnológico, aplica las validaciones de formato, cifrado, integridad y duplicidad expresamente acordadas y lo transmite al Proveedor Financiero Integrado. Dicho proveedor ejecuta los débitos y créditos y determina rechazos, devoluciones, horarios, límites y liquidación. Trueque no incorpora ni modifica Beneficiarios, cuentas o montos salvo Instrucción expresa y trazable del Cliente.</p>
+<p>La expresión “24/7” describe la disponibilidad potencial de determinados canales y no elimina límites de operación, mantenimiento, validaciones, suficiencia de fondos, controles antifraude, reglas del Proveedor Financiero Integrado o contingencias del sistema de pagos. Trueque no garantiza liquidación instantánea ni ausencia de rechazos, salvo el nivel de servicio que haya aceptado expresamente respecto de sus propios componentes tecnológicos.</p>
+
+<h2 id="10-tarjetas-tokenización-y-cargos-recurrentes">10. Tarjetas, tokenización y cargos recurrentes</h2>
+<p>Los flujos de tarjeta habilitados mediante fluX One se configuran para que la captura, tokenización y transmisión de los datos se realicen en componentes seguros del adquirente, procesador, gateway o Proveedor Tecnológico Integrado correspondiente. Salvo que una Especificación de Servicio describa expresamente un flujo distinto y acredite el cumplimiento PCI DSS aplicable, Trueque recibe únicamente tokens, estados y datos enmascarados, no almacena el número completo de tarjeta y en ningún caso conserva el código de seguridad después de la autorización.</p>
+<p>La tokenización sustituye determinados datos por un identificador técnico, pero no constituye por sí misma autorización para realizar cargos. El Cliente obtiene y conserva el consentimiento válido del titular para cada modalidad, incluidos los cargos recurrentes, pagos en un clic y reintentos, y limita cada cargo al alcance de la autorización recibida.</p>
+<p>Cuando el cargo recurrente corresponda a bienes o servicios del Cliente, éste informa antes de contratar la periodicidad, monto y fecha de cobro, obtiene el consentimiento expreso e informado, envía el aviso de renovación automática con al menos cinco días naturales de anticipación y permite su cancelación inmediata y sin penalización cuando la relación esté sujeta a la Ley Federal de Protección al Consumidor. Trueque configura y transmite los cargos únicamente conforme a las Instrucciones y autorizaciones que el Cliente declare haber obtenido y proporciona los mecanismos tecnológicos contratados que se encuentren bajo su control.</p>
+<p>Cuando Trueque contrate directamente con un Consumidor un Servicio sujeto a cobro recurrente, Trueque informa de forma clara y destacada la periodicidad, monto y fecha de cobro, obtiene el consentimiento expreso e informado, notifica cualquier renovación automática al menos con cinco días naturales de anticipación y permite la cancelación inmediata y sin penalización conforme a la legislación aplicable.</p>
+<p>El Cliente, los Usuarios Autorizados y los Pagadores no deben enviar números completos de tarjeta, códigos de seguridad o credenciales bancarias mediante correo, chats, WhatsApp, formularios abiertos o campos de soporte de Trueque.</p>
+
+<h2 id="11-estados-devoluciones-y-contracargos">11. Estados, devoluciones y contracargos</h2>
+<p>El Cliente revisa los estados de las Operaciones y no entrega bienes, libera servicios o reconoce pagos definitivos únicamente con base en una pantalla o mensaje preliminar. Los estados pueden cambiar por rechazo, devolución, reverso, contracargo, inconsistencia, fraude, error operativo o instrucción del Proveedor Financiero Integrado.</p>
+<p>Las reglas, plazos, reservas, evidencias y decisiones sobre reembolsos y contracargos son los previstos en el contrato directo del Cliente con el adquirente o Proveedor Financiero Integrado. Trueque puede facilitar la transmisión de información o evidencia, pero no administra ni decide el contracargo y no garantiza su resultado.</p>
+<p>El Cliente conserva la evidencia del consentimiento, autenticación, entrega del bien o prestación del servicio y atiende oportunamente las solicitudes de información. Trueque no asume el monto de un contracargo, reserva o penalidad salvo cuando derive directamente de un incumplimiento comprobado de una obligación tecnológica a su cargo.</p>
+
+<h2 id="12-conciliación-reportes-y-registros">12. Conciliación, reportes y registros</h2>
+<p>Los módulos de conciliación de fluX One cruzan información proveniente de bancos, Proveedores Integrados, ERP, facturación y registros del Cliente conforme a las reglas configuradas. Los resultados son herramientas auxiliares y pueden existir excepciones, partidas no identificadas, retrasos de información o diferencias que requieran revisión humana.</p>
+<p>Los reportes, expedientes, tableros y registros de fluX One no constituyen por sí mismos estados de cuenta bancarios, libros contables oficiales, dictámenes de auditoría, certificaciones fiscales ni confirmaciones de cumplimiento ante el SAT. El Cliente conserva la responsabilidad de revisar, registrar y declarar sus Operaciones conforme a la normativa aplicable.</p>
+<p>fluX One conserva, dentro de los plazos aplicables, la trazabilidad de altas, modificaciones, reversos y correcciones. La referencia a un registro “inmutable” o equivalente significa conservación de evidencia histórica y no impide corregir un dato erróneo mediante un nuevo registro o anotación.</p>
+
+<h2 id="13-analítica-inteligencia-artificial-y-nexa">13. Analítica, inteligencia artificial y Nexa</h2>
+<p>Las capacidades de inteligencia de negocio, modelos predictivos, scoring, alertas y agentes de inteligencia artificial se habilitan únicamente cuando constan en la Especificación de Servicio y generan estimaciones o recomendaciones con base en los datos disponibles. No garantizan cobro, reducción de mora, comportamiento futuro, exactitud absoluta ni un resultado financiero determinado.</p>
+<p>El Cliente evalúa la calidad de sus datos y revisa los resultados antes de adoptar decisiones que afecten derechos, acceso a servicios, crédito, cobranza o relaciones con personas. No utilizará una inferencia automatizada como único fundamento de una decisión con efectos jurídicos o equivalentes cuando la ley requiera información adicional o intervención humana. Trueque no opera como sociedad de información crediticia.</p>
+<p>Nexa y otros agentes habilitados en fluX One pueden presentar información, enviar recordatorios, responder preguntas, preparar una Instrucción o dirigir al usuario al flujo de pago. No disponen autónomamente de recursos. La ejecución de una Operación requiere la autorización del Pagador o Usuario Autorizado y la autenticación aplicable ante el Proveedor Financiero Integrado, salvo los cargos recurrentes válidamente autorizados dentro de sus parámetros.</p>
+<p>El Cliente configura los mensajes de cobranza de manera lícita, veraz y respetuosa, evita hostigamiento, suplantación, afirmaciones engañosas o divulgación indebida de adeudos y mantiene un canal para aclaraciones y atención humana. Trueque puede suspender mensajes o flujos que razonablemente contravengan estas obligaciones.</p>
+
+<h2 id="14-validación-de-cuentas-y-comprobantes">14. Validación de cuentas y comprobantes</h2>
+<p>Las funcionalidades de validación de cuenta, transferencia de importe mínimo, consulta de estados o recuperación de comprobantes confirman únicamente los datos técnicos, operatividad, coincidencias o información devuelta por el Proveedor Integrado. No constituyen prueba concluyente de identidad civil, propiedad jurídica de una cuenta, capacidad, representación ni sustituyen los procedimientos de conocimiento del cliente que correspondan.</p>
+<p>Un Comprobante Electrónico de Pago acredita la información y el estado reportados en el SPEI conforme a los datos proporcionados por las instituciones participantes. No sustituye la revisión del Cliente ni convierte a Trueque en certificador de identidad, titularidad o legitimidad de la Operación.</p>
+
+<h2 id="15-obligaciones-del-cliente">15. Obligaciones del Cliente</h2>
+<p>El Cliente utiliza los Servicios de conformidad con la ley, su Acuerdo Comercial, las reglas de los Proveedores Integrados y estos Términos. Las obligaciones del Cliente no liberan a Trueque de sus propias obligaciones contractuales o legales. En particular, el Cliente se obliga a lo siguiente.</p>
+<p>a) Contar con las autorizaciones, licencias, registros, contratos y facultades necesarios para su actividad, para ofrecer sus bienes o servicios y para transmitir cada Instrucción.</p>
+<p>b) Proporcionar información completa y razonablemente exacta, mantenerla actualizada y verificar datos de Pagadores, Beneficiarios, facturas, cuentas y Operaciones.</p>
+<p>c) Mantener fondos suficientes, cumplir límites y controles, obtener las aprobaciones internas necesarias y administrar sus Usuarios Autorizados.</p>
+<p>d) Informar a Pagadores, Beneficiarios y Consumidores quién vende, cobra y atiende la relación subyacente, así como identificar al Proveedor Financiero Integrado cuando corresponda. El Cliente no presentará a Trueque o a fluX One como banco, institución financiera, adquirente, participante SPEI, custodio o entidad supervisada por el solo hecho de integrar servicios de terceros.</p>
+<p>e) Obtener y conservar los avisos, consentimientos, mandatos y autorizaciones verificables necesarios para tratar datos, enviar comunicaciones, realizar cargos, transmitir archivos o iniciar pagos.</p>
+<p>f) Atender las reclamaciones sobre sus bienes, servicios, facturas, adeudos, cobros, devoluciones, impuestos, garantías y cumplimiento sectorial.</p>
+<p>g) Conservar evidencia suficiente de las Operaciones y colaborar razonablemente en investigaciones de fraude, seguridad, contracargos y requerimientos de autoridades o Proveedores Integrados.</p>
+<p>h) No reproducir logos, certificaciones, estadísticas, afirmaciones o materiales de Trueque o de terceros fuera del alcance autorizado ni presentar resultados estimados como garantías.</p>
+<p>i) Abstenerse de instruir a Trueque para que reciba, mantenga, administre o entregue recursos de terceros, abra saldos monetarios propios del Cliente o realice una actividad financiera reservada que no forme parte de los Servicios Tecnológicos.</p>
+
+<h2 id="16-relación-con-pagadores-beneficiarios-y-consumidores">16. Relación con Pagadores, Beneficiarios y Consumidores</h2>
+<p>Salvo que se indique expresamente otra cosa, Trueque no es vendedor, prestador del bien o servicio subyacente, acreedor, patrón, asegurador, fiduciario, emisor de factura, adquirente ni institución financiera del Pagador o Beneficiario. El Cliente es responsable de explicar la naturaleza de la obligación, importe, concepto, medios disponibles y canales de aclaración.</p>
+<p>Cuando Trueque habilite mediante fluX One una interfaz de pago o comunicación por cuenta del Cliente, la interfaz identifica de forma comprensible al Cliente como vendedor, prestador o acreedor de la relación subyacente, a Trueque como proveedor tecnológico y, cuando resulte pertinente, al Proveedor Financiero Integrado responsable de la Operación. El uso de la interfaz no crea entre Trueque y el Pagador una relación de consumo respecto del bien, servicio o adeudo subyacente.</p>
+<p>Los Pagadores, Beneficiarios y Consumidores dirigen al Cliente las reclamaciones relacionadas con la existencia del adeudo, precio, entrega, calidad, cancelación, devolución o garantía. Las reclamaciones sobre la Operación financiera se dirigen también al Proveedor Financiero Integrado correspondiente. Trueque atiende las cuestiones relacionadas con los componentes tecnológicos bajo su control y orienta a la persona sobre el canal competente.</p>
+<p>Cuando Trueque contrate directamente un Servicio con un Consumidor, Trueque tendrá el carácter y las obligaciones que legalmente le correspondan respecto de ese Servicio. Ninguna referencia al Cliente o a un Proveedor Integrado excluirá la responsabilidad propia de Trueque ni implicará renuncia a derechos irrenunciables.</p>
+
+<h2 id="17-usos-y-actividades-prohibidos">17. Usos y actividades prohibidos</h2>
+<p>No podrán utilizarse el Sitio, la Plataforma o los Servicios para actividades ilícitas, fraudulentas, engañosas o no autorizadas. De manera enunciativa, se prohíbe lo siguiente.</p>
+<p>a) Transmitir Instrucciones sin autorización, alterar Beneficiarios, duplicar Operaciones, encubrir el origen o destino de recursos o eludir controles de seguridad y cumplimiento.</p>
+<p>b) Procesar pagos relacionados con bienes, servicios o actividades prohibidos por la ley, las marcas, el Proveedor Integrado o la Especificación de Servicio.</p>
+<p>c) Realizar suplantación, fraude, lavado de dinero, financiamiento al terrorismo, corrupción, cobro abusivo o violación de sanciones y listas restrictivas aplicables.</p>
+<p>d) Introducir malware, vulnerar accesos, realizar pruebas no autorizadas, extraer datos masivamente, exceder límites técnicos, interferir con la Plataforma o intentar obtener código fuente o secretos comerciales.</p>
+<p>e) Compartir credenciales, utilizar datos personales sin base jurídica, enviar datos de tarjeta en canales no habilitados o utilizar tokens fuera del alcance autorizado.</p>
+<p>f) Presentarse frente a terceros como representante de Trueque o de un Proveedor Integrado o atribuirse autorizaciones, supervisión, certificaciones o funciones que no correspondan.</p>
+
+<h2 id="18-proveedores-financieros-y-tecnológicos-integrados">18. Proveedores Financieros y Tecnológicos Integrados</h2>
+<p>Los Proveedores Integrados son terceros independientes y pueden imponer contratos, evaluaciones, comisiones, límites, horarios, políticas de riesgo, reglas de aceptación, documentación y requisitos propios. El Cliente celebra y mantiene vigentes los contratos que resulten necesarios para las funciones financieras que no presta Trueque.</p>
+<p>Los Proveedores Financieros Integrados controlan las decisiones de afiliación, autorización, bloqueo, liquidación, devolución, contracargo o cierre de cuenta que les correspondan. Los Proveedores Tecnológicos Integrados controlan los componentes, redes y servicios que se encuentren bajo su ámbito. Trueque continúa siendo responsable frente al Cliente por las obligaciones tecnológicas que asuma en el Acuerdo Comercial y por la integración de los componentes bajo su control, sin asumir por ello las funciones financieras del tercero.</p>
+<p>La integración, nombre, marca o logotipo de un tercero no implica patrocinio, garantía o recomendación general. Las certificaciones y autorizaciones de un tercero cubren exclusivamente a la entidad, servicio, versión, infraestructura y periodo identificados en la documentación correspondiente.</p>
+
+<h2 id="19-precios-facturación-e-impuestos">19. Precios, facturación e impuestos</h2>
+<p>La navegación del Sitio, el envío de formularios y la solicitud de una demostración no generan cargo. Los precios de los Servicios, configuración, suscripciones, consumo, mensajes, Operaciones y servicios adicionales constan en el Acuerdo Comercial o la Especificación de Servicio y se comunican antes de la activación.</p>
+<p>En relaciones entre empresas, salvo indicación expresa, los precios no incluyen IVA ni cargos de bancos, adquirentes, facilitadores, marcas, redes, Proveedores Integrados o terceros. El Cliente será responsable de los impuestos, retenciones y obligaciones fiscales que le correspondan.</p>
+<p>Cuando Trueque ofrezca directamente un Servicio a un Consumidor, muestra de forma notoria y visible el monto total a pagar, incluidos impuestos, comisiones y cualquier cargo inevitable. Trueque no aplica cargos adicionales, Servicios no solicitados o renovaciones sin el consentimiento previo legalmente exigible.</p>
+<p>Trueque no impone retroactivamente un precio o cargo no aceptado. Los cambios para periodos futuros se comunican conforme al Acuerdo Comercial y, en relaciones de consumo, requieren la información y consentimiento exigidos por la ley. Trueque emite el comprobante correspondiente cuando legalmente proceda.</p>
+
+<h2 id="20-datos-personales-confidencialidad-y-seguridad">20. Datos personales, confidencialidad y seguridad</h2>
+<p>El tratamiento de datos personales realizado por Trueque se rige por el <a href="aviso-privacidad">Aviso de Privacidad</a> publicado en el Sitio y por los anexos aplicables. Trueque actúa como responsable respecto de los datos necesarios para cuentas, seguridad, soporte, facturación y su propia relación comercial, y como encargado respecto de los datos que procesa exclusivamente por instrucciones documentadas del Cliente.</p>
+<p>El Cliente declara que cuenta con una base jurídica válida para proporcionar datos a Trueque y a los Proveedores Integrados, que ha puesto a disposición los avisos correspondientes y que obtendrá los consentimientos necesarios. El Cliente no deberá instruir tratamientos incompatibles con la ley o con los avisos informados.</p>
+<p>Trueque aplica medidas administrativas, técnicas y físicas razonables dentro de su ámbito de control y notifica los incidentes conforme al Acuerdo Comercial, los anexos aplicables y la ley. Las obligaciones específicas sobre cooperación, ubicación, conservación y eliminación de información se establecen en dichos instrumentos.</p>
+<p>Cada parte protegerá la información confidencial que reciba y la utilizará únicamente para ejecutar la relación. Esta obligación no aplica a información pública, previamente conocida de manera legítima, recibida lícitamente de un tercero o cuya divulgación sea requerida por autoridad, en cuyo caso se notificará cuando la ley lo permita.</p>
+<p>Las comunicaciones comerciales dirigidas a Consumidores deberán identificar al remitente y ofrecer un mecanismo efectivo para dejar de recibirlas. La aceptación de publicidad no será condición para contratar cuando el envío comercial no sea necesario para prestar el Servicio.</p>
+
+<h2 id="21-propiedad-intelectual-y-marcas">21. Propiedad intelectual y marcas</h2>
+<p>Trueque y sus licenciantes conservan la titularidad de la Plataforma, software, APIs, diseños, documentación, modelos, marcas, bases de datos, configuraciones generales y demás derechos de propiedad intelectual. La contratación concede únicamente un derecho limitado, no exclusivo e intransferible de uso durante la vigencia y para los fines autorizados.</p>
+<p>El Cliente conserva la titularidad de sus datos, marcas, contenidos y materiales. Otorga a Trueque la autorización necesaria para alojarlos, procesarlos, transmitirlos y mostrarlos con el único propósito de prestar los Servicios y cumplir Instrucciones legítimas.</p>
+<p>No se permite copiar, sublicenciar, vender, descompilar, realizar ingeniería inversa, crear obras derivadas, remover avisos de propiedad o utilizar marcas de Trueque o de terceros sin autorización escrita, salvo lo expresamente permitido por la ley.</p>
+
+<h2 id="22-disponibilidad-soporte-y-niveles-de-servicio">22. Disponibilidad, soporte y niveles de servicio</h2>
+<p>Trueque presta los Servicios con diligencia razonable y conforme a los niveles de servicio aceptados en el Acuerdo Comercial o la Especificación de Servicio. Las descripciones generales del Sitio no sustituyen un nivel de servicio; no obstante, Trueque respeta las condiciones concretas que haya ofrecido de forma clara y comprobable.</p>
+<p>La Plataforma puede estar sujeta a mantenimiento, actualizaciones, cambios de versión, ventanas de seguridad, dependencias de terceros, fallas de telecomunicaciones y eventos fuera del control razonable de Trueque. Cuando sea razonablemente posible, Trueque notificará mantenimientos programados que afecten materialmente el Servicio.</p>
+<p>Trueque no garantiza que fluX One opere sin interrupciones o errores, que todos los Proveedores Integrados se encuentren disponibles permanentemente, que una Operación sea autorizada o que los resultados de negocio del Cliente alcancen una métrica determinada. Esta disposición no excluye los niveles de servicio expresamente pactados, las obligaciones tecnológicas bajo control de Trueque ni las garantías y remedios que legalmente correspondan a un Consumidor.</p>
+
+<h2 id="23-suspensión-y-medidas-preventivas">23. Suspensión y medidas preventivas</h2>
+<p>Trueque puede suspender total o parcialmente el acceso cuando exista un riesgo razonable de seguridad, fraude, Operación no autorizada, incumplimiento material, falta de pago vencido y no controvertido, instrucción de un Proveedor Integrado o autoridad, o necesidad urgente de proteger a usuarios, datos o sistemas.</p>
+<p>Salvo urgencia, prohibición legal o riesgo de daño, Trueque notifica la causa y concede al Cliente un plazo razonable para subsanar. La medida se limita, cuando sea técnicamente posible, al Usuario Autorizado, Cliente, módulo o flujo afectado y se levanta una vez corregida la causa.</p>
+<p>La suspensión no obliga a Trueque a ejecutar Operaciones pendientes ni impide que un Proveedor Financiero Integrado complete, rechace o revierta Operaciones previamente transmitidas conforme a sus propias reglas. La suspensión no autoriza a Trueque a retener fondos que no custodia.</p>
+
+<h2 id="24-responsabilidad-y-limitaciones">24. Responsabilidad y limitaciones</h2>
+<p>La responsabilidad de las partes respecto de Servicios contratados se regirá prioritariamente por el Acuerdo Comercial. En ausencia de una disposición específica y tratándose exclusivamente de una relación entre empresas, Trueque responderá por daños directos, comprobados y previsibles causados por un incumplimiento imputable a Trueque, hasta por un monto agregado equivalente a las contraprestaciones pagadas por el Cliente por el Servicio afectado durante los seis meses anteriores al hecho que originó la reclamación.</p>
+<p>En relaciones entre empresas, Trueque no será responsable por daños indirectos, pérdida de utilidades, ingresos, oportunidades, reputación o datos recuperables, ni por decisiones del Cliente, errores en Instrucciones, insuficiencia de fondos, bienes o servicios subyacentes, actos de Pagadores o Beneficiarios, decisiones de Proveedores Integrados o eventos fuera de su control razonable.</p>
+<p>Las limitaciones anteriores no aplicarán al fraude, dolo o negligencia grave de Trueque, al incumplimiento de obligaciones de confidencialidad o protección de datos que le sean directamente imputables, a infracciones de propiedad intelectual propias ni a responsabilidades que no puedan limitarse conforme a la ley. Tampoco reducen derechos irrenunciables, remedios, devoluciones o bonificaciones que correspondan a un Consumidor.</p>
+<p>Nada en estos Términos libera a Trueque de cumplir una obligación tecnológica expresamente asumida ni permite modificar retroactivamente una condición ya aceptada.</p>
+
+<h2 id="25-reclamaciones-de-terceros">25. Reclamaciones de terceros</h2>
+<p>Esta sección aplica únicamente a relaciones entre empresas. Cada parte responderá frente a la otra por reclamaciones, investigaciones, sanciones, daños, costos y honorarios razonables de terceros que deriven directamente de su propio incumplimiento contractual o legal, fraude, dolo, negligencia grave, infracción de propiedad intelectual, vulneración de confidencialidad o tratamiento de datos bajo su control.</p>
+<p>En particular, el Cliente responderá por sus bienes y servicios, publicidad, cobranza, autorizaciones, datos e Instrucciones. Trueque responderá por los componentes tecnológicos bajo su control, por materiales propios y por las obligaciones regulatorias que le correspondan directamente. Ninguna parte responderá por actos atribuibles exclusivamente a la otra o a un tercero independiente.</p>
+<p>La parte que solicite protección notificará oportunamente la reclamación, proporcionará la información razonablemente disponible y permitirá a la otra participar en la defensa. No podrá celebrarse un convenio que imponga obligaciones no monetarias o admisión de responsabilidad a la otra parte sin su consentimiento razonable.</p>
+
+<h2 id="26-terminación-cancelación-y-salida-ordenada">26. Terminación, cancelación y salida ordenada</h2>
+<p>La vigencia, terminación y periodos de subsanación se rigen por el Acuerdo Comercial. La terminación del acceso no extingue obligaciones devengadas, pagos pendientes, confidencialidad, protección de datos, propiedad intelectual, contracargos, devoluciones ni aquellas disposiciones que por su naturaleza deban subsistir.</p>
+<p>Al terminar, Trueque deja de aceptar nuevas Instrucciones conforme al calendario acordado y deshabilita los accesos productivos de manera ordenada. Si el Cliente lo solicita dentro de los treinta días naturales siguientes, Trueque pone a su disposición una exportación de la información disponible en el formato acordado o en un formato de uso común y presta cooperación razonable para la transición. Si existe un riesgo de seguridad, una prohibición legal o una terminación por actividad ilícita, Trueque puede limitar el acceso directo y efectuar la entrega por un medio seguro.</p>
+<p>Las Operaciones ya transmitidas pueden continuar bajo control del Proveedor Financiero Integrado. La terminación no implica que Trueque retenga o entregue fondos, puesto que los recursos no son custodiados por Trueque bajo este modelo.</p>
+<p>Cuando un Consumidor haya contratado directamente en línea con Trueque un servicio, suscripción o membresía, podrá cancelarlo de manera inmediata mediante el mecanismo habilitado por Trueque, sin perjuicio de los importes válidamente devengados y de los derechos que le correspondan conforme a la ley.</p>
+
+<h2 id="27-comunicaciones-y-evidencia-electrónica">27. Comunicaciones y evidencia electrónica</h2>
+<p>Las partes aceptan el uso de mensajes de datos, correos, registros de sistema, bitácoras, firmas electrónicas, códigos, credenciales y aceptaciones digitales como medios de comunicación y evidencia, siempre que permitan atribuir razonablemente la actuación a la persona correspondiente.</p>
+<p>El Cliente mantendrá actualizados sus datos de contacto. Las notificaciones se enviarán a los canales registrados y se considerarán recibidas conforme al Acuerdo Comercial o, en su defecto, cuando exista constancia de entrega electrónica, salvo prueba en contrario.</p>
+<p>Trueque podrá conservar versiones, marcas de tiempo, direcciones IP, identificadores y registros de aceptación para fines de seguridad, auditoría, cumplimiento y defensa jurídica, conforme al Aviso de Privacidad y a los plazos aplicables.</p>
+
+<h2 id="28-modificaciones">28. Modificaciones</h2>
+<p>Trueque puede actualizar estos Términos para contrataciones y usos futuros cuando existan cambios legales, regulatorios, técnicos, de seguridad o del modelo de servicio. La versión vigente se publica en el Sitio con su fecha de actualización.</p>
+<p>Una modificación no altera retroactivamente precios, obligaciones o condiciones de una Operación o Servicio ya contratado. Los cambios materiales aplicables a un Cliente activo se comunican con anticipación razonable y requieren aceptación cuando así lo exija el Acuerdo Comercial o la ley. En relaciones de consumo, no son válidas las modificaciones unilaterales que reduzcan derechos o permitan a Trueque sustraerse de obligaciones ya asumidas.</p>
+
+<h2 id="29-legislación-y-solución-de-controversias">29. Legislación y solución de controversias</h2>
+<p>Estos Términos se rigen por las leyes federales aplicables en México. En relaciones entre empresas, cualquier controversia que no se resuelva mediante negociación de buena fe se somete a los tribunales competentes de la Ciudad de México, renunciando las partes a cualquier otro fuero que pudiera corresponderles por domicilio presente o futuro. Esta disposición no limita el derecho de un Consumidor de acudir a la Procuraduría Federal del Consumidor o a las autoridades y tribunales que resulten competentes.</p>
+
+<h2 id="30-contacto">30. Contacto</h2>
+<p>Para preguntas sobre el Sitio, soporte, aclaraciones o reclamaciones relacionadas con componentes tecnológicos de fluX One, pueden utilizarse los canales indicados a continuación. Las cuestiones sobre una Operación financiera, cuenta, liquidación o contracargo también deben dirigirse al Proveedor Financiero Integrado correspondiente. Trueque orienta a la persona sobre el canal aplicable y atiende los asuntos que se encuentren bajo su control.</p>
+<p><strong>Responsable.</strong> Trueque Digital, S.A. de C.V.</p>
+<p><strong>Correo electrónico.</strong> <mark class="legal-pending">[CORREO ELECTRÓNICO DE ATENCIÓN Y ACLARACIONES]</mark>.</p>
+<p><strong>Teléfono.</strong> <mark class="legal-pending">[TELÉFONO DE ATENCIÓN]</mark>.</p>
+
+    </article>
+    <aside class="lg-toc"><h5>Contenido</h5><a href="#aviso-importante">Aviso importante</a><a href="#1-identidad-objeto-y-ámbito">1. Identidad, objeto y ámbito</a><a href="#2-definiciones">2. Definiciones</a><a href="#3-aceptación-y-estructura-contractual">3. Aceptación y estructura contractual</a><a href="#4-naturaleza-tecnológica-de-trueque">4. Naturaleza tecnológica de Trueque</a><a href="#5-información-pública-publicidad-y-demostraciones">5. Información pública, publicidad y demostraciones</a><a href="#6-contratación-y-activación-de-servicios">6. Contratación y activación de Servicios</a><a href="#7-cuentas-usuarios-e-instrucciones">7. Cuentas, usuarios e instrucciones</a><a href="#8-cobranza-y-aceptación-de-pagos">8. Cobranza y aceptación de pagos</a><a href="#9-dispersión-y-procesamiento-de-archivos">9. Dispersión y procesamiento de archivos</a><a href="#10-tarjetas-tokenización-y-cargos-recurrentes">10. Tarjetas, tokenización y cargos recurrentes</a><a href="#11-estados-devoluciones-y-contracargos">11. Estados, devoluciones y contracargos</a><a href="#12-conciliación-reportes-y-registros">12. Conciliación, reportes y registros</a><a href="#13-analítica-inteligencia-artificial-y-nexa">13. Analítica, inteligencia artificial y Nexa</a><a href="#14-validación-de-cuentas-y-comprobantes">14. Validación de cuentas y comprobantes</a><a href="#15-obligaciones-del-cliente">15. Obligaciones del Cliente</a><a href="#16-relación-con-pagadores-beneficiarios-y-consumidores">16. Relación con Pagadores, Beneficiarios y Consumidores</a><a href="#17-usos-y-actividades-prohibidos">17. Usos y actividades prohibidos</a><a href="#18-proveedores-financieros-y-tecnológicos-integrados">18. Proveedores Financieros y Tecnológicos Integrados</a><a href="#19-precios-facturación-e-impuestos">19. Precios, facturación e impuestos</a><a href="#20-datos-personales-confidencialidad-y-seguridad">20. Datos personales, confidencialidad y seguridad</a><a href="#21-propiedad-intelectual-y-marcas">21. Propiedad intelectual y marcas</a><a href="#22-disponibilidad-soporte-y-niveles-de-servicio">22. Disponibilidad, soporte y niveles de servicio</a><a href="#23-suspensión-y-medidas-preventivas">23. Suspensión y medidas preventivas</a><a href="#24-responsabilidad-y-limitaciones">24. Responsabilidad y limitaciones</a><a href="#25-reclamaciones-de-terceros">25. Reclamaciones de terceros</a><a href="#26-terminación-cancelación-y-salida-ordenada">26. Terminación, cancelación y salida ordenada</a><a href="#27-comunicaciones-y-evidencia-electrónica">27. Comunicaciones y evidencia electrónica</a><a href="#28-modificaciones">28. Modificaciones</a><a href="#29-legislación-y-solución-de-controversias">29. Legislación y solución de controversias</a><a href="#30-contacto">30. Contacto</a></aside>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top-row">
+      <div class="footer-liftoff-col">
+        <h3>Fluye a tu manera</h3>
+      </div>
+      <div class="footer-links-cols">
+        <div class="footer-col">
+          <h4>Productos</h4>
+          <ul>
+            <li><a href="cobranza">Cobranza</a></li>
+            <li><a href="dispersion">Dispersión</a></li>
+            <li><a href="conciliacion">Conciliación</a></li>
+            <li><a href="bi">Capacidades BI</a></li>
+            <li><a href="#" style="pointer-events: none; opacity: 0.5;">Nexa (Pronto)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Desarrolladores</h4>
+          <ul>
+            <li><a href="../developers">API Reference</a></li>
+            <li><a href="#" class="disabled-link">Guías de Integración</a></li>
+            <li><a href="#" class="disabled-link">Status</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+      <div class="footer-bottom-row">
+      <div class="footer-bottom-left" style="display: flex; align-items: center; gap: 24px;">
+        <img src="../assets/images/logos/flux%20one%20en%20blanco_1.svg" alt="fluX One" class="footer-logo-main no-invert" style="height: 36px; width: auto;" decoding="async">
+        <span style="color: rgba(255,255,255,0.2);">|</span>
+        <a href="https://www.praxisglobe.com/" target="_blank" rel="noopener noreferrer"><img src="../assets/images/logos/PRAXIS%20COLOR.svg" alt="Praxis" class="footer-logo-small no-invert" style="filter: brightness(0) invert(1);" decoding="async"></a>
+      </div>
+      <div class="footer-legal-links">
+        <a href="terminos">Términos y condiciones</a>
+        <a href="aviso-privacidad">Aviso de Privacidad</a>
+        <a href="../politica-cookies">Política de Cookies</a>
+      </div>
+      <div class="footer-bottom-right">
+        <div class="footer-certs">
+          <img src="../assets/images/logos/pci-dss-blanco.svg" alt="PCI DSS" decoding="async">
+          <img src="../assets/images/logos/iso-27001-blanco.svg" alt="ISO 27001" decoding="async">
+        </div>
+      </div>
+    </div>
+      <div class="mx-legal-footer">
+        <p class="mx-legal-main"><strong>Aviso legal e identidad del operador:</strong> fluX One es una plataforma tecnológica operada en México por <strong>Trueque Digital, S.A. de C.V.</strong> Integra sistemas, transmite instrucciones y facilita la conciliación y el análisis de información. No recibe ni custodia los recursos de las operaciones. Los servicios financieros corresponden a los proveedores contratados para cada caso. Trueque responde por los servicios tecnológicos a su cargo.</p>
+        <p class="mx-legal-sub">Trueque Digital, S.A. de C.V. · RFC TDI2103181T1 · Av. Insurgentes Sur 64, Torre B, Oficina 501, Colonia Juárez, Alcaldía Cuauhtémoc, Ciudad de México, C.P. 06600.</p>
+      </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="demo-modal" class="modal">
+    <div class="modal-overlay" onclick="closeModal()"></div>
+    <div class="modal-container">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-header">
+        <h2>Agenda tu demo de fluX</h2>
+        <p>Te contactamos en menos de 24 horas hábiles</p>
+      </div>
+      <form id="modal-demo-form" class="demo-form" onsubmit="submitDemoForm(event)">
+        <div class="form-row">
+          <input type="text" name="nombre" placeholder="Nombre completo" required>
+          <input type="email" name="email" placeholder="Email corporativo" required>
+        </div>
+                <div class="form-row" style="grid-template-columns: 1fr;">
+          <input type="tel" name="telefono" placeholder="Teléfono" required>
+        </div>
+<button type="submit" class="btn-primary" style="margin-top: 24px;">Enviar solicitud →</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/main.js?v=63"></script>
+  <script src="../js/modal.js?v=2"></script>
+  <script>
+    function toggleFaq(element) {
+      element.classList.toggle('active');
+    }
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('menu-toggle');
+      if (menu) {
+        menu.classList.toggle('active');
+        if (btn) btn.classList.toggle('active');
+        document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+      }
+    }
+    function openPanel(panelId) {
+      document.getElementById('panel-main').classList.add('slide-out');
+      document.getElementById(panelId).classList.add('active');
+    }
+    function closePanel(panelId) {
+      document.getElementById(panelId).classList.remove('active');
+      document.getElementById('panel-main').classList.remove('slide-out');
+    }
+  </script>
+
+  <script>
+    (function(){
+      var sw=document.querySelector('.lg-switch');
+      if(sw){sw.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){
+        if(a.classList.contains('on'))return; e.preventDefault();
+        var to=a.getAttribute('href').indexOf('/mx/')>-1?'mx':'co';
+        sw.classList.remove('mx-on','co-on'); sw.classList.add(to+'-on');
+        sw.querySelectorAll('a').forEach(function(x){x.classList.toggle('on',x===a);});
+        document.body.classList.add('lg-leaving');
+        setTimeout(function(){window.location.href=a.href;},430);
+      });});}
+      window.addEventListener('pageshow',function(){document.body.classList.remove('lg-leaving');});
+    })();
+    (function(){
+      var links=[].slice.call(document.querySelectorAll('.lg-toc a'));
+      if(!links.length||!('IntersectionObserver' in window))return;
+      var byId={};links.forEach(function(l){byId[l.getAttribute('href').slice(1)]=l;});
+      var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+        links.forEach(function(l){l.classList.remove('on');});var l=byId[e.target.id];if(l)l.classList.add('on');}});},
+        {rootMargin:'-15% 0px -75% 0px'});
+      document.querySelectorAll('.lg-doc h2[id]').forEach(function(h){obs.observe(h);});
+    })();
+  </script>
+</body>
+</html>

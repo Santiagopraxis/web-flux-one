@@ -54,6 +54,9 @@ def clean_fragment(frag):
 
     def h1(m):
         nonlocal counter
+        if "nonum" in m.group(1):
+            inner = re.sub(r"\s+", " ", re.sub(r"</?strong>", "", m.group(2))).strip()
+            return f'<h2 id="{slugify(inner)}">{inner}</h2>'
         counter += 1
         inner = re.sub(r"</?strong>", "", m.group(2)).strip()
         inner = re.sub(r"\s+", " ", inner)
