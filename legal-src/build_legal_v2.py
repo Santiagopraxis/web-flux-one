@@ -64,10 +64,16 @@ CARD_DESC = {
 }
 
 CSS = """
-    .lg-hero{position:relative;text-align:center;padding:170px 24px 90px;overflow:hidden;
-      background:radial-gradient(60% 70% at 50% 0%,rgba(171,75,150,.28) 0%,rgba(60,184,235,.10) 45%,rgba(0,0,0,0) 75%),#000}
-    .lg-hero h1{font-size:clamp(40px,6.4vw,84px);font-weight:600;letter-spacing:-.035em;line-height:1.02;margin:0 0 22px;
-      background:var(--flux-gradient,linear-gradient(135deg,#3CB8EB 0%,#ab4b96 50%,#F5B5D2 100%));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lg-hero{position:relative;text-align:center;padding:150px 24px 90px;overflow:hidden;
+      background:radial-gradient(55% 60% at 50% 18%,rgba(60,184,235,.16) 0%,rgba(171,75,150,.12) 40%,rgba(0,0,0,0) 72%),#000}
+    .lg-logo-wrap{position:relative;box-sizing:border-box;width:min(1240px,100%);margin:-70px auto 0;padding:110px clamp(24px,9vw,130px) 0;
+      -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 18%,rgba(0,0,0,.5) 55%,rgba(0,0,0,0) 100%);
+      mask-image:linear-gradient(180deg,#000 0%,#000 18%,rgba(0,0,0,.5) 55%,rgba(0,0,0,0) 100%)}
+    .lg-logo{position:relative;width:100%;height:auto;display:block}
+    .lg-logo-glow{position:absolute;left:clamp(24px,9vw,130px);top:110px;width:calc(100% - 2*clamp(24px,9vw,130px));height:auto;filter:blur(34px) saturate(1.6);opacity:.55}
+    .lg-word{margin:6px 0 26px;padding-left:.75em;font-size:clamp(22px,2.6vw,38px);font-weight:200;letter-spacing:.75em;
+      text-transform:uppercase;color:rgba(255,255,255,.92);line-height:1}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
     .lg-hero p{max-width:640px;margin:0 auto;font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:rgba(255,255,255,.82);font-weight:300}
     .lg-switch{display:inline-flex;gap:6px;margin-top:34px;padding:5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
     .lg-switch a{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;color:rgba(255,255,255,.7);font-size:.88rem;text-decoration:none}
@@ -117,7 +123,8 @@ CSS = """
     .lg-help b{color:#fff}
     @media (max-width:1180px){.lg-wrap{grid-template-columns:260px minmax(0,1fr)}.lg-toc{display:none}}
     @media (max-width:820px){
-      .lg-hero{padding:130px 20px 56px}
+      .lg-hero{padding:120px 16px 56px}
+      .lg-word{letter-spacing:.55em;padding-left:.55em}
       .lg-wrap,.lg-wrap.no-toc{grid-template-columns:1fr;padding:32px 20px 80px !important;gap:28px;box-sizing:border-box;width:100%}
       .lg-nav{box-sizing:border-box;width:100%}
       .lg-nav{position:static;max-height:none}
@@ -160,7 +167,8 @@ def hero(country):
         f'<a class="{"on" if k == country else ""}" href="../{k}/legal"><img src="https://flagcdn.com/w40/{k}.png" alt="">{v["name"]}</a>'
         for k, v in COUNTRIES.items())
     return f"""  <header class="lg-hero">
-    <h1>fluX One Legal</h1>
+    <div class="lg-logo-wrap" aria-hidden="true"><img class="lg-logo-glow" src="../assets/images/logos/flux%20one%20en%20blanco_1.svg" alt=""><img class="lg-logo" src="../assets/images/logos/flux%20one%20en%20blanco_1.svg" alt=""></div>
+    <h1 class="lg-word"><span class="sr-only">fluX One </span>Legal</h1>
     <p>{html.escape(c['intro'])}</p>
     <nav class="lg-switch" aria-label="País">{sw}</nav>
   </header>
