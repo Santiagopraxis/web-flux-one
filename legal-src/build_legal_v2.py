@@ -64,13 +64,17 @@ CARD_DESC = {
 }
 
 CSS = """
-    .lg-hero{position:relative;text-align:center;padding:150px 24px 90px;overflow:hidden;
-      background:radial-gradient(55% 60% at 50% 18%,rgba(60,184,235,.16) 0%,rgba(171,75,150,.12) 40%,rgba(0,0,0,0) 72%),#000}
-    .lg-logo-wrap{position:relative;box-sizing:border-box;width:min(1240px,100%);margin:-70px auto 0;padding:110px clamp(24px,9vw,130px) 0;
-      -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 18%,rgba(0,0,0,.5) 55%,rgba(0,0,0,0) 100%);
-      mask-image:linear-gradient(180deg,#000 0%,#000 18%,rgba(0,0,0,.5) 55%,rgba(0,0,0,0) 100%)}
-    .lg-logo{position:relative;width:100%;height:auto;display:block}
-    .lg-logo-glow{position:absolute;left:clamp(24px,9vw,130px);top:110px;width:calc(100% - 2*clamp(24px,9vw,130px));height:auto;filter:blur(34px) saturate(1.6);opacity:.55}
+    .lg-hero{position:relative;text-align:center;padding:150px 24px 90px;overflow:hidden;background:#000}
+    .lg-hero::before{content:"";position:absolute;left:50%;top:80px;width:min(1300px,140vw);height:560px;transform:translate(-50%,-50%);
+      background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(150,210,245,.32) 28%,rgba(171,75,150,.16) 58%,rgba(0,0,0,0) 100%);
+      filter:blur(20px);pointer-events:none}
+    .lg-hero::after{content:"";position:absolute;left:50%;top:80px;width:min(760px,80vw);height:1px;transform:translateX(-50%);
+      background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none}
+    .lg-hero > *{position:relative}
+    .lg-logo-wrap{width:min(980px,88vw);margin:0 auto}
+    .lg-logo{width:100%;height:auto;display:block;
+      -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 85%);
+      mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 85%)}
     .lg-word{margin:6px 0 26px;padding-left:.75em;font-size:clamp(22px,2.6vw,38px);font-weight:200;letter-spacing:.75em;
       text-transform:uppercase;color:rgba(255,255,255,.92);line-height:1}
     .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -167,7 +171,7 @@ def hero(country):
         f'<a class="{"on" if k == country else ""}" href="../{k}/legal"><img src="https://flagcdn.com/w40/{k}.png" alt="">{v["name"]}</a>'
         for k, v in COUNTRIES.items())
     return f"""  <header class="lg-hero">
-    <div class="lg-logo-wrap" aria-hidden="true"><img class="lg-logo-glow" src="../assets/images/logos/flux%20one%20en%20blanco_1.svg" alt=""><img class="lg-logo" src="../assets/images/logos/flux%20one%20en%20blanco_1.svg" alt=""></div>
+    <div class="lg-logo-wrap" aria-hidden="true"><img class="lg-logo" src="../assets/images/logos/flux%20one%20en%20blanco_1.svg" alt=""></div>
     <h1 class="lg-word"><span class="sr-only">fluX One </span>Legal</h1>
     <p>{html.escape(c['intro'])}</p>
     <nav class="lg-switch" aria-label="País">{sw}</nav>
