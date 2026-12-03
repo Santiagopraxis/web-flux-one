@@ -69,7 +69,15 @@
     .lg-doc h2:not(.lg-title),.lg-doc h3,.lg-doc h4,.lg-toc a,.lg-nav a,.lg-card b{text-transform:none}
     .lg-nav h4{font-size:.78rem;letter-spacing:.12em;color:rgba(255,255,255,.9)}
     mark.legal-pending{background:none;color:inherit;padding:0;font-weight:inherit}
-    .lg-toc{position:sticky;top:110px;max-height:calc(100vh - 130px);overflow-y:auto}
+    .lg-toc{position:sticky;top:110px;max-height:calc(100vh - 140px);overflow-y:auto;padding:0 6px 24px 0;
+      scrollbar-width:none;-ms-overflow-style:none;
+      -webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 48px),transparent 100%);
+      mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 48px),transparent 100%)}
+    .lg-toc::-webkit-scrollbar,.lg-nav::-webkit-scrollbar{width:0;height:0}
+    .lg-nav{scrollbar-width:none}
+    .lg-toc h5{position:sticky;top:0;background:#000;padding:0 0 12px;margin:0 0 4px!important;z-index:1;box-shadow:0 10px 14px -4px #000}
+    .lg-toc a{border-left:1px solid rgba(255,255,255,.1);padding:5px 0 5px 12px!important;transition:color .2s,border-color .2s}
+    .lg-toc a.on{border-left-color:#3CB8EB}
     .lg-toc h5{color:#fff;font-size:1.05rem;font-weight:600;margin:0 0 14px}
     .lg-toc a{display:block;color:rgba(255,255,255,.85);font-size:.86rem;line-height:1.4;padding:5px 0;text-decoration:none;font-weight:400}
     .lg-toc a:hover,.lg-toc a.on{color:#3CB8EB}
@@ -302,7 +310,7 @@ este aviso. Cuando decimos Trueque o nosotros, nos referimos a esta
 sociedad. fluX One es nuestra marca y plataforma tecnológica, no una
 empresa distinta.</p>
 <p>Para consultas o solicitudes sobre sus datos, puede escribir a
-<strong><mark class="legal-pending">[correo de privacidad]</mark></strong> o presentar un escrito dirigido
+<strong>seguridad@fluxone.com.co</strong> o presentar un escrito dirigido
 a <strong>Atención de Datos Personales de Trueque</strong> en el
 domicilio anterior. La persona designada para esta función atenderá su
 solicitud. No necesita tener un contrato con nosotros para ejercer sus
@@ -418,8 +426,7 @@ funcionamiento o seguridad también será opcional, conforme al apartado
 datos de pagadores o beneficiarios recibidos por cuenta de un
 Cliente.</p>
 <p>Puede rechazar estos usos desde ahora o retirar su autorización por
-el mecanismo de baja de la comunicación o escribiendo a <strong><mark class="legal-pending">[correo
-de privacidad]</mark></strong>. Basta indicar el correo o teléfono que desea
+el mecanismo de baja de la comunicación o escribiendo a <strong>seguridad@fluxone.com.co</strong>. Basta indicar el correo o teléfono que desea
 excluir y el uso que rechaza. No necesita explicar un motivo ni enviar
 identificación oficial para darse de baja desde el mismo medio de
 contacto, salvo una verificación proporcional si existe una duda de
@@ -596,8 +603,7 @@ publicitarios, grabaciones de sesiones ni otros usos no descritos.</p>
 privacidad de su navegador. Esto puede afectar la función que dependa de
 una cookie técnicamente indispensable y no necesariamente desactiva
 otras tecnologías; para éstas deberá utilizar el control específico
-indicado arriba. Puede pedirnos apoyo en <strong><mark class="legal-pending">[correo de
-privacidad]</mark></strong>.</p>
+indicado arriba. Puede pedirnos apoyo en <strong>seguridad@fluxone.com.co</strong>.</p>
 <h2 id="9-cómo-ejercer-sus-derechos-arco">9. Cómo ejercer sus derechos ARCO</h2>
 <p>Puede <strong>acceder</strong> a sus datos y conocer cómo los usamos;
 <strong>rectificarlos</strong> si son inexactos, incompletos o
@@ -611,7 +617,7 @@ intervención humana que produzcan los efectos previstos en el artículo
 procede oposición cuando el tratamiento sea necesario para cumplir una
 obligación legal impuesta al responsable.</p>
 <p><strong>Presentación.</strong> Envíe un escrito libre a
-<strong><mark class="legal-pending">[correo de privacidad]</mark></strong> o preséntelo en el domicilio del
+<strong>seguridad@fluxone.com.co</strong> o preséntelo en el domicilio del
 apartado 1. Indique su nombre, cómo podemos responderle y qué solicita.
 Añada información que permita localizar los datos. Salvo en una
 solicitud de acceso, describa los datos sobre los que desea ejercer el
@@ -658,8 +664,7 @@ directamente. Una deuda o un límite de responsabilidad del contrato no
 reduce sus derechos sobre los datos.</p>
 <h2 id="10-cómo-retirar-el-consentimiento-o-limitar-otros-usos">10. Cómo retirar el consentimiento o limitar otros usos</h2>
 <p>Puede retirar total o parcialmente su consentimiento en cualquier
-momento, sin efectos retroactivos. Escriba a <strong><mark class="legal-pending">[correo de
-privacidad]</mark></strong>, presente un escrito en nuestro domicilio o utilice
+momento, sin efectos retroactivos. Escriba a <strong>seguridad@fluxone.com.co</strong>, presente un escrito en nuestro domicilio o utilice
 el mismo medio en que lo otorgó, salvo impedimento legal. Indique el uso
 que desea detener y su alcance. Aplicaremos una verificación de
 identidad proporcional.</p>
@@ -844,7 +849,7 @@ derechos ni las facultades de la autoridad.</p>
       if(!links.length||!('IntersectionObserver' in window))return;
       var byId={};links.forEach(function(l){byId[l.getAttribute('href').slice(1)]=l;});
       var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
-        links.forEach(function(l){l.classList.remove('on');});var l=byId[e.target.id];if(l)l.classList.add('on');}});},
+        links.forEach(function(l){l.classList.remove('on');});var l=byId[e.target.id];if(l){l.classList.add('on');var t=l.closest('.lg-toc');if(t){var top=l.offsetTop-t.clientHeight/2;t.scrollTo({top:Math.max(0,top),behavior:'smooth'});}}}});},
         {rootMargin:'-15% 0px -75% 0px'});
       document.querySelectorAll('.lg-doc h2[id]').forEach(function(h){obs.observe(h);});
     })();
